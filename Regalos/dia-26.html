@@ -1,0 +1,1374 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mi año favorito ♡</title>
+
+<style>
+
+* {
+    box-sizing: border-box;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    background: radial-gradient(ellipse at top, #35152e, #100810 55%, #030205);
+    color: #ffe4f1;
+    font-family: Georgia, serif;
+    text-align: center;
+    overflow-x: hidden;
+    transition: background 2s;
+}
+
+body.movie {
+    background: #050306;
+}
+
+main {
+    position: relative;
+    z-index: 2;
+    width: min(94%, 480px);
+    margin: auto;
+    padding: 30px 0 50px;
+}
+
+.date {
+    font-size: 12px;
+    letter-spacing: 4px;
+    color: #d6ad83;
+}
+
+h1 {
+    color: #ffd8e9;
+    font-size: 32px;
+    text-shadow: 0 0 20px #e881b555;
+}
+
+p {
+    line-height: 1.8;
+}
+
+button {
+    font-family: inherit;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+}
+
+.action {
+    padding: 13px 24px;
+    border: 1px solid #dfbd85;
+    border-radius: 30px;
+    background: linear-gradient(145deg, #71334e, #39172c);
+    color: #ffe9d4;
+    font-size: 15px;
+    margin: 12px 0;
+}
+
+.ticket {
+    position: relative;
+    width: 100%;
+    margin: 30px auto;
+    padding: 25px 15px;
+    border: 2px solid #f5d59c;
+    border-radius: 15px;
+    background: linear-gradient(125deg, #a67535, #ffe4aa, #d2a55f);
+    color: #51301e;
+    box-shadow: 0 0 35px #e4b76a44;
+    animation: float 3s infinite ease-in-out;
+}
+
+.ticket::before {
+    content: "";
+    position: absolute;
+    inset: 7px;
+    border: 1px dashed #8c5a35;
+    border-radius: 9px;
+    pointer-events: none;
+}
+
+.ticket small {
+    display: block;
+    letter-spacing: 3px;
+    font-size: 10px;
+}
+
+.ticket h2 {
+    font-size: 32px;
+    margin: 15px 0;
+}
+
+.ticket hr {
+    border: 0;
+    border-top: 1px dashed #96683d;
+    margin: 18px 0;
+}
+
+.ticket strong {
+    font-size: 22px;
+}
+
+.ticket .barcode {
+    width: 115px;
+    height: 30px;
+    margin: 20px auto 0;
+    background: repeating-linear-gradient(
+        90deg,
+        #51301e 0 2px,
+        transparent 2px 4px,
+        #51301e 4px 7px,
+        transparent 7px 11px
+    );
+}
+
+.cinema {
+    position: relative;
+    overflow: hidden;
+    border-radius: 20px;
+    border: 1px solid #a57b4c;
+    background: #09060d;
+    margin: 25px auto;
+    box-shadow: 0 0 30px #000;
+}
+
+.cinema svg {
+    display: block;
+    width: 100%;
+}
+
+.curtain {
+    transition: transform 3s ease-in-out;
+}
+
+.cinema.open #leftCurtain {
+    transform: translateX(-185px);
+}
+
+.cinema.open #rightCurtain {
+    transform: translateX(185px);
+}
+
+.cinema .room-light {
+    transition: opacity 2s;
+}
+
+.cinema.open .room-light {
+    opacity: .08;
+}
+
+#screenTitle {
+    opacity: 0;
+    transition: opacity 2s;
+}
+
+.cinema.open #screenTitle {
+    opacity: 1;
+}
+
+#film {
+    animation: appear 1.5s both;
+}
+
+.film-label {
+    font-size: 11px;
+    letter-spacing: 3px;
+    color: #dfba85;
+}
+
+.photo-frame {
+    position: relative;
+    width: 100%;
+    min-height: 240px;
+    aspect-ratio: 4 / 5;
+    border: 8px solid #171217;
+    outline: 1px solid #b88c56;
+    border-radius: 5px;
+    background: #080609;
+    overflow: hidden;
+    box-shadow: 0 0 35px #d5a66c22;
+}
+
+.photo-frame img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    opacity: 0;
+    transition: opacity 1s;
+}
+
+.photo-frame img.visible {
+    opacity: 1;
+}
+
+#photoFallback {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-content: center;
+    padding: 25px;
+    color: #e7b5d3;
+}
+
+.film-strip {
+    height: 16px;
+    background: repeating-linear-gradient(
+        90deg,
+        #09070b 0 10px,
+        #b6a0a5 10px 22px,
+        #09070b 22px 32px
+    );
+    margin: 8px 0;
+    border-radius: 3px;
+    opacity: .65;
+}
+
+#caption {
+    min-height: 115px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 15px;
+    font-size: 17px;
+    line-height: 1.8;
+    color: #ffe1ef;
+    transition: opacity .5s;
+}
+
+.progress {
+    height: 5px;
+    border-radius: 10px;
+    overflow: hidden;
+    background: #ffffff19;
+    margin: 18px 0;
+}
+
+#progressBar {
+    width: 0;
+    height: 100%;
+    background: linear-gradient(90deg, #cba065, #ffc4e1);
+}
+
+.controls {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+    margin: 15px 0;
+}
+
+.control {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    border: 1px solid #b18a5b;
+    background: #382032;
+    color: #ffe4c2;
+    font-size: 20px;
+}
+
+.control:disabled {
+    opacity: .3;
+}
+
+#photoCounter {
+    font-size: 12px;
+    color: #cba985;
+    letter-spacing: 3px;
+}
+
+#credits {
+    margin: 30px auto;
+    padding: 35px 20px;
+    border: 1px solid #b88c5655;
+    border-radius: 15px;
+    background: #080609;
+    animation: appear 2s both;
+}
+
+.credit-line {
+    opacity: 0;
+    transform: translateY(15px);
+    transition: opacity 1.5s, transform 1.5s;
+    margin: 32px 0;
+}
+
+.credit-line.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.credit-line small {
+    display: block;
+    color: #c9a577;
+    letter-spacing: 3px;
+    font-size: 10px;
+    margin-bottom: 10px;
+}
+
+.credit-line strong {
+    font-size: 21px;
+    font-weight: normal;
+}
+
+#final {
+    animation: appear 2s both;
+    padding: 25px 18px;
+    background: linear-gradient(145deg, #301326, #100b17);
+    border: 1px solid #ce92b34d;
+    border-radius: 22px;
+    margin-top: 25px;
+}
+
+.final-heart {
+    font-size: 65px;
+    animation: heartbeat 2s infinite;
+    filter: drop-shadow(0 0 20px #f46bbd);
+}
+
+.back {
+    display: inline-block;
+    margin-top: 30px;
+    color: #d3a2bf;
+    text-decoration: none;
+    font-size: 14px;
+}
+
+.countdown {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 8px;
+    margin: 30px 0;
+}
+
+.time {
+    padding: 16px 3px;
+    border: 1px solid #c79d6b55;
+    border-radius: 12px;
+    background: #ffffff08;
+}
+
+.time strong {
+    display: block;
+    font-size: 27px;
+}
+
+.time small {
+    font-size: 10px;
+    color: #cba985;
+}
+
+#stars, #particles {
+    position: fixed;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+}
+
+#stars {
+    z-index: 1;
+}
+
+#particles {
+    z-index: 5;
+}
+
+.star {
+    position: absolute;
+    color: #e6c8a2;
+    animation: twinkle 3s infinite alternate;
+}
+
+.particle {
+    position: absolute;
+    bottom: -40px;
+    animation: rise linear forwards;
+}
+
+@keyframes float {
+    50% { transform: translateY(-6px); }
+}
+
+@keyframes heartbeat {
+    50% { transform: scale(1.12); }
+}
+
+@keyframes twinkle {
+    from { opacity: .1; }
+    to { opacity: .8; }
+}
+
+@keyframes appear {
+    from { opacity: 0; transform: translateY(15px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes rise {
+    from { opacity: 1; transform: translateY(0); }
+    to { opacity: 0; transform: translateY(-115vh) rotate(70deg); }
+}
+
+</style>
+</head>
+
+<body>
+
+<div id="stars"></div>
+<div id="particles"></div>
+
+<main>
+
+<div class="date">26 · 12 · 2026</div>
+
+<section id="locked" hidden>
+
+    <h1>Una función especial 🔒</h1>
+
+    <p>
+        Nuestra película todavía no comienza,
+        mi princesa.
+    </p>
+
+    <div class="countdown">
+
+        <div class="time">
+            <strong id="days">00</strong>
+            <small>DÍAS</small>
+        </div>
+
+        <div class="time">
+            <strong id="hours">00</strong>
+            <small>HORAS</small>
+        </div>
+
+        <div class="time">
+            <strong id="minutes">00</strong>
+            <small>MINUTOS</small>
+        </div>
+
+        <div class="time">
+            <strong id="seconds">00</strong>
+            <small>SEGUNDOS</small>
+        </div>
+
+    </div>
+
+</section>
+
+<section id="unlocked" hidden>
+
+<section id="entrance">
+
+    <h1>Bienvenida a nuestro cine</h1>
+
+    <p>
+        Hoy tenemos una función muy especial,
+        mi princesa.
+    </p>
+
+    <button class="ticket" id="ticket">
+
+        <small>GOTITA AZUL PRODUCCIONES</small>
+
+        <h2>Mi año favorito</h2>
+
+        <small>FUNCIÓN EXCLUSIVA</small>
+
+        <hr>
+
+        <small>INVITADA DE HONOR</small>
+
+        <strong>Karina ♡</strong>
+
+        <p>
+            Sala: Nuestro pequeño universo<br>
+            Asiento: Junto a tu gotita azul<br>
+            Fecha: 26 de diciembre de 2026
+        </p>
+
+        <div class="barcode"></div>
+
+        <p>Presiona tu boleto para entrar.</p>
+
+    </button>
+
+    <p>
+        Las palomitas corren por mi cuenta. 🍿
+    </p>
+
+</section>
+
+<section id="theater" hidden>
+
+    <h1 id="theaterTitle">Nuestra función está por comenzar...</h1>
+
+    <div class="cinema" id="cinema">
+
+        <svg viewBox="0 0 360 290">
+
+            <defs>
+
+                <linearGradient id="curtainColor">
+                    <stop stop-color="#3b0b21"/>
+                    <stop offset=".5" stop-color="#982d50"/>
+                    <stop offset="1" stop-color="#3b0b21"/>
+                </linearGradient>
+
+                <radialGradient id="blue">
+                    <stop stop-color="#c4f3ff"/>
+                    <stop offset=".5" stop-color="#6acbff"/>
+                    <stop offset="1" stop-color="#168ce7"/>
+                </radialGradient>
+
+                <radialGradient id="pink">
+                    <stop stop-color="#ffe0f0"/>
+                    <stop offset=".5" stop-color="#ff9acb"/>
+                    <stop offset="1" stop-color="#e6509d"/>
+                </radialGradient>
+
+                <radialGradient id="light">
+                    <stop stop-color="#ffd69b" stop-opacity=".3"/>
+                    <stop offset="1" stop-color="#ffd69b" stop-opacity="0"/>
+                </radialGradient>
+
+            </defs>
+
+            <rect width="360" height="290" fill="#100810"/>
+
+            <circle class="room-light" cx="180" cy="110" r="190"
+                    fill="url(#light)"/>
+
+            <!-- Pantalla -->
+
+            <rect x="22" y="18" width="316" height="181"
+                  rx="5" fill="#c5a16c"/>
+
+            <rect x="28" y="24" width="304" height="169"
+                  fill="#0a0810"/>
+
+            <g id="screenTitle">
+
+                <text x="180" y="65"
+                      text-anchor="middle"
+                      fill="#d8b97d"
+                      font-size="8"
+                      letter-spacing="2">
+                    GOTITA AZUL PRODUCCIONES
+                </text>
+
+                <text x="180" y="105"
+                      text-anchor="middle"
+                      fill="#ffe0ef"
+                      font-size="26">
+                    Mi año favorito
+                </text>
+
+                <text x="180" y="135"
+                      text-anchor="middle"
+                      fill="#d8b97d"
+                      font-size="19">
+                    2026
+                </text>
+
+                <text x="180" y="164"
+                      text-anchor="middle"
+                      fill="#edb2d7"
+                      font-size="10">
+                    Karina y Leonardo ♡
+                </text>
+
+            </g>
+
+            <!-- Cortinas -->
+
+            <g id="leftCurtain" class="curtain">
+
+                <rect x="0" y="0" width="180" height="205"
+                      fill="url(#curtainColor)"/>
+
+                <g stroke="#32091c" stroke-width="4" opacity=".4">
+                    <path d="M20 0V205M50 0V205M80 0V205
+                             M110 0V205M140 0V205M170 0V205"/>
+                </g>
+
+                <path d="M0 195H180"
+                      stroke="#d5a66c" stroke-width="4"/>
+
+            </g>
+
+            <g id="rightCurtain" class="curtain">
+
+                <rect x="180" y="0" width="180" height="205"
+                      fill="url(#curtainColor)"/>
+
+                <g stroke="#32091c" stroke-width="4" opacity=".4">
+                    <path d="M190 0V205M220 0V205M250 0V205
+                             M280 0V205M310 0V205M340 0V205"/>
+                </g>
+
+                <path d="M180 195H360"
+                      stroke="#d5a66c" stroke-width="4"/>
+
+            </g>
+
+            <!-- Butacas -->
+
+            <g id="seats"></g>
+
+            <!-- Gotita azul -->
+
+            <g transform="translate(143 222)">
+
+                <ellipse cy="15" rx="27" ry="30"
+                         fill="url(#blue)"/>
+
+                <circle cy="-15" r="31" fill="url(#blue)"/>
+
+                <ellipse cx="-12" cy="-29" rx="11" ry="5"
+                         fill="white" opacity=".25"/>
+
+                <ellipse cx="26" cy="13" rx="10" ry="17"
+                         fill="url(#blue)"/>
+
+            </g>
+
+            <!-- Gotita rosa -->
+
+            <g transform="translate(211 222)">
+
+                <ellipse cy="15" rx="27" ry="30"
+                         fill="url(#pink)"/>
+
+                <circle cy="-15" r="31" fill="url(#pink)"/>
+
+                <ellipse cx="-12" cy="-29" rx="11" ry="5"
+                         fill="white" opacity=".25"/>
+
+                <ellipse cx="-26" cy="13" rx="10" ry="17"
+                         fill="url(#pink)"/>
+
+            </g>
+
+            <!-- Palomitas -->
+
+            <g transform="translate(177 225)">
+
+                <path d="M-14 0H14L10 28H-10Z"
+                      fill="#fff0d5"/>
+
+                <path d="M-8 1L-5 27M0 1V27M8 1L5 27"
+                      stroke="#ce4359" stroke-width="4"/>
+
+                <g fill="#ffe4a4">
+                    <circle cx="-10" cy="-3" r="6"/>
+                    <circle cx="0" cy="-7" r="7"/>
+                    <circle cx="10" cy="-3" r="6"/>
+                    <circle cx="3" cy="-1" r="6"/>
+                </g>
+
+            </g>
+
+            <!-- Respaldo de butacas -->
+
+            <rect x="109" y="246" width="65" height="47"
+                  rx="13" fill="#77304c" stroke="#ad5775"/>
+
+            <rect x="179" y="246" width="65" height="47"
+                  rx="13" fill="#77304c" stroke="#ad5775"/>
+
+            <text x="142" y="273" text-anchor="middle"
+                  fill="#d6ae78" font-size="11">L ♡</text>
+
+            <text x="212" y="273" text-anchor="middle"
+                  fill="#d6ae78" font-size="11">K ♡</text>
+
+        </svg>
+
+    </div>
+
+    <p id="theaterMessage">
+        Ven, mi princesa. Guardé un lugarcito junto a mí.
+    </p>
+
+    <button class="action" id="startMovie" hidden>
+        Comenzar nuestra película 🍿
+    </button>
+
+</section>
+
+<section id="film" hidden>
+
+    <div class="film-label">NUESTROS RECUERDOS · 2026</div>
+
+    <h1>Mi año favorito</h1>
+
+    <div class="film-strip"></div>
+
+    <div class="photo-frame">
+
+        <img id="photo" alt="Un recuerdo de nosotros">
+
+        <div id="photoFallback" hidden>
+            <div style="font-size:45px">♡</div>
+            Un recuerdo que siempre llevaré conmigo.
+        </div>
+
+    </div>
+
+    <div class="film-strip"></div>
+
+    <div id="caption"></div>
+
+    <div class="progress">
+        <div id="progressBar"></div>
+    </div>
+
+    <div class="controls">
+
+        <button class="control" id="previous"
+                aria-label="Fotografía anterior">‹</button>
+
+        <button class="control" id="pause"
+                aria-label="Pausar película">Ⅱ</button>
+
+        <button class="control" id="next"
+                aria-label="Siguiente fotografía">›</button>
+
+    </div>
+
+    <p id="photoCounter">01 / 05</p>
+
+</section>
+
+<section id="credits" hidden>
+
+    <div class="film-label">CRÉDITOS FINALES</div>
+
+    <h1>Mi año favorito</h1>
+
+    <div class="credit-line">
+
+        <small>PROTAGONISTA PRINCIPAL</small>
+
+        <strong>Mi hermosa Karina 🩷</strong>
+
+    </div>
+
+    <div class="credit-line">
+
+        <small>SU COMPAÑERO DE AVENTURAS</small>
+
+        <strong>Leonardo, tu gotita azul 💙</strong>
+
+    </div>
+
+    <div class="credit-line">
+
+        <small>INVITADOS ESPECIALES</small>
+
+        <strong>
+            Simba<br>
+            Nala<br>
+            Kiara<br>
+            Kopa<br>
+            Kion
+        </strong>
+
+        <p>🐾</p>
+
+    </div>
+
+    <div class="credit-line">
+
+        <small>GUIÓN</small>
+
+        <strong>
+            Todos los momentos que hemos vivido juntos.
+        </strong>
+
+    </div>
+
+    <div class="credit-line">
+
+        <small>PRODUCCIÓN</small>
+
+        <strong>
+            Hecho con muchísimo amor para ti.
+        </strong>
+
+    </div>
+
+    <div class="credit-line">
+
+        <small>FECHA DE ESTRENO</small>
+
+        <strong>09 · 12 · 2025</strong>
+
+    </div>
+
+    <div class="credit-line">
+
+        <small>FECHA DE FINALIZACIÓN</small>
+
+        <strong style="font-size:60px;color:#ffc0df">∞</strong>
+
+    </div>
+
+    <div class="credit-line">
+
+        <h2>Continuará en 2027...</h2>
+
+    </div>
+
+    <button class="action" id="finalButton" hidden>
+        Una última escena ♡
+    </button>
+
+</section>
+
+<section id="final" hidden>
+
+    <div class="final-heart">💗</div>
+
+    <h1>Mi año favorito.</h1>
+
+    <p>
+        Si alguien me preguntara cuál fue mi parte
+        favorita de este año, seguramente terminaría
+        hablando de ti.
+    </p>
+
+    <p>
+        De nuestros abrazos, nuestras risas,
+        nuestros besitos, nuestras ocurrencias
+        y todos esos ratitos en los que pudimos
+        estar juntitos.
+    </p>
+
+    <p>
+        Me encantaría poder guardar cada uno
+        de esos momentos en una película
+        y reproducirlos cada vez que te extrañe.
+    </p>
+
+    <p>
+        Sé que cinco fotografías no son suficientes
+        para representar todo lo que hemos vivido.
+    </p>
+
+    <p>
+        Pero cada una guarda un pedacito de nuestra
+        historia, una historia que me emociona
+        seguir escribiendo contigo.
+    </p>
+
+    <h2>
+        Mi escena favorita siempre será
+        aquella en la que estés tú.
+    </h2>
+
+    <p>
+        Gracias por formar parte de mi 2026,
+        mi hermosa gotita rosa.
+    </p>
+
+    <p>
+        Espero que el próximo año podamos llenar
+        otra película con muchísimos recuerdos nuevos.
+    </p>
+
+    <h2>Te amo, Karina.</h2>
+
+    <p>
+        Con todo mi amor,<br>
+        Tu gotita azul. 💙
+    </p>
+
+    <p style="color:#e4a3cb">
+        Todavía te esperan 5 sorpresas más,
+        mi princesa. ♡
+    </p>
+
+    <button class="action" onclick="location.reload()">
+        Volver a ver nuestra película 🍿
+    </button>
+
+</section>
+
+</section>
+
+<a class="back" href="../index.html">
+    ← Volver al calendario
+</a>
+
+</main>
+
+<script>
+
+// Fecha de desbloqueo: 26 de diciembre
+const unlockDate = Date.UTC(2026, 11, 26, 6, 0, 0);
+
+function updateCountdown() {
+
+    const remaining = unlockDate - Date.now();
+
+    if (remaining <= 0) {
+
+        document.getElementById("locked").hidden = true;
+        document.getElementById("unlocked").hidden = false;
+
+        return;
+    }
+
+    document.getElementById("locked").hidden = false;
+    document.getElementById("unlocked").hidden = true;
+
+    const total = Math.floor(remaining / 1000);
+
+    const values = {
+        days: Math.floor(total / 86400),
+        hours: Math.floor(total / 3600) % 24,
+        minutes: Math.floor(total / 60) % 60,
+        seconds: total % 60
+    };
+
+    Object.entries(values).forEach(([id, value]) => {
+
+        document.getElementById(id).textContent =
+            String(value).padStart(2, "0");
+
+    });
+}
+
+// Estrellas del fondo
+
+function createStars() {
+
+    const container = document.getElementById("stars");
+
+    for (let i = 0; i < 65; i++) {
+
+        const star = document.createElement("span");
+
+        star.className = "star";
+        star.textContent = i % 5 === 0 ? "✧" : "·";
+
+        star.style.left = Math.random() * 100 + "%";
+        star.style.top = Math.random() * 100 + "%";
+        star.style.fontSize = 8 + Math.random() * 12 + "px";
+        star.style.animationDelay = Math.random() * 4 + "s";
+
+        container.appendChild(star);
+    }
+}
+
+// Butacas
+
+let seats = "";
+
+for (let i = 0; i < 8; i++) {
+
+    seats += `
+        <rect x="${i * 47 - 5}" y="245"
+              width="43" height="48"
+              rx="10" fill="#4c1c35"
+              stroke="#78364e"/>
+    `;
+}
+
+document.getElementById("seats").innerHTML = seats;
+
+// Entrar al cine
+
+document.getElementById("ticket")
+    .addEventListener("click", function() {
+
+        if (Date.now() < unlockDate) return;
+
+        this.disabled = true;
+
+        document.getElementById("entrance").hidden = true;
+        document.getElementById("theater").hidden = false;
+
+        window.scrollTo({top: 0, behavior: "smooth"});
+
+        setTimeout(() => {
+
+            document.body.classList.add("movie");
+
+            document.getElementById("cinema")
+                .classList.add("open");
+
+            document.getElementById("theaterMessage")
+                .textContent =
+                "Las luces se apagan... Nuestra película está por comenzar.";
+
+        }, 1800);
+
+        setTimeout(() => {
+
+            document.getElementById("theaterTitle")
+                .textContent = "Una película de nosotros";
+
+            document.getElementById("startMovie").hidden = false;
+
+        }, 5500);
+
+    });
+
+// Fotografías
+
+const memories = [
+
+    {
+        image: "../imagenes/cine-1.jpg",
+        text: "Hay momentos que parecen pequeños, pero que terminan ocupando un lugar enorme en mi corazón."
+    },
+
+    {
+        image: "../imagenes/cine-2.jpg",
+        text: "Me encanta poder mirar nuestras fotografías y recordar lo bonito que es compartir mi tiempo contigo."
+    },
+
+    {
+        image: "../imagenes/cine-3.jpg",
+        text: "Si pudiera regresar a nuestros recuerdos, me quedaría un ratito más abrazándote."
+    },
+
+    {
+        image: "../imagenes/cine-4.jpg",
+        text: "Qué bonito fue coincidir contigo y comenzar a llenar nuestras vidas de pequeños momentos juntos."
+    },
+
+    {
+        image: "../imagenes/cine-5.jpg",
+        text: "Y lo más bonito de nuestra película es que todavía nos quedan muchísimas escenas por vivir."
+    }
+
+];
+
+const photo = document.getElementById("photo");
+const caption = document.getElementById("caption");
+const fallback = document.getElementById("photoFallback");
+
+const progressBar = document.getElementById("progressBar");
+
+const previous = document.getElementById("previous");
+const next = document.getElementById("next");
+const pause = document.getElementById("pause");
+
+const duration = 8500;
+
+let current = 0;
+let elapsed = 0;
+let playing = false;
+let filmActive = false;
+let lastTime = null;
+let animationFrame = null;
+let photoVersion = 0;
+
+function showMemory(index) {
+
+    current = index;
+    elapsed = 0;
+    lastTime = null;
+
+    progressBar.style.width = "0%";
+
+    const version = ++photoVersion;
+
+    photo.classList.remove("visible");
+    fallback.hidden = true;
+
+    caption.textContent = memories[index].text;
+
+    document.getElementById("photoCounter").textContent =
+        String(index + 1).padStart(2, "0") + " / 05";
+
+    previous.disabled = index === 0;
+
+    const image = new Image();
+
+    image.onload = () => {
+
+        if (version !== photoVersion) return;
+
+        photo.src = image.src;
+
+        requestAnimationFrame(() => {
+
+            if (version === photoVersion) {
+                photo.classList.add("visible");
+            }
+
+        });
+    };
+
+    image.onerror = () => {
+
+        if (version !== photoVersion) return;
+
+        photo.classList.remove("visible");
+        fallback.hidden = false;
+
+    };
+
+    image.src = memories[index].image;
+
+}
+
+function movieLoop(time) {
+
+    if (!filmActive) return;
+
+    if (lastTime === null) {
+        lastTime = time;
+    }
+
+    const delta = Math.min(time - lastTime, 100);
+
+    lastTime = time;
+
+    if (playing) {
+
+        elapsed += delta;
+
+        progressBar.style.width =
+            Math.min(elapsed / duration * 100, 100) + "%";
+
+        if (elapsed >= duration) {
+
+            if (current < memories.length - 1) {
+
+                showMemory(current + 1);
+
+            } else {
+
+                showCredits();
+                return;
+
+            }
+        }
+    }
+
+    animationFrame = requestAnimationFrame(movieLoop);
+}
+
+document.getElementById("startMovie")
+    .addEventListener("click", function() {
+
+        if (Date.now() < unlockDate) return;
+
+        this.disabled = true;
+
+        document.getElementById("theater").hidden = true;
+        document.getElementById("film").hidden = false;
+
+        filmActive = true;
+        playing = true;
+
+        showMemory(0);
+
+        animationFrame = requestAnimationFrame(movieLoop);
+
+        window.scrollTo({top: 0, behavior: "smooth"});
+
+    });
+
+previous.addEventListener("click", () => {
+
+    if (filmActive && current > 0) {
+        showMemory(current - 1);
+    }
+
+});
+
+next.addEventListener("click", () => {
+
+    if (!filmActive) return;
+
+    if (current < memories.length - 1) {
+
+        showMemory(current + 1);
+
+    } else {
+
+        showCredits();
+
+    }
+});
+
+pause.addEventListener("click", () => {
+
+    if (!filmActive) return;
+
+    playing = !playing;
+
+    pause.textContent = playing ? "Ⅱ" : "▶";
+
+    pause.setAttribute(
+        "aria-label",
+        playing ? "Pausar película" : "Reproducir película"
+    );
+
+});
+
+// Deslizar las fotografías en el iPhone
+
+let touchStart = 0;
+
+photo.addEventListener("touchstart", event => {
+
+    touchStart = event.changedTouches[0].clientX;
+
+}, {passive: true});
+
+photo.addEventListener("touchend", event => {
+
+    const distance =
+        event.changedTouches[0].clientX - touchStart;
+
+    if (distance < -45) {
+        next.click();
+    }
+
+    if (distance > 45) {
+        previous.click();
+    }
+
+}, {passive: true});
+
+// Pausar al salir de la pestaña
+
+document.addEventListener("visibilitychange", () => {
+
+    if (document.hidden && filmActive) {
+
+        playing = false;
+        pause.textContent = "▶";
+        pause.setAttribute("aria-label", "Reproducir película");
+
+    }
+});
+
+// Créditos finales
+
+function showCredits() {
+
+    if (!filmActive) return;
+
+    filmActive = false;
+    playing = false;
+
+    cancelAnimationFrame(animationFrame);
+
+    document.getElementById("film").hidden = true;
+    document.getElementById("credits").hidden = false;
+
+    window.scrollTo({top: 0, behavior: "smooth"});
+
+    const lines = document.querySelectorAll(".credit-line");
+
+    lines.forEach((line, index) => {
+
+        setTimeout(() => {
+
+            line.classList.add("visible");
+
+            if (index > 0) {
+
+                line.scrollIntoView({
+                    behavior: "smooth",
+                    block: "center"
+                });
+
+            }
+
+        }, 800 + index * 2200);
+
+    });
+
+    setTimeout(() => {
+
+        const button = document.getElementById("finalButton");
+
+        button.hidden = false;
+
+        button.scrollIntoView({
+            behavior: "smooth",
+            block: "center"
+        });
+
+    }, 800 + lines.length * 2200);
+
+}
+
+// Corazones y estrellas
+
+function createParticles(amount) {
+
+    const container = document.getElementById("particles");
+
+    const symbols = ["♡", "♥", "✧", "💙", "🩷"];
+
+    for (let i = 0; i < amount; i++) {
+
+        const particle = document.createElement("span");
+
+        particle.className = "particle";
+        particle.textContent = symbols[i % symbols.length];
+
+        particle.style.left = Math.random() * 100 + "%";
+        particle.style.fontSize = 12 + Math.random() * 22 + "px";
+        particle.style.color = i % 2 ? "#ff9acb" : "#8ed7ff";
+
+        const duration = 4 + Math.random() * 5;
+        const delay = Math.random() * 2;
+
+        particle.style.animationDuration = duration + "s";
+        particle.style.animationDelay = delay + "s";
+        particle.style.animationFillMode = "both";
+
+        container.appendChild(particle);
+
+        setTimeout(() => {
+
+            particle.remove();
+
+        }, (duration + delay) * 1000 + 100);
+
+    }
+}
+
+document.getElementById("finalButton")
+    .addEventListener("click", function() {
+
+        this.disabled = true;
+        this.hidden = true;
+
+        document.getElementById("final").hidden = false;
+
+        createParticles(100);
+
+        document.getElementById("final").scrollIntoView({
+            behavior: "smooth",
+            block: "start"
+        });
+
+    });
+
+createStars();
+updateCountdown();
+
+setInterval(updateCountdown, 1000);
+
+</script>
+
+</body>
+</html>

@@ -1,0 +1,1100 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nuestra Navidad 💗</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    background: radial-gradient(ellipse at top, #301536, #100819 55%, #030205);
+    color: #ffe1f2;
+    font-family: Georgia, serif;
+    text-align: center;
+    overflow-x: hidden;
+}
+
+main {
+    position: relative;
+    z-index: 2;
+    width: min(94%, 480px);
+    margin: auto;
+    padding: 30px 0 50px;
+}
+
+.date {
+    color: #dc91c4;
+    letter-spacing: 4px;
+    font-size: 12px;
+}
+
+h1 {
+    font-size: 30px;
+    color: #ffc2e4;
+    text-shadow: 0 0 22px #ed599977;
+}
+
+p {
+    line-height: 1.8;
+}
+
+.scene {
+    position: relative;
+    width: 100%;
+    margin: 20px auto;
+    border-radius: 24px;
+    overflow: hidden;
+    border: 1px solid #ba719755;
+    box-shadow: 0 0 35px #e85ca51c;
+}
+
+.scene svg {
+    display: block;
+    width: 100%;
+}
+
+button {
+    font-family: inherit;
+    color: #ffe5f4;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+}
+
+button:disabled {
+    cursor: default;
+}
+
+.gifts {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    margin: 22px 0;
+}
+
+.gift {
+    border: 1px solid #b76e9b;
+    border-radius: 16px;
+    padding: 15px 5px;
+    background: linear-gradient(145deg, #49233f, #25122f);
+    transition: .4s;
+}
+
+.gift span {
+    display: block;
+    font-size: 33px;
+    margin-bottom: 8px;
+    animation: float 2.5s ease-in-out infinite;
+}
+
+.gift.opened {
+    background: #542a4655;
+    border-color: #e9a5cc;
+    opacity: .75;
+}
+
+.gift.opened span {
+    animation: none;
+}
+
+.message {
+    min-height: 95px;
+    padding: 18px;
+    border-radius: 16px;
+    background: #ffffff08;
+    border: 1px solid #ffffff16;
+    line-height: 1.7;
+}
+
+.progress {
+    height: 7px;
+    border-radius: 20px;
+    background: #ffffff15;
+    overflow: hidden;
+}
+
+.progress div {
+    height: 100%;
+    width: 0;
+    background: linear-gradient(90deg, #69c7ff, #ff9acb);
+    transition: width .5s;
+}
+
+#counter {
+    color: #e9a6d0;
+    font-size: 13px;
+}
+
+#special {
+    margin-top: 30px;
+    animation: appear 1.5s both;
+}
+
+.big-gift {
+    display: block;
+    margin: 20px auto;
+    background: none;
+    border: none;
+    padding: 0;
+    width: 180px;
+    filter: drop-shadow(0 0 20px #ff75bd66);
+    animation: float 2.5s infinite ease-in-out;
+}
+
+.big-gift svg {
+    width: 100%;
+    overflow: visible;
+}
+
+.big-gift.open {
+    animation: none;
+}
+
+.big-gift .lid {
+    transition: transform 1.4s, opacity 1.4s;
+}
+
+.big-gift.open .lid {
+    transform: translateY(-75px) rotate(-12deg);
+    opacity: 0;
+}
+
+.big-gift .light {
+    opacity: 0;
+    transition: opacity 1s;
+}
+
+.big-gift.open .light {
+    opacity: 1;
+}
+
+#final {
+    margin-top: 30px;
+    padding: 25px 20px;
+    border: 1px solid #db8bb866;
+    border-radius: 24px;
+    background: linear-gradient(145deg, #48213a88, #171024);
+    animation: appear 2s both;
+}
+
+.final-heart {
+    font-size: 65px;
+    animation: heartbeat 1.8s infinite;
+    filter: drop-shadow(0 0 15px #ff7cbb);
+}
+
+.action {
+    border: 1px solid #e5a3c9;
+    border-radius: 30px;
+    background: #6b315d;
+    padding: 13px 22px;
+    margin-top: 15px;
+}
+
+.back {
+    display: inline-block;
+    margin-top: 25px;
+    color: #e1a4ca;
+    text-decoration: none;
+    font-size: 14px;
+}
+
+.countdown {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 8px;
+    margin: 30px 0;
+}
+
+.time {
+    padding: 16px 4px;
+    border: 1px solid #b36c9855;
+    border-radius: 12px;
+    background: #ffffff08;
+}
+
+.time strong {
+    display: block;
+    font-size: 27px;
+}
+
+.time small {
+    color: #d6a4c7;
+    font-size: 11px;
+}
+
+#snow, #particles {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    overflow: hidden;
+}
+
+#snow {
+    z-index: 1;
+}
+
+#particles {
+    z-index: 5;
+}
+
+.snowflake {
+    position: absolute;
+    top: -30px;
+    color: white;
+    animation: snow linear infinite;
+    opacity: .6;
+}
+
+.particle {
+    position: absolute;
+    bottom: -40px;
+    animation: rise ease-out forwards;
+}
+
+.tree-light {
+    animation: twinkle 2s infinite alternate;
+}
+
+.cat-tail {
+    transform-box: fill-box;
+    transform-origin: left center;
+    animation: tail 2s infinite alternate ease-in-out;
+}
+
+.cat-body {
+    transform-box: fill-box;
+    transform-origin: center bottom;
+}
+
+.cat.happy .cat-body {
+    animation: jump .55s ease-in-out 3;
+}
+
+.cat .toy {
+    opacity: 0;
+    transition: opacity .6s;
+}
+
+.cat.happy .toy {
+    opacity: 1;
+}
+
+.breath {
+    transform-box: fill-box;
+    transform-origin: center bottom;
+    animation: breathe 3s infinite ease-in-out;
+}
+
+@keyframes snow {
+    to { transform: translate(45px, 110vh) rotate(180deg); }
+}
+
+@keyframes rise {
+    0% { opacity: 0; transform: translateY(0) scale(.5); }
+    15% { opacity: 1; }
+    100% { opacity: 0; transform: translateY(-110vh) rotate(50deg); }
+}
+
+@keyframes float {
+    50% { transform: translateY(-6px); }
+}
+
+@keyframes heartbeat {
+    50% { transform: scale(1.12); }
+}
+
+@keyframes appear {
+    from { opacity: 0; transform: translateY(15px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes twinkle {
+    from { opacity: .35; }
+    to { opacity: 1; }
+}
+
+@keyframes tail {
+    from { transform: rotate(-8deg); }
+    to { transform: rotate(12deg); }
+}
+
+@keyframes jump {
+    50% { transform: translateY(-9px); }
+}
+
+@keyframes breathe {
+    50% { transform: scaleY(1.025); }
+}
+</style>
+</head>
+
+<body>
+
+<div id="snow"></div>
+<div id="particles"></div>
+
+<main>
+
+<div class="date">25 · 12 · 2026</div>
+
+<section id="locked" hidden>
+
+    <h1>Un regalito más 🔒</h1>
+
+    <p>
+        Todavía no es Navidad, mi princesa.
+        Este regalito tiene que esperar un poquito.
+    </p>
+
+    <div class="countdown">
+        <div class="time">
+            <strong id="days">00</strong>
+            <small>DÍAS</small>
+        </div>
+
+        <div class="time">
+            <strong id="hours">00</strong>
+            <small>HORAS</small>
+        </div>
+
+        <div class="time">
+            <strong id="minutes">00</strong>
+            <small>MINUTOS</small>
+        </div>
+
+        <div class="time">
+            <strong id="seconds">00</strong>
+            <small>SEGUNDOS</small>
+        </div>
+    </div>
+
+</section>
+
+<section id="unlocked" hidden>
+
+<h1>¿De verdad pensabas que ya había terminado?</h1>
+
+<p>
+    JAJAJAJAJA, feliz Navidad, mi princesa.
+    Todavía tenemos algunos regalitos que abrir.
+    ♡
+</p>
+
+<div class="scene">
+
+<svg viewBox="0 0 360 350">
+
+<defs>
+
+    <linearGradient id="wall" x2="0" y2="1">
+        <stop stop-color="#281832"/>
+        <stop offset="1" stop-color="#563149"/>
+    </linearGradient>
+
+    <radialGradient id="blue" cx="32%" cy="25%" r="75%">
+        <stop stop-color="#d1f6ff"/>
+        <stop offset=".4" stop-color="#69cfff"/>
+        <stop offset="1" stop-color="#168ce1"/>
+    </radialGradient>
+
+    <radialGradient id="pink" cx="32%" cy="25%" r="75%">
+        <stop stop-color="#ffe1f2"/>
+        <stop offset=".4" stop-color="#ff9acb"/>
+        <stop offset="1" stop-color="#e6509d"/>
+    </radialGradient>
+
+    <radialGradient id="warm">
+        <stop stop-color="#ffcf7c" stop-opacity=".4"/>
+        <stop offset="1" stop-color="#ffcf7c" stop-opacity="0"/>
+    </radialGradient>
+
+    <filter id="glow">
+        <feGaussianBlur stdDeviation="3" result="blur"/>
+        <feMerge>
+            <feMergeNode in="blur"/>
+            <feMergeNode in="SourceGraphic"/>
+        </feMerge>
+    </filter>
+
+    <clipPath id="windowClip">
+        <rect x="25" y="24" width="106" height="115" rx="5"/>
+    </clipPath>
+
+</defs>
+
+<!-- Habitación -->
+
+<rect width="360" height="350" fill="url(#wall)"/>
+<rect y="250" width="360" height="100" fill="#30202e"/>
+
+<path d="M0 250H360" stroke="#986379" stroke-width="4"/>
+
+<!-- Ventana -->
+
+<rect x="20" y="19" width="116" height="125"
+      rx="8" fill="#a57490"/>
+
+<rect x="25" y="24" width="106" height="115"
+      rx="5" fill="#10152e"/>
+
+<g clip-path="url(#windowClip)">
+    <circle cx="100" cy="52" r="19" fill="#fff1ca"/>
+    <circle cx="108" cy="45" r="18" fill="#10152e"/>
+    <g id="windowStars"></g>
+    <path d="M15 133Q50 94 84 133Q110 106 145 135V150H15Z"
+          fill="#d0d4e8"/>
+</g>
+
+<path d="M78 24V139M25 82H131"
+      stroke="#a57490" stroke-width="4"/>
+
+<path d="M17 15Q45 65 17 145H7V15Z" fill="#783651"/>
+<path d="M139 15Q111 65 139 145H149V15Z" fill="#783651"/>
+
+<!-- Árbol navideño -->
+
+<circle cx="265" cy="151" r="115" fill="url(#warm)"/>
+
+<rect x="254" y="218" width="22" height="40"
+      rx="3" fill="#79523d"/>
+
+<path d="M265 45L218 119H239L202 174H225L185 234H345L305 174H328L291 119H312Z"
+      fill="#235c46"/>
+
+<path d="M265 45L240 119H252L229 174H246L217 234H185L225 174H202L239 119H218Z"
+      fill="#347b59"/>
+
+<path d="M233 112Q265 139 298 112
+         M216 166Q265 198 314 166
+         M200 218Q265 250 330 218"
+      fill="none" stroke="#edc477" stroke-width="3"/>
+
+<g id="treeLights"></g>
+
+<text x="265" y="55" font-size="34"
+      text-anchor="middle" fill="#ffe49b"
+      filter="url(#glow)">★</text>
+
+<!-- Regalos bajo el árbol -->
+
+<g>
+    <rect x="211" y="235" width="36" height="28" rx="3" fill="#9b6bd0"/>
+    <rect x="225" y="235" width="7" height="28" fill="#f7d7a0"/>
+
+    <rect x="290" y="230" width="38" height="33" rx="3" fill="#e57eae"/>
+    <rect x="305" y="230" width="7" height="33" fill="#ffe2a1"/>
+</g>
+
+<!-- Alfombra -->
+
+<ellipse cx="180" cy="293" rx="163" ry="40" fill="#75415b"/>
+<ellipse cx="180" cy="293" rx="151" ry="33"
+         fill="none" stroke="#bf789c" stroke-width="2"/>
+
+<!-- Gotitas -->
+
+<g id="couple"></g>
+
+<!-- Gatitos -->
+
+<g id="cats"></g>
+
+</svg>
+
+</div>
+
+<h2>Primero, nuestros bebés 🐾</h2>
+
+<p>
+    Hasta nuestros cinco gatitos tienen un regalito.
+    Ayúdame a entregárselos, mi amor.
+</p>
+
+<div class="gifts" id="giftButtons"></div>
+
+<div class="progress">
+    <div id="progressBar"></div>
+</div>
+
+<p id="counter">0 de 5 regalitos entregados</p>
+
+<div class="message" id="message">
+    Presiona el regalito de cualquiera de nuestros gatitos.
+    ♡
+</div>
+
+<section id="special" hidden>
+
+    <h2>Y ahora falta alguien...</h2>
+
+    <p>
+        La persona más especial de nuestro pequeño reino.
+    </p>
+
+    <button class="big-gift" id="specialGift"
+            aria-label="Abrir regalo de Karina">
+
+        <svg viewBox="0 0 180 180">
+
+            <g class="light" fill="#ffe5a0">
+                <circle cx="90" cy="85" r="65"
+                        opacity=".15"/>
+                <text x="90" y="75" font-size="65"
+                      text-anchor="middle">♥</text>
+            </g>
+
+            <rect x="24" y="80" width="132" height="86"
+                  rx="8" fill="#db6ba7"/>
+
+            <rect x="79" y="80" width="22" height="86"
+                  fill="#ffe0a1"/>
+
+            <g class="lid">
+
+                <path d="M90 61C20 45 38 3 66 24L90 61
+                         M90 61C160 45 142 3 114 24L90 61"
+                      fill="#ffd69b" stroke="#ffedc7"
+                      stroke-width="3"/>
+
+                <rect x="16" y="59" width="148" height="27"
+                      rx="6" fill="#f69ac9"/>
+
+                <rect x="79" y="59" width="22" height="27"
+                      fill="#ffe0a1"/>
+
+            </g>
+
+            <text x="90" y="139" text-anchor="middle"
+                  font-size="25" fill="white">K ♡</text>
+
+        </svg>
+
+    </button>
+
+    <p id="specialHint">Este es exclusivamente para ti.</p>
+
+</section>
+
+<section id="final" hidden>
+
+    <div class="final-heart">💗</div>
+
+    <h1>Feliz Navidad, mi princesa.</h1>
+
+    <p>
+        ¿De verdad pensabas que solamente serían
+        24 regalitos?
+    </p>
+
+    <p>
+        JAJAJAJAJA, todavía no te libras de
+        mi, mi amor.
+    </p>
+
+    <p>
+        Quería regalarte un poquito más de alegría
+        antes de que terminara este año.
+    </p>
+
+    <p>
+        Me encantaría que algún día nuestras Navidades
+        fueran así: tú y yo con nuestros gorritos,
+        nuestro arbolito y nuestros cinco gatitos
+        haciendo travesuras por toda la casa.
+    </p>
+
+    <p>
+        Simba, Nala, Kiara, Kopa y Kion.
+        Nuestro pequeño reino.
+        Nuestra pequeña familia.
+    </p>
+
+    <p>
+        No necesito que haya muchísimos regalos
+        debajo del árbol.
+        Compartir momentos bonitos contigo
+        ya significa muchísimo para mí.
+    </p>
+
+    <p>
+        Quiero despedir este año contigo
+        y comenzar el siguiente de la misma manera.
+    </p>
+
+    <h2>Te amo muchísimo, Karina.</h2>
+
+    <p>
+        Con todo mi amor,<br>
+        Tu gotita azul. 💙
+    </p>
+
+    <p style="color:#ffc1e3">
+        Y sí, mi princesa...<br>
+        Todavía te esperan 6 sorpresas más.
+        ♡
+    </p>
+
+    <button class="action" onclick="location.reload()">
+        Volver a nuestra Navidad ♡
+    </button>
+
+</section>
+
+</section>
+
+<a class="back" href="../index.html">
+    ← Volver al calendario
+</a>
+
+</main>
+
+<script>
+
+// 25 de diciembre a medianoche, horario de CDMX
+const unlockDate = Date.UTC(2026, 11, 25, 6, 0, 0);
+
+const cats = [
+    {
+        name: "Simba",
+        color: "#e9a04c",
+        stripe: "#b76c35",
+        type: "tabby",
+        toy: "🐟",
+        message: "¡Simba recibió su pescadito! Nuestro pequeño rey ya tiene su regalo de Navidad."
+    },
+    {
+        name: "Nala",
+        color: "#f4ece8",
+        stripe: "#92909a",
+        type: "calico",
+        toy: "🧶",
+        message: "Nala recibió una bolita de estambre imaginaria. Qué bonito recuerdo el día que te regalé a nuestra pequeña Nala."
+    },
+    {
+        name: "Kiara",
+        color: "#99959e",
+        stripe: "#53515c",
+        type: "tabby",
+        toy: "🐭",
+        message: "¡Kiara recibió su ratoncito de juguete! Seguramente ya está pensando en todas las travesuras que hará."
+    },
+    {
+        name: "Kopa",
+        color: "#99959e",
+        stripe: "#53515c",
+        type: "tabby",
+        toy: "🧸",
+        message: "Kopa recibió un osito para acompañarlo mientras duerme. Otro pequeño consentido de nuestro reino."
+    },
+    {
+        name: "Kion",
+        color: "#c7c4c9",
+        stripe: "#a9a6ad",
+        type: "light",
+        toy: "⭐",
+        message: "Kion recibió una estrellita de Navidad. Ya están todos nuestros bebés con sus regalitos."
+    }
+];
+
+const opened = new Set();
+
+let initialized = false;
+let finished = false;
+
+function updateCountdown() {
+
+    const remaining = unlockDate - Date.now();
+
+    if (remaining <= 0) {
+
+        document.getElementById("locked").hidden = true;
+        document.getElementById("unlocked").hidden = false;
+
+        if (!initialized) {
+            initialized = true;
+            initializeScene();
+        }
+
+        return;
+    }
+
+    document.getElementById("locked").hidden = false;
+    document.getElementById("unlocked").hidden = true;
+
+    const total = Math.floor(remaining / 1000);
+
+    const values = {
+        days: Math.floor(total / 86400),
+        hours: Math.floor(total / 3600) % 24,
+        minutes: Math.floor(total / 60) % 60,
+        seconds: total % 60
+    };
+
+    Object.entries(values).forEach(([id, value]) => {
+        document.getElementById(id).textContent =
+            String(value).padStart(2, "0");
+    });
+}
+
+// Crear nieve
+
+function createSnow() {
+
+    const snow = document.getElementById("snow");
+
+    for (let i = 0; i < 45; i++) {
+
+        const flake = document.createElement("span");
+
+        flake.className = "snowflake";
+        flake.textContent = "❄";
+
+        flake.style.left = Math.random() * 100 + "%";
+        flake.style.fontSize = 7 + Math.random() * 11 + "px";
+        flake.style.animationDuration = 7 + Math.random() * 10 + "s";
+        flake.style.animationDelay = -Math.random() * 15 + "s";
+
+        snow.appendChild(flake);
+    }
+}
+
+// Dibujar nuestras gotitas
+
+function drop(x, y, color) {
+
+    const fill = `url(#${color})`;
+
+    return `
+        <g transform="translate(${x} ${y})">
+            <g class="breath">
+
+                <ellipse cy="20" rx="25" ry="29" fill="${fill}"/>
+
+                <ellipse cx="-14" cy="42" rx="13" ry="9" fill="${fill}"/>
+                <ellipse cx="14" cy="42" rx="13" ry="9" fill="${fill}"/>
+
+                <ellipse cx="-25" cy="18" rx="9" ry="16" fill="${fill}"/>
+                <ellipse cx="25" cy="18" rx="9" ry="16" fill="${fill}"/>
+
+                <circle cy="-20" r="36" fill="${fill}"/>
+
+                <ellipse cx="-14" cy="-37" rx="12" ry="6"
+                         fill="white" opacity=".6"/>
+
+                <ellipse cx="-12" cy="-19" rx="4.5" ry="9" fill="#171221"/>
+                <ellipse cx="12" cy="-19" rx="4.5" ry="9" fill="#171221"/>
+
+                <path d="M-33 -42Q-25 -89 15 -73L34 -42Z"
+                      fill="#c93652"/>
+
+                <rect x="-36" y="-47" width="72" height="12"
+                      rx="6" fill="#fff5ec"/>
+
+                <circle cx="15" cy="-73" r="9" fill="#fff5ec"/>
+
+            </g>
+        </g>
+    `;
+}
+
+// Dibujar cada gatito
+
+function drawCat(cat, index) {
+
+    const x = 36 + index * 72;
+
+    let markings = "";
+
+    if (cat.type === "tabby") {
+
+        markings = `
+            <path d="M-10 -16L-7 -9M0 -18V-10M10 -16L7 -9
+                     M-19 8L-11 12M19 8L11 12"
+                  stroke="${cat.stripe}" stroke-width="3"
+                  stroke-linecap="round"/>
+        `;
+
+    } else if (cat.type === "calico") {
+
+        markings = `
+            <ellipse cx="-9" cy="-10" rx="9" ry="8" fill="#92909a"/>
+            <ellipse cx="11" cy="-8" rx="7" ry="9" fill="#d9a06c"/>
+            <ellipse cx="9" cy="13" rx="12" ry="8" fill="#d9a06c"/>
+        `;
+
+    } else {
+
+        markings = `
+            <path d="M-5 -17L-3 -12M5 -17L3 -12"
+                  stroke="${cat.stripe}" stroke-width="2"
+                  opacity=".5"/>
+        `;
+    }
+
+    return `
+        <g class="cat" id="cat-${index}"
+           transform="translate(${x} 301)">
+
+            <g class="cat-body">
+
+                <path class="cat-tail"
+                      d="M17 12Q37 15 29 -9"
+                      stroke="${cat.color}"
+                      stroke-width="7"
+                      stroke-linecap="round"
+                      fill="none"/>
+
+                <ellipse cy="12" rx="23" ry="14" fill="${cat.color}"/>
+
+                <path d="M-19 -5L-17 -26L-4 -16
+                         L6 -16L18 -26L20 -4Z"
+                      fill="${cat.color}"/>
+
+                <path d="M-15 -20L-9 -14L-15 -11Z
+                         M15 -20L9 -14L15 -11Z"
+                      fill="#e9a7b7"/>
+
+                <ellipse cy="-5" rx="21" ry="17" fill="${cat.color}"/>
+
+                ${markings}
+
+                <ellipse cx="-8" cy="-5" rx="2.8" ry="4" fill="#302331"/>
+                <ellipse cx="8" cy="-5" rx="2.8" ry="4" fill="#302331"/>
+
+                <path d="M-3 2H3L0 5Z" fill="#d7809a"/>
+
+                <path d="M-6 6Q-3 9 0 5Q3 9 6 6"
+                      stroke="#705360" stroke-width="1.3" fill="none"/>
+
+                <path d="M-12 3L-24 0M-12 7L-24 9
+                         M12 3L24 0M12 7L24 9"
+                      stroke="#e9dbe3" stroke-width="1"/>
+
+                <ellipse cx="-10" cy="23" rx="8" ry="5" fill="${cat.color}"/>
+                <ellipse cx="10" cy="23" rx="8" ry="5" fill="${cat.color}"/>
+
+            </g>
+
+            <text class="toy" x="0" y="-34"
+                  text-anchor="middle" font-size="20">
+                ${cat.toy}
+            </text>
+
+            <text x="0" y="40" font-size="10"
+                  fill="#ffe3f0" text-anchor="middle">
+                ${cat.name}
+            </text>
+
+        </g>
+    `;
+}
+
+function initializeScene() {
+
+    document.getElementById("couple").innerHTML =
+        drop(77, 212, "blue") +
+        drop(149, 212, "pink") +
+        `
+        <path d="M101 225Q113 245 125 225"
+              stroke="#70caff" stroke-width="12"
+              stroke-linecap="round" fill="none"/>
+
+        <text x="113" y="125" font-size="28"
+              text-anchor="middle" fill="#ff9acb"
+              filter="url(#glow)">♥</text>
+        `;
+
+    document.getElementById("cats").innerHTML =
+        cats.map(drawCat).join("");
+
+    // Estrellas de la ventana
+
+    let stars = "";
+
+    for (let i = 0; i < 35; i++) {
+
+        stars += `
+            <circle cx="${28 + Math.random() * 100}"
+                    cy="${27 + Math.random() * 106}"
+                    r="${.5 + Math.random() * 1.2}"
+                    fill="white" opacity=".8"/>
+        `;
+    }
+
+    document.getElementById("windowStars").innerHTML = stars;
+
+    // Luces del árbol
+
+    let lights = "";
+
+    const colors = [
+        "#ff9acb",
+        "#ffe3a0",
+        "#a7dfff",
+        "#e1b1ff"
+    ];
+
+    for (let i = 0; i < 32; i++) {
+
+        const y = 80 + i * 4.5;
+        const width = (y - 45) * .34;
+        const x = 265 + Math.sin(i * 2.4) * width;
+
+        lights += `
+            <circle class="tree-light"
+                    cx="${x}" cy="${y}" r="3"
+                    fill="${colors[i % colors.length]}"
+                    filter="url(#glow)"
+                    style="animation-delay:${Math.random() * 2}s"/>
+        `;
+    }
+
+    document.getElementById("treeLights").innerHTML = lights;
+
+    // Botones de regalos
+
+    const container = document.getElementById("giftButtons");
+
+    cats.forEach((cat, index) => {
+
+        const button = document.createElement("button");
+
+        button.className = "gift";
+        button.innerHTML = `<span>🎁</span>${cat.name}`;
+
+        button.addEventListener("click", () => {
+            openGift(index, button);
+        });
+
+        container.appendChild(button);
+    });
+}
+
+function createParticles(amount) {
+
+    const container = document.getElementById("particles");
+    const symbols = ["♡", "♥", "✨", "❄", "💗", "💙"];
+
+    for (let i = 0; i < amount; i++) {
+
+        const particle = document.createElement("span");
+
+        particle.className = "particle";
+
+        particle.textContent =
+            symbols[Math.floor(Math.random() * symbols.length)];
+
+        particle.style.left = Math.random() * 100 + "%";
+        particle.style.fontSize = 12 + Math.random() * 24 + "px";
+        particle.style.color = i % 2 ? "#ff9acb" : "#8ed7ff";
+
+        const duration = 3 + Math.random() * 4;
+        const delay = Math.random() * 1.5;
+
+        particle.style.animationDuration = duration + "s";
+        particle.style.animationDelay = delay + "s";
+        particle.style.animationFillMode = "both";
+
+        container.appendChild(particle);
+
+        setTimeout(() => {
+            particle.remove();
+        }, (duration + delay) * 1000 + 100);
+    }
+}
+
+function openGift(index, button) {
+
+    if (Date.now() < unlockDate) return;
+
+    const cat = cats[index];
+
+    document.getElementById("message").textContent = cat.message;
+
+    if (opened.has(index)) return;
+
+    opened.add(index);
+
+    button.classList.add("opened");
+
+    button.innerHTML = `
+        <span>${cat.toy}</span>
+        ${cat.name} ♡
+    `;
+
+    document.getElementById(`cat-${index}`)
+        .classList.add("happy");
+
+    document.getElementById("progressBar").style.width =
+        opened.size / 5 * 100 + "%";
+
+    document.getElementById("counter").textContent =
+        `${opened.size} de 5 regalitos entregados`;
+
+    createParticles(12);
+
+    if (opened.size === 5) {
+
+        setTimeout(() => {
+
+            document.getElementById("special").hidden = false;
+
+            document.getElementById("special").scrollIntoView({
+                behavior: "smooth",
+                block: "center"
+            });
+
+        }, 1500);
+    }
+}
+
+// Regalo especial de Karina
+
+document.getElementById("specialGift")
+    .addEventListener("click", function() {
+
+        if (finished || opened.size !== 5) return;
+        if (Date.now() < unlockDate) return;
+
+        finished = true;
+
+        this.disabled = true;
+        this.classList.add("open");
+
+        document.getElementById("specialHint").textContent =
+            "Con muchísimo amor, para mi gotita rosa. ♡";
+
+        createParticles(100);
+
+        setTimeout(() => {
+
+            document.getElementById("final").hidden = false;
+
+            document.getElementById("final").scrollIntoView({
+                behavior: "smooth",
+                block: "start"
+            });
+
+        }, 2200);
+    });
+
+createSnow();
+updateCountdown();
+
+setInterval(updateCountdown, 1000);
+
+</script>
+
+</body>
+</html>

@@ -1,0 +1,1417 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nuestro pequeño reino 🐾</title>
+<style>
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{
+margin:0;
+min-height:100vh;
+background:radial-gradient(ellipse at top,#38203e,#140b20 55%,#030205);
+color:#ffe0f1;
+font-family:Georgia,serif;
+text-align:center;
+overflow-x:hidden
+}
+main{
+position:relative;
+z-index:2;
+width:min(94%,480px);
+margin:auto;
+padding:28px 0 50px
+}
+.date{font-size:12px;letter-spacing:4px;color:#dd9ac8}
+h1{color:#ffc1e3;font-size:30px;text-shadow:0 0 20px #f46ab455}
+p{line-height:1.8}
+button{
+font-family:inherit;
+color:#ffe3f1;
+cursor:pointer;
+-webkit-tap-highlight-color:transparent
+}
+.action{
+background:linear-gradient(145deg,#74375f,#3b204e);
+border:1px solid #d58fbe;
+border-radius:30px;
+padding:14px 24px;
+font-size:15px;
+margin:15px 0
+}
+.scene{
+position:relative;
+overflow:hidden;
+border:1px solid #c383ad66;
+border-radius:22px;
+background:#2c1a38;
+margin:20px 0;
+box-shadow:0 0 25px #e97cba18
+}
+.scene svg{display:block;width:100%}
+.rooms{
+display:grid;
+grid-template-columns:repeat(5,1fr);
+gap:5px;
+margin:18px 0
+}
+.room{
+background:#322039;
+border:1px solid #956387;
+border-radius:12px;
+padding:10px 2px;
+font-size:10px;
+transition:.3s
+}
+.room span{display:block;font-size:23px;margin-bottom:5px}
+.room.active{
+background:#794569;
+border-color:#ffc0e4;
+box-shadow:0 0 15px #ff83c633
+}
+.room.found{border-color:#9dd5ba}
+.room small{display:block;margin-top:5px;color:#b9e7c9}
+.progress{
+height:8px;
+background:#ffffff15;
+border-radius:20px;
+overflow:hidden;
+margin:12px 0
+}
+#progressBar{
+height:100%;
+width:0;
+background:linear-gradient(90deg,#73caff,#ff98cb);
+transition:width .5s
+}
+#counter{color:#e8a9d2;font-size:13px}
+#roomName{margin:18px 0 5px;color:#ffd0e8}
+#message{
+min-height:100px;
+padding:18px;
+border:1px solid #ffffff18;
+border-radius:15px;
+background:#ffffff08;
+line-height:1.7
+}
+.furniture{
+cursor:pointer;
+transform-box:fill-box;
+transform-origin:center;
+transition:filter .3s
+}
+.furniture:hover{filter:brightness(1.15)}
+.furniture:focus-visible{outline:3px solid #fff1c5}
+.furniture.shake{animation:shake .4s}
+.furniture.correct{animation:bounce .65s}
+.cat-pop{
+transform-box:fill-box;
+transform-origin:center bottom;
+animation:catPop .8s both
+}
+.cat-tail{
+transform-box:fill-box;
+transform-origin:left center;
+animation:tail 1.8s infinite alternate
+}
+.breath{
+transform-box:fill-box;
+transform-origin:center bottom;
+animation:breathe 3s infinite ease-in-out
+}
+.cat-collection{
+display:grid;
+grid-template-columns:repeat(5,1fr);
+gap:6px;
+margin:18px 0
+}
+.cat-card{
+background:#ffffff08;
+border:1px solid #ffffff17;
+border-radius:12px;
+padding:6px 2px;
+opacity:.4;
+transition:.5s
+}
+.cat-card svg{display:block;width:100%}
+.cat-card span{font-size:11px}
+.cat-card.rescued{
+opacity:1;
+border-color:#e8a3ce;
+background:#663b5c55;
+box-shadow:0 0 12px #e9a3ce22
+}
+#final{animation:appear 2s both}
+.final-message{
+padding:22px 18px;
+border:1px solid #d68bb755;
+border-radius:22px;
+background:linear-gradient(145deg,#43203c,#171024)
+}
+.big-heart{
+font-size:60px;
+animation:heartbeat 1.8s infinite;
+filter:drop-shadow(0 0 15px #ff7fbc)
+}
+.countdown{
+display:grid;
+grid-template-columns:repeat(4,1fr);
+gap:8px;
+margin:30px 0
+}
+.time{
+padding:16px 4px;
+background:#ffffff08;
+border:1px solid #c080aa55;
+border-radius:12px
+}
+.time strong{display:block;font-size:27px}
+.time small{font-size:10px;color:#d7a4c9}
+.back{
+display:inline-block;
+margin-top:30px;
+color:#dda5cb;
+font-size:14px;
+text-decoration:none
+}
+#stars,#particles{
+position:fixed;
+inset:0;
+overflow:hidden;
+pointer-events:none
+}
+#stars{z-index:1}
+#particles{z-index:5}
+.star{
+position:absolute;
+color:#eebcdd;
+animation:twinkle 3s infinite alternate
+}
+.particle{
+position:absolute;
+bottom:-40px;
+animation:rise linear both
+}
+@keyframes shake{
+25%{transform:translateX(-5px)}
+75%{transform:translateX(5px)}
+}
+@keyframes bounce{
+50%{transform:translateY(-9px)}
+}
+@keyframes catPop{
+from{opacity:0;transform:scale(.2) translateY(20px)}
+65%{opacity:1;transform:scale(1.12)}
+to{opacity:1;transform:scale(1)}
+}
+@keyframes tail{
+from{transform:rotate(-9deg)}
+to{transform:rotate(12deg)}
+}
+@keyframes breathe{
+50%{transform:scaleY(1.025)}
+}
+@keyframes heartbeat{
+50%{transform:scale(1.12)}
+}
+@keyframes appear{
+from{opacity:0;transform:translateY(15px)}
+to{opacity:1;transform:translateY(0)}
+}
+@keyframes twinkle{
+from{opacity:.15}
+to{opacity:.8}
+}
+@keyframes rise{
+from{opacity:1;transform:translateY(0)}
+to{opacity:0;transform:translateY(-115vh) rotate(65deg)}
+}
+</style>
+</head>
+
+<body>
+
+<div id="stars"></div>
+<div id="particles"></div>
+
+<main>
+
+<div class="date">27 · 12 · 2026</div>
+
+<section id="locked" hidden>
+
+<h1>Una pequeña aventura 🔒</h1>
+
+<p>
+Nuestros gatitos tienen preparada
+una sorpresa para ti, mi princesa.
+</p>
+
+<div class="countdown">
+<div class="time">
+<strong id="days">00</strong>
+<small>DÍAS</small>
+</div>
+<div class="time">
+<strong id="hours">00</strong>
+<small>HORAS</small>
+</div>
+<div class="time">
+<strong id="minutes">00</strong>
+<small>MINUTOS</small>
+</div>
+<div class="time">
+<strong id="seconds">00</strong>
+<small>SEGUNDOS</small>
+</div>
+</div>
+
+</section>
+
+<section id="unlocked" hidden>
+
+<section id="intro">
+
+<h1>¡Tenemos un problemita!</h1>
+
+<div class="scene" id="introScene"></div>
+
+<p>
+Mi princesa, dejé de vigilar a nuestros
+bebés durante cinco minutitos...
+</p>
+
+<p>
+¡Y ahora se escondieron por toda la casa! 😭
+</p>
+
+<p>
+Simba, Nala, Kiara, Kopa y Kion
+están jugando a las escondidas.
+</p>
+
+<button class="action" id="start">
+Vamos a buscarlos 🐾
+</button>
+
+</section>
+
+<section id="game" hidden>
+
+<h1>Nuestro pequeño reino</h1>
+
+<p>
+Explora las habitaciones y presiona
+los muebles para encontrar a nuestros bebés.
+</p>
+
+<div class="progress">
+<div id="progressBar"></div>
+</div>
+
+<p id="counter">0 de 5 gatitos encontrados</p>
+
+<div class="cat-collection" id="collection"></div>
+
+<div class="rooms" id="rooms"></div>
+
+<h2 id="roomName">Sala</h2>
+
+<div class="scene" id="roomScene"></div>
+
+<div id="message">
+¿Dónde estarán escondidos?
+</div>
+
+<button class="action" id="nextRoom">
+Buscar en otra habitación →
+</button>
+
+<button class="action" id="finish" hidden>
+Reunir a nuestra familia ♡
+</button>
+
+</section>
+
+<section id="final" hidden>
+
+<h1>¡Ya estamos todos!</h1>
+
+<div class="scene" id="familyScene"></div>
+
+<div class="final-message">
+
+<div class="big-heart">💗</div>
+
+<h2>Nuestro pequeño reino.</h2>
+
+<p>
+JAJAJAJAJA, gracias por ayudarme
+a encontrar a nuestros bebés,
+mi princesa.
+</p>
+
+<p>
+Seguramente volverán a esconderse
+cuando dejemos de vigilarlos.
+</p>
+
+<p>
+Pero qué bonito sería tener algún día
+una casita donde pudiéramos vivir
+todas estas pequeñas aventuras.
+</p>
+
+<p>
+Simba haciendo travesuras,
+Nala buscando un lugarcito para dormir,
+Kiara y Kopa confundiéndonos porque
+se parecen muchísimo,
+y Kion acompañándolos.
+</p>
+
+<p>
+Y nosotros dos, intentando cuidar
+nuestro pequeño reino mientras
+nuestros cinco bebés hacen un desastre.
+</p>
+
+<h2>
+Mi lugar favorito sería
+donde estemos todos juntos.
+</h2>
+
+<p>
+Gracias por compartir conmigo
+estos pequeños sueños,
+mi hermosa gotita rosa.
+</p>
+
+<h2>Te amo, Karina.</h2>
+
+<p>
+Con todo mi amor,<br>
+Tu gotita azul. 💙
+</p>
+
+<p style="color:#f2abd5">
+Todavía te esperan 4 sorpresas más. ♡
+</p>
+
+<button class="action" onclick="location.reload()">
+Jugar nuevamente 🐾
+</button>
+
+</div>
+
+</section>
+
+</section>
+
+<a class="back" href="../index.html">
+← Volver al calendario
+</a>
+
+</main>
+
+<script>
+
+// Fecha de desbloqueo
+const unlockDate = Date.UTC(2026, 11, 27, 6, 0, 0);
+
+function updateCountdown(){
+
+const remaining=unlockDate-Date.now();
+
+if(remaining<=0){
+document.getElementById("locked").hidden=true;
+document.getElementById("unlocked").hidden=false;
+return;
+}
+
+document.getElementById("locked").hidden=false;
+document.getElementById("unlocked").hidden=true;
+
+const total=Math.floor(remaining/1000);
+
+const values={
+days:Math.floor(total/86400),
+hours:Math.floor(total/3600)%24,
+minutes:Math.floor(total/60)%60,
+seconds:total%60
+};
+
+Object.entries(values).forEach(([id,value])=>{
+document.getElementById(id).textContent=
+String(value).padStart(2,"0");
+});
+
+}
+
+// Nuestros gatitos
+
+const cats=[
+{
+name:"Simba",
+color:"#e9a04c",
+stripe:"#b76c35",
+type:"tabby"
+},
+{
+name:"Nala",
+color:"#f5ece7",
+stripe:"#92909a",
+type:"calico"
+},
+{
+name:"Kiara",
+color:"#99959e",
+stripe:"#53515c",
+type:"tabby"
+},
+{
+name:"Kopa",
+color:"#99959e",
+stripe:"#53515c",
+type:"tabby"
+},
+{
+name:"Kion",
+color:"#c7c4c9",
+stripe:"#a9a6ad",
+type:"light"
+}
+];
+
+const rooms=[
+{
+name:"Sala",
+icon:"🛋️",
+items:["sofa","box","plant"],
+labels:["Sillón","Caja","Maceta"],
+spot:1,
+wall:"#67475f",
+floor:"#463041",
+message:"¡Encontraste a Simba! JAJAJAJA, nuestro pequeño rey estaba escondido dentro de una caja."
+},
+{
+name:"Cocina",
+icon:"🍳",
+items:["basket","chair","fridge"],
+labels:["Canasta","Silla","Refrigerador"],
+spot:0,
+wall:"#52666b",
+floor:"#3b474f",
+message:"¡Aquí estaba Nala! Se acomodó dentro de la canastita como si fuera su camita."
+},
+{
+name:"Habitación",
+icon:"🛏️",
+items:["bed","teddy","closet"],
+labels:["Cama","Osito","Armario"],
+spot:1,
+wall:"#70506e",
+floor:"#49354c",
+message:"¡Encontraste a Kiara! Estaba escondida detrás de un osito de peluche."
+},
+{
+name:"Jardín",
+icon:"🌷",
+items:["tree","flowers","plant"],
+labels:["Árbol","Flores","Maceta"],
+spot:0,
+wall:"#334e64",
+floor:"#365944",
+message:"¡Kopa estaba detrás del arbolito! Seguro salió a explorar nuestro jardín."
+},
+{
+name:"Estudio",
+icon:"📚",
+items:["books","box","chair"],
+labels:["Librero","Caja","Silla"],
+spot:2,
+wall:"#594b70",
+floor:"#393045",
+message:"¡Encontraste a Kion! Estaba escondido detrás de la sillita."
+}
+];
+
+const found=new Set();
+
+let currentRoom=0;
+let gameStarted=false;
+let gameFinished=false;
+
+// CORRECCIÓN DE LOS DEGRADADOS SVG
+
+let svgCounter=0;
+
+function svg(content){
+
+const id=++svgCounter;
+
+content=content
+.split("url(#blue)").join(`url(#blue-${id})`)
+.split("url(#pink)").join(`url(#pink-${id})`)
+.split("url(#love)").join(`url(#love-${id})`);
+
+return `
+<svg viewBox="0 0 360 310"
+xmlns="http://www.w3.org/2000/svg">
+
+<defs>
+
+<radialGradient id="blue-${id}"
+cx="35%" cy="25%" r="80%">
+<stop stop-color="#d1f6ff"/>
+<stop offset=".45" stop-color="#69cfff"/>
+<stop offset="1" stop-color="#168ce1"/>
+</radialGradient>
+
+<radialGradient id="pink-${id}"
+cx="35%" cy="25%" r="80%">
+<stop stop-color="#ffe1f2"/>
+<stop offset=".45" stop-color="#ff9acb"/>
+<stop offset="1" stop-color="#e6509d"/>
+</radialGradient>
+
+<linearGradient id="love-${id}">
+<stop stop-color="#70caff"/>
+<stop offset="1" stop-color="#ff91c7"/>
+</linearGradient>
+
+</defs>
+
+${content}
+
+</svg>`;
+}
+
+// GOTITAS CORREGIDAS
+// Cada gotita tiene un color de respaldo.
+
+function drop(x,y,color,scale=1){
+
+const backup=color==="blue"?"#69cfff":"#ff9acb";
+const fill=`url(#${color}) ${backup}`;
+
+return `
+<g transform="translate(${x} ${y}) scale(${scale})">
+
+<g class="breath">
+
+<ellipse cy="18" rx="26" ry="30"
+fill="${fill}"/>
+
+<ellipse cx="-14" cy="42" rx="13" ry="9"
+fill="${fill}"/>
+
+<ellipse cx="14" cy="42" rx="13" ry="9"
+fill="${fill}"/>
+
+<ellipse cx="-27" cy="16" rx="9" ry="16"
+fill="${fill}"/>
+
+<ellipse cx="27" cy="16" rx="9" ry="16"
+fill="${fill}"/>
+
+<circle cy="-22" r="38"
+fill="${fill}"/>
+
+<ellipse cx="-14" cy="-40" rx="13" ry="6"
+fill="white" opacity=".6"/>
+
+<ellipse cx="-12" cy="-20" rx="4.5" ry="9"
+fill="#171221"/>
+
+<ellipse cx="12" cy="-20" rx="4.5" ry="9"
+fill="#171221"/>
+
+</g>
+
+</g>`;
+}
+
+// Dibujar gatitos
+
+function catDrawing(cat,x,y,scale=1,showName=false){
+
+let markings="";
+
+if(cat.type==="tabby"){
+
+markings=`
+<path d="M-10 -17L-7 -10
+M0 -19V-11
+M10 -17L7 -10
+M-19 9L-11 13
+M19 9L11 13"
+stroke="${cat.stripe}"
+stroke-width="3"
+stroke-linecap="round"/>`;
+
+}else if(cat.type==="calico"){
+
+markings=`
+<ellipse cx="-10" cy="-10" rx="10" ry="9"
+fill="#92909a"/>
+<ellipse cx="11" cy="-9" rx="8" ry="9"
+fill="#dca46e"/>
+<ellipse cx="9" cy="13" rx="12" ry="8"
+fill="#dca46e"/>`;
+
+}else{
+
+markings=`
+<path d="M-5 -18L-3 -12M5 -18L3 -12"
+stroke="${cat.stripe}"
+stroke-width="2"
+opacity=".5"/>`;
+
+}
+
+return `
+<g transform="translate(${x} ${y}) scale(${scale})">
+
+<path class="cat-tail"
+d="M17 13Q39 17 30 -9"
+stroke="${cat.color}"
+stroke-width="7"
+stroke-linecap="round"
+fill="none"/>
+
+<ellipse cy="13" rx="24" ry="15"
+fill="${cat.color}"/>
+
+<path d="M-20 -5L-18 -28L-5 -17
+L6 -17L19 -28L21 -5Z"
+fill="${cat.color}"/>
+
+<path d="M-15 -21L-9 -15L-15 -11Z
+M15 -21L9 -15L15 -11Z"
+fill="#e7a4b7"/>
+
+<ellipse cy="-5" rx="22" ry="18"
+fill="${cat.color}"/>
+
+${markings}
+
+<ellipse cx="-8" cy="-6" rx="3" ry="4.5"
+fill="#302331"/>
+
+<ellipse cx="8" cy="-6" rx="3" ry="4.5"
+fill="#302331"/>
+
+<path d="M-3 2H3L0 5Z" fill="#d7809a"/>
+
+<path d="M-6 6Q-3 9 0 5Q3 9 6 6"
+stroke="#705360"
+stroke-width="1.3"
+fill="none"/>
+
+<path d="M-12 3L-25 0M-12 7L-25 9
+M12 3L25 0M12 7L25 9"
+stroke="#f1e5eb"
+stroke-width="1"/>
+
+<ellipse cx="-11" cy="25" rx="8" ry="5"
+fill="${cat.color}"/>
+
+<ellipse cx="11" cy="25" rx="8" ry="5"
+fill="${cat.color}"/>
+
+${showName?`
+<text y="45" text-anchor="middle"
+fill="#ffe4f2" font-size="12">
+${cat.name}
+</text>`:""}
+
+</g>`;
+}
+
+// Muebles
+
+function furniture(type){
+
+switch(type){
+
+case "sofa":
+return `
+<rect x="-44" y="-55" width="88" height="65"
+rx="15" fill="#b97c9e"/>
+<rect x="-48" y="-24" width="96" height="40"
+rx="12" fill="#d598b6"/>
+<rect x="-37" y="-17" width="34" height="22"
+rx="6" fill="#efb6ce"/>
+<rect x="3" y="-17" width="34" height="22"
+rx="6" fill="#efb6ce"/>
+<rect x="-39" y="14" width="8" height="10"
+fill="#624052"/>
+<rect x="31" y="14" width="8" height="10"
+fill="#624052"/>`;
+
+case "box":
+return `
+<path d="M-37 -32L0 -47L37 -32L0 -17Z"
+fill="#e4bc8e"/>
+<path d="M-37 -32V19L0 33V-17Z"
+fill="#ad805d"/>
+<path d="M37 -32V19L0 33V-17Z"
+fill="#c99b72"/>
+<path d="M-10 -43L27 -28L17 -24L-20 -39Z"
+fill="#f4d4a9"/>
+<text x="18" y="10" text-anchor="middle"
+fill="#79533e" font-size="17">♡</text>`;
+
+case "plant":
+return `
+<path d="M-24 -5H24L18 27H-18Z"
+fill="#cb8e83"/>
+<rect x="-28" y="-9" width="56" height="10"
+rx="3" fill="#e1ac9d"/>
+<path d="M0 -8V-65"
+stroke="#79a16f" stroke-width="5"/>
+<ellipse cx="-15" cy="-42" rx="13" ry="24"
+transform="rotate(-40 -15 -42)" fill="#7cae7d"/>
+<ellipse cx="16" cy="-48" rx="13" ry="24"
+transform="rotate(40 16 -48)" fill="#95c58e"/>
+<ellipse cy="-65" rx="11" ry="20"
+fill="#a6d29c"/>`;
+
+case "basket":
+return `
+<path d="M-31 -12Q-32 -65 0 -65Q32 -65 31 -12"
+stroke="#d8b083" stroke-width="8" fill="none"/>
+<path d="M-40 -16H40L30 28H-30Z"
+fill="#c69a6c"/>
+<path d="M-35 -5H35M-33 7H33M-31 19H31
+M-20 -15L-15 27M0 -15V27M20 -15L15 27"
+stroke="#e5c39b" stroke-width="3"/>
+<ellipse cy="-15" rx="40" ry="10"
+fill="#8f694e"/>`;
+
+case "chair":
+return `
+<rect x="-29" y="-65" width="58" height="52"
+rx="9" fill="#c597a9"/>
+<rect x="-34" y="-17" width="68" height="18"
+rx="6" fill="#e1b5c5"/>
+<path d="M-25 0L-29 32M25 0L29 32"
+stroke="#9c6d70" stroke-width="8"/>
+<path d="M-18 -52H18M-18 -38H18"
+stroke="#e9c4d1" stroke-width="4"/>`;
+
+case "fridge":
+return `
+<rect x="-34" y="-110" width="68" height="140"
+rx="9" fill="#d0dbe3"/>
+<path d="M-34 -59H34"
+stroke="#8a9eaf" stroke-width="3"/>
+<rect x="21" y="-97" width="5" height="26"
+rx="2" fill="#8696a7"/>
+<rect x="21" y="-48" width="5" height="36"
+rx="2" fill="#8696a7"/>
+<text x="-9" y="-20" font-size="19"
+fill="#d879a5">♥</text>`;
+
+case "bed":
+return `
+<rect x="-45" y="-65" width="90" height="85"
+rx="10" fill="#a36e98"/>
+<rect x="-39" y="-53" width="78" height="35"
+rx="9" fill="#f1d8e7"/>
+<rect x="-45" y="-25" width="90" height="47"
+rx="8" fill="#d58db9"/>
+<path d="M-45 -10H45"
+stroke="#efbbd8" stroke-width="4"/>
+<text x="0" y="13" text-anchor="middle"
+fill="#f8d7e9" font-size="20">♡</text>`;
+
+case "teddy":
+return `
+<circle cx="-20" cy="-57" r="12" fill="#c49a83"/>
+<circle cx="20" cy="-57" r="12" fill="#c49a83"/>
+<ellipse cy="5" rx="29" ry="33" fill="#c49a83"/>
+<ellipse cx="-27" cy="0" rx="13" ry="20"
+fill="#c49a83"/>
+<ellipse cx="27" cy="0" rx="13" ry="20"
+fill="#c49a83"/>
+<circle cy="-35" r="29" fill="#d8b29a"/>
+<circle cx="-10" cy="-39" r="3" fill="#503b3d"/>
+<circle cx="10" cy="-39" r="3" fill="#503b3d"/>
+<ellipse cy="-25" rx="13" ry="10" fill="#ecd0b8"/>
+<ellipse cy="-29" rx="5" ry="3" fill="#63494a"/>
+<path d="M-18 -6L0 0L18 -6V10L0 4L-18 10Z"
+fill="#e884ad"/>`;
+
+case "closet":
+return `
+<rect x="-40" y="-105" width="80" height="135"
+rx="5" fill="#ab7e78"/>
+<rect x="-35" y="-99" width="33" height="122"
+rx="3" fill="#c6988d"/>
+<rect x="2" y="-99" width="33" height="122"
+rx="3" fill="#c6988d"/>
+<circle cx="-8" cy="-34" r="4" fill="#eac7a2"/>
+<circle cx="8" cy="-34" r="4" fill="#eac7a2"/>`;
+
+case "tree":
+return `
+<rect x="-10" y="-45" width="20" height="73"
+rx="5" fill="#956b50"/>
+<circle cx="-23" cy="-60" r="28" fill="#6e9b6e"/>
+<circle cx="23" cy="-60" r="28" fill="#6e9b6e"/>
+<circle cy="-82" r="34" fill="#8cb782"/>
+<circle cx="-20" cy="-78" r="4" fill="#f2a6c5"/>
+<circle cx="20" cy="-64" r="4" fill="#f2a6c5"/>
+<circle cx="5" cy="-95" r="4" fill="#f2a6c5"/>`;
+
+case "flowers":
+return `
+<path d="M-25 28V-25M0 28V-45M25 28V-20"
+stroke="#8fbd83" stroke-width="4"/>
+<g fill="#f6a6ce">
+<circle cx="-25" cy="-30" r="14"/>
+<circle cx="25" cy="-25" r="14"/>
+</g>
+<circle cy="-50" r="17" fill="#bca0ed"/>
+<g fill="#ffe2a3">
+<circle cx="-25" cy="-30" r="5"/>
+<circle cx="25" cy="-25" r="5"/>
+<circle cy="-50" r="6"/>
+</g>`;
+
+case "books":
+return `
+<rect x="-41" y="-108" width="82" height="140"
+rx="5" fill="#ad8375"/>
+<rect x="-35" y="-102" width="70" height="128"
+fill="#684b4e"/>
+<path d="M-35 -61H35M-35 -17H35"
+stroke="#c69a87" stroke-width="5"/>
+${Array.from({length:15},(_,i)=>{
+
+const row=Math.floor(i/5);
+const col=i%5;
+const colors=[
+"#d49ab7","#9cb5cb","#d9b986",
+"#a7bb98","#bca2d8"
+];
+
+return `
+<rect x="${-30+col*12}"
+y="${-95+row*44}"
+width="10" height="32"
+rx="2" fill="${colors[i%5]}"/>`;
+
+}).join("")}`;
+
+default:
+return "";
+
+}
+}
+
+// Fondo de habitaciones
+
+function roomBackground(room){
+
+if(room.name==="Jardín"){
+
+return `
+<rect width="360" height="310" fill="#334e64"/>
+<circle cx="290" cy="45" r="27" fill="#fff0bd"/>
+<path d="M0 180Q90 110 180 180Q280 110 360 180V310H0Z"
+fill="#4d785c"/>
+<rect y="210" width="360" height="100" fill="#365944"/>
+<path d="M0 190H360"
+stroke="#d0b39a" stroke-width="5"/>
+${Array.from({length:12},(_,i)=>`
+<path d="M${i*32} 160V205"
+stroke="#d0b39a" stroke-width="7"/>
+`).join("")}`;
+
+}
+
+return `
+<rect width="360" height="310" fill="${room.wall}"/>
+<rect y="220" width="360" height="90" fill="${room.floor}"/>
+<path d="M0 220H360"
+stroke="#d5a7b0" stroke-width="3" opacity=".5"/>
+<rect x="25" y="20" width="105" height="83"
+rx="5" fill="#d4aab8"/>
+<rect x="30" y="25" width="95" height="73"
+rx="3" fill="#202c49"/>
+<circle cx="101" cy="44" r="15" fill="#fff0c3"/>
+<circle cx="107" cy="39" r="14" fill="#202c49"/>
+<path d="M77 25V98M30 61H125"
+stroke="#d4aab8" stroke-width="3"/>
+<rect x="242" y="25" width="70" height="65"
+rx="4" fill="#b58a83"/>
+<rect x="248" y="31" width="58" height="53"
+fill="#ead0df"/>
+<text x="277" y="67" font-size="30"
+text-anchor="middle" fill="#d57da9">♥</text>
+<ellipse cx="180" cy="260" rx="158" ry="37"
+fill="#ffffff" opacity=".09"/>`;
+
+}
+
+// Escena inicial
+
+document.getElementById("introScene").innerHTML=svg(`
+
+${roomBackground(rooms[0])}
+
+${drop(117,195,"blue",1.15)}
+${drop(243,195,"pink",1.15)}
+
+<text x="117" y="100" font-size="40"
+fill="#bcecff" text-anchor="middle">?</text>
+
+<text x="243" y="100" font-size="40"
+fill="#ffc1df" text-anchor="middle">?</text>
+
+<text x="180" y="280" text-anchor="middle"
+font-size="16" fill="#ffe2ef">
+¿Y nuestros bebés?
+</text>
+
+`);
+
+// Colección de gatitos
+
+function renderCollection(){
+
+document.getElementById("collection").innerHTML=
+cats.map((cat,index)=>`
+
+<div class="cat-card ${found.has(index)?"rescued":""}">
+
+<svg viewBox="0 0 80 75">
+${catDrawing(cat,38,36,.85)}
+</svg>
+
+<span>${found.has(index)?cat.name:"?"}</span>
+
+</div>
+
+`).join("");
+
+}
+
+// Botones de habitaciones
+
+function renderRooms(){
+
+const container=document.getElementById("rooms");
+
+container.innerHTML="";
+
+rooms.forEach((room,index)=>{
+
+const button=document.createElement("button");
+
+button.className="room";
+
+if(index===currentRoom){
+button.classList.add("active");
+}
+
+if(found.has(index)){
+button.classList.add("found");
+}
+
+button.innerHTML=`
+<span>${room.icon}</span>
+${room.name}
+<small>${found.has(index)?"✓":"?"}</small>
+`;
+
+button.addEventListener("click",()=>{
+
+if(gameFinished)return;
+
+currentRoom=index;
+renderRoom();
+
+});
+
+container.appendChild(button);
+
+});
+
+}
+
+// Dibujar habitación
+
+function renderRoom(){
+
+const room=rooms[currentRoom];
+const rescued=found.has(currentRoom);
+
+document.getElementById("roomName").textContent=
+room.icon+" "+room.name;
+
+const objects=room.items.map((item,index)=>{
+
+const x=60+index*120;
+
+return `
+<g transform="translate(${x} 245)">
+
+<g class="furniture"
+data-item="${index}"
+role="button"
+tabindex="0"
+aria-label="${room.labels[index]}">
+
+<rect x="-52" y="-125" width="104" height="170"
+fill="transparent"/>
+
+${furniture(item)}
+
+<text x="0" y="47" font-size="11"
+text-anchor="middle" fill="#ffe2f0">
+${room.labels[index]}
+</text>
+
+</g>
+</g>`;
+
+}).join("");
+
+document.getElementById("roomScene").innerHTML=svg(`
+
+${roomBackground(room)}
+
+${drop(160,120,"blue",.55)}
+${drop(205,120,"pink",.55)}
+
+${objects}
+
+<g id="discoveredCat" pointer-events="none">
+
+${rescued?`
+<g class="cat-pop">
+${catDrawing(cats[currentRoom],180,183,.85)}
+</g>`:""}
+
+</g>
+
+`);
+
+document.getElementById("message").textContent=
+rescued
+?`¡Ya encontramos a ${cats[currentRoom].name}! 🐾`
+:"Presiona algún mueble. Tal vez esté escondido ahí.";
+
+document.querySelectorAll(".furniture").forEach(item=>{
+
+item.addEventListener("click",()=>{
+searchFurniture(Number(item.dataset.item),item);
+});
+
+item.addEventListener("keydown",event=>{
+
+if(event.key==="Enter"||event.key===" "){
+event.preventDefault();
+searchFurniture(Number(item.dataset.item),item);
+}
+
+});
+
+});
+
+renderRooms();
+renderCollection();
+
+}
+
+// Buscar gatitos
+
+function searchFurniture(index,element){
+
+if(!gameStarted||gameFinished)return;
+if(Date.now()<unlockDate)return;
+
+const room=rooms[currentRoom];
+
+if(found.has(currentRoom)){
+
+document.getElementById("message").textContent=
+`¡${cats[currentRoom].name} ya está con nosotros! ♡`;
+
+return;
+
+}
+
+if(index!==room.spot){
+
+element.classList.remove("shake");
+
+void element.getBoundingClientRect();
+
+element.classList.add("shake");
+
+const messages=[
+"¡Aquí no está, mi princesa! Sigue buscando.",
+"Mmmm... solamente encontré polvito. JAJAJAJA.",
+"Creo que nuestros bebés son buenos escondiéndose.",
+"¡Por aquí tampoco! Prueba otro mueble."
+];
+
+document.getElementById("message").textContent=
+messages[Math.floor(Math.random()*messages.length)];
+
+return;
+
+}
+
+found.add(currentRoom);
+
+element.classList.add("correct");
+
+const x=60+index*120;
+
+document.getElementById("discoveredCat").innerHTML=`
+
+<g class="cat-pop">
+
+${catDrawing(cats[currentRoom],x,175,.95)}
+
+<text x="${x}" y="125" font-size="24"
+text-anchor="middle" fill="#ffacd5">♥</text>
+
+</g>
+
+`;
+
+document.getElementById("message").textContent=
+room.message;
+
+document.getElementById("progressBar").style.width=
+found.size/5*100+"%";
+
+document.getElementById("counter").textContent=
+`${found.size} de 5 gatitos encontrados`;
+
+renderRooms();
+renderCollection();
+
+createParticles(20);
+
+if(found.size===5){
+
+document.getElementById("nextRoom").hidden=true;
+document.getElementById("finish").hidden=false;
+
+document.getElementById("message").textContent=
+room.message+" ¡Ya encontramos a todos!";
+
+}
+
+}
+
+// Comenzar juego
+
+document.getElementById("start").addEventListener("click",()=>{
+
+if(Date.now()<unlockDate)return;
+
+gameStarted=true;
+
+document.getElementById("intro").hidden=true;
+document.getElementById("game").hidden=false;
+
+renderRoom();
+
+window.scrollTo({top:0,behavior:"smooth"});
+
+});
+
+// Siguiente habitación
+
+document.getElementById("nextRoom").addEventListener("click",()=>{
+
+if(found.size===5)return;
+
+for(let offset=1;offset<=rooms.length;offset++){
+
+const index=(currentRoom+offset)%rooms.length;
+
+if(!found.has(index)){
+
+currentRoom=index;
+renderRoom();
+return;
+
+}
+
+}
+
+});
+
+// Escena familiar
+
+document.getElementById("finish").addEventListener("click",()=>{
+
+if(found.size!==5||gameFinished)return;
+
+gameFinished=true;
+
+document.getElementById("game").hidden=true;
+document.getElementById("final").hidden=false;
+
+const family=cats.map((cat,index)=>{
+
+return catDrawing(
+cat,
+36+index*72,
+260,
+.85,
+true
+);
+
+}).join("");
+
+document.getElementById("familyScene").innerHTML=svg(`
+
+<rect width="360" height="310" fill="#29213d"/>
+
+<circle cx="290" cy="48" r="29" fill="#fff0c8"/>
+
+<circle cx="300" cy="40" r="27" fill="#29213d"/>
+
+${Array.from({length:65},()=>`
+
+<circle cx="${Math.random()*360}"
+cy="${Math.random()*170}"
+r="${.5+Math.random()*1.2}"
+fill="#fff1db" opacity=".75"/>
+
+`).join("")}
+
+<path d="M0 210Q90 170 180 210Q270 170 360 210V310H0Z"
+fill="#394c48"/>
+
+<rect x="65" y="100" width="230" height="125"
+rx="8" fill="#a97498"/>
+
+<path d="M45 110L180 35L315 110Z"
+fill="#784568"/>
+
+<rect x="90" y="135" width="55" height="55"
+rx="5" fill="#ffe0a3"/>
+
+<rect x="215" y="135" width="55" height="55"
+rx="5" fill="#ffe0a3"/>
+
+<path d="M117 135V190M90 162H145
+M242 135V190M215 162H270"
+stroke="#a97498" stroke-width="4"/>
+
+<rect x="155" y="150" width="50" height="75"
+rx="7" fill="#69415f"/>
+
+<text x="180" y="102" text-anchor="middle"
+font-size="13" fill="#ffe4f2">
+Nuestro pequeño reino
+</text>
+
+${drop(143,188,"blue",.95)}
+${drop(217,188,"pink",.95)}
+
+<path d="M166 202Q180 224 194 202"
+stroke="#75caff"
+stroke-width="12"
+stroke-linecap="round"
+fill="none"/>
+
+<path d="M180 143
+C125 108 156 79 180 105
+C204 79 235 108 180 143Z"
+fill="url(#love) #ff91c7"/>
+
+<g class="cat-pop">
+${family}
+</g>
+
+`);
+
+createParticles(110);
+
+window.scrollTo({top:0,behavior:"smooth"});
+
+});
+
+// Estrellas
+
+function createStars(){
+
+const container=document.getElementById("stars");
+
+for(let i=0;i<55;i++){
+
+const star=document.createElement("span");
+
+star.className="star";
+star.textContent=i%5===0?"✧":"·";
+
+star.style.left=Math.random()*100+"%";
+star.style.top=Math.random()*100+"%";
+star.style.fontSize=8+Math.random()*13+"px";
+star.style.animationDelay=Math.random()*4+"s";
+
+container.appendChild(star);
+
+}
+
+}
+
+// Corazones y huellitas
+
+function createParticles(amount){
+
+const container=document.getElementById("particles");
+
+const symbols=["🐾","♡","♥","✨","💙","🩷"];
+
+for(let i=0;i<amount;i++){
+
+const particle=document.createElement("span");
+
+particle.className="particle";
+
+particle.textContent=symbols[i%symbols.length];
+
+particle.style.left=Math.random()*100+"%";
+particle.style.fontSize=12+Math.random()*23+"px";
+particle.style.color=i%2?"#ff9acb":"#8ed7ff";
+
+const duration=3+Math.random()*5;
+const delay=Math.random()*1.8;
+
+particle.style.animationDuration=duration+"s";
+particle.style.animationDelay=delay+"s";
+
+container.appendChild(particle);
+
+setTimeout(()=>{
+particle.remove();
+},(duration+delay)*1000+100);
+
+}
+
+}
+
+createStars();
+updateCountdown();
+
+setInterval(updateCountdown,1000);
+
+</script>
+
+</body>
+</html>

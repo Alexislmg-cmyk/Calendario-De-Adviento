@@ -1,0 +1,2044 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mi primer deseo del 2027 ♡</title>
+
+<style>
+
+*{
+    box-sizing:border-box;
+}
+
+[hidden]{
+    display:none!important;
+}
+
+body{
+    margin:0;
+    min-height:100dvh;
+    background:radial-gradient(ellipse at top,#29203e,#100b1c 60%,#030205);
+    color:#ffe1ef;
+    font-family:Georgia,serif;
+    text-align:center;
+    overflow-x:hidden;
+}
+
+main{
+    position:relative;
+    z-index:2;
+    width:min(94%,500px);
+    margin:auto;
+    padding:30px 0 50px;
+}
+
+.date{
+    font-size:12px;
+    letter-spacing:4px;
+    color:#dba5ca;
+}
+
+h1{
+    font-size:29px;
+    color:#ffc5e4;
+    text-shadow:0 0 20px #ff81bd55;
+}
+
+p{
+    line-height:1.9;
+}
+
+button{
+    font-family:inherit;
+    cursor:pointer;
+    -webkit-tap-highlight-color:transparent;
+}
+
+.action{
+    background:linear-gradient(145deg,#824b70,#402546);
+    color:#ffe3f2;
+    border:1px solid #d89ec6;
+    border-radius:30px;
+    padding:15px 25px;
+    font-size:15px;
+    margin:15px 0;
+}
+
+.back{
+    display:inline-block;
+    margin-top:30px;
+    color:#d6a0c4;
+    text-decoration:none;
+    font-size:14px;
+}
+
+/* Cuenta regresiva */
+
+.countdown{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:8px;
+    margin:25px 0;
+}
+
+.time{
+    background:#ffffff09;
+    border:1px solid #d899c544;
+    border-radius:13px;
+    padding:15px 3px;
+}
+
+.time strong{
+    display:block;
+    font-size:27px;
+    font-variant-numeric:tabular-nums;
+}
+
+.time small{
+    font-size:10px;
+    color:#d7a4c9;
+}
+
+/* Cielo */
+
+#stars{
+    position:fixed;
+    inset:0;
+    pointer-events:none;
+    overflow:hidden;
+    z-index:0;
+}
+
+.star{
+    position:absolute;
+    color:#ffe5f4;
+    animation:twinkle 3s infinite alternate;
+}
+
+#fireworks{
+    position:fixed;
+    inset:0;
+    width:100%;
+    height:100%;
+    pointer-events:none;
+    z-index:5;
+}
+
+/* Azotea */
+
+.scene{
+    position:relative;
+    margin:25px 0;
+    overflow:hidden;
+    border-radius:22px;
+    border:1px solid #d39bc555;
+    box-shadow:0 0 35px #dc9bcc22;
+}
+
+.scene svg{
+    display:block;
+    width:100%;
+}
+
+.breath{
+    transform-box:fill-box;
+    transform-origin:center bottom;
+    animation:breathe 3s infinite ease-in-out;
+}
+
+.tail{
+    transform-box:fill-box;
+    transform-origin:left center;
+    animation:tail 2s infinite alternate;
+}
+
+.window-light{
+    animation:twinkle 5s infinite alternate;
+}
+
+#blueDrop,#pinkDrop{
+    transition:transform 2s ease-in-out;
+}
+
+#holdingHands,#hugArms,#loveHeart{
+    opacity:0;
+    transition:opacity 1.5s;
+}
+
+.scene.holding #holdingHands{
+    opacity:1;
+}
+
+.scene.hugging #blueDrop{
+    transform:translate(142px,278px);
+}
+
+.scene.hugging #pinkDrop{
+    transform:translate(218px,278px);
+}
+
+.scene.hugging #holdingHands{
+    opacity:0;
+}
+
+.scene.hugging #hugArms,
+.scene.hugging #loveHeart{
+    opacity:1;
+}
+
+#loveHeart{
+    transform-box:fill-box;
+    transform-origin:center;
+    animation:heartbeat 2s infinite;
+}
+
+#dialogue{
+    min-height:80px;
+    transition:opacity .5s;
+}
+
+#bigCount{
+    position:absolute;
+    top:35%;
+    left:50%;
+    transform:translate(-50%,-50%);
+    font-size:clamp(70px,20vw,120px);
+    color:#fff;
+    text-shadow:
+        0 0 20px #ff9acb,
+        0 0 45px #69cfff;
+    pointer-events:none;
+}
+
+#bigCount.pulse{
+    animation:countPulse .8s both;
+}
+
+/* Feliz año nuevo */
+
+#newYearMessage{
+    animation:appear 2s both;
+}
+
+.year{
+    font-size:clamp(70px,20vw,110px);
+    letter-spacing:7px;
+    font-weight:bold;
+    background:linear-gradient(
+        90deg,
+        #8edaff,
+        #fff0c5,
+        #ff9acb
+    );
+    background-clip:text;
+    -webkit-background-clip:text;
+    -webkit-text-fill-color:transparent;
+    filter:drop-shadow(0 0 20px #d99ac655);
+    margin:15px 0;
+}
+
+.celebration-title{
+    font-size:25px;
+    color:#ffe3b4;
+    letter-spacing:3px;
+}
+
+/* Carta final */
+
+#letterSection{
+    animation:appear 2s both;
+}
+
+.paper{
+    background:linear-gradient(135deg,#fff8ea,#f1ddce);
+    color:#684554;
+    text-align:left;
+    border:2px solid #d8b7a2;
+    border-radius:7px;
+    padding:30px 23px;
+    margin:25px 0;
+    box-shadow:0 15px 40px #0007;
+}
+
+.paper h2{
+    color:#a25c7b;
+    text-align:center;
+    font-size:26px;
+}
+
+.paper p{
+    font-size:16px;
+    line-height:1.9;
+}
+
+.paper-date{
+    font-size:12px;
+    color:#a28288;
+    text-align:right;
+}
+
+.signature{
+    text-align:right;
+    font-style:italic;
+    color:#a25c7b;
+}
+
+/* Gran final */
+
+#ending{
+    position:fixed;
+    inset:0;
+    z-index:100;
+    background:#000;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    overflow-y:auto;
+    padding:25px;
+}
+
+.ending-content{
+    width:min(100%,600px);
+}
+
+.ending-line{
+    opacity:0;
+    transform:translateY(12px);
+    transition:opacity 2s,transform 2s;
+    color:white;
+    font-size:clamp(17px,4.5vw,24px);
+    line-height:1.7;
+    margin:20px 0;
+}
+
+.ending-line.visible{
+    opacity:1;
+    transform:translateY(0);
+}
+
+#finalLove{
+    font-size:clamp(32px,9vw,55px);
+    color:#ff9acb;
+    text-shadow:0 0 30px #ff76bd66;
+}
+
+#infinity{
+    width:min(75%,280px);
+    margin:20px auto;
+    opacity:0;
+    transition:opacity 2s;
+}
+
+#infinity.visible{
+    opacity:1;
+}
+
+#infinityPath{
+    stroke-dasharray:700;
+    stroke-dashoffset:700;
+}
+
+#infinity.visible #infinityPath{
+    animation:drawInfinity 4s forwards ease-in-out;
+}
+
+#finalDate{
+    letter-spacing:3px;
+    font-size:17px;
+}
+
+#credits{
+    color:#c7a3bc;
+    font-size:12px;
+    letter-spacing:2px;
+}
+
+#endingButtons{
+    opacity:0;
+    transition:opacity 2s;
+}
+
+#endingButtons.visible{
+    opacity:1;
+}
+
+#endingButtons button{
+    background:transparent;
+    color:#d9b5cd;
+    border:1px solid #d9b5cd55;
+    border-radius:25px;
+    padding:12px 20px;
+    margin:10px;
+}
+
+#endingButtons a{
+    display:block;
+    color:#a88da2;
+    font-size:12px;
+    text-decoration:none;
+    margin:15px;
+}
+
+/* Animaciones */
+
+@keyframes twinkle{
+    from{opacity:.25}
+    to{opacity:1}
+}
+
+@keyframes breathe{
+    50%{transform:scaleY(1.025)}
+}
+
+@keyframes tail{
+    from{transform:rotate(-8deg)}
+    to{transform:rotate(12deg)}
+}
+
+@keyframes heartbeat{
+    50%{transform:scale(1.12)}
+}
+
+@keyframes countPulse{
+    from{opacity:0;scale:1.3}
+    30%{opacity:1}
+    to{opacity:1;scale:1}
+}
+
+@keyframes appear{
+    from{
+        opacity:0;
+        transform:translateY(15px);
+    }
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+}
+
+@keyframes drawInfinity{
+    to{stroke-dashoffset:0}
+}
+
+</style>
+</head>
+
+<body>
+
+<div id="stars"></div>
+
+<canvas id="fireworks" hidden></canvas>
+
+<main id="main">
+
+<div class="date">31 · 12 · 2026</div>
+
+<!-- Regalo bloqueado -->
+
+<section id="locked" hidden>
+
+    <h1>Mi primer deseo del 2027 ♡</h1>
+
+    <p>
+        Una última sorpresa,
+        mi princesa...
+    </p>
+
+    <div class="countdown">
+
+        <div class="time">
+            <strong id="days">00</strong>
+            <small>DÍAS</small>
+        </div>
+
+        <div class="time">
+            <strong id="hours">00</strong>
+            <small>HORAS</small>
+        </div>
+
+        <div class="time">
+            <strong id="minutes">00</strong>
+            <small>MINUTOS</small>
+        </div>
+
+        <div class="time">
+            <strong id="seconds">00</strong>
+            <small>SEGUNDOS</small>
+        </div>
+
+    </div>
+
+</section>
+
+<!-- Esperando el año nuevo -->
+
+<section id="unlocked" hidden>
+
+    <section id="waiting">
+
+        <h1 id="sceneTitle">
+            Nuestro último atardecer del año
+        </h1>
+
+        <div class="scene" id="scene">
+
+            <svg viewBox="0 0 360 390"
+            xmlns="http://www.w3.org/2000/svg">
+
+                <defs>
+
+                    <linearGradient id="sky31"
+                    x1="0%" y1="0%" x2="0%" y2="100%">
+
+                        <stop stop-color="#080d25"/>
+                        <stop offset=".6" stop-color="#30294e"/>
+                        <stop offset="1" stop-color="#805475"/>
+
+                    </linearGradient>
+
+                    <radialGradient id="blue31"
+                    cx="35%" cy="25%" r="80%">
+
+                        <stop stop-color="#d1f6ff"/>
+                        <stop offset=".45" stop-color="#69cfff"/>
+                        <stop offset="1" stop-color="#168ce1"/>
+
+                    </radialGradient>
+
+                    <radialGradient id="pink31"
+                    cx="35%" cy="25%" r="80%">
+
+                        <stop stop-color="#ffe1f2"/>
+                        <stop offset=".45" stop-color="#ff9acb"/>
+                        <stop offset="1" stop-color="#e6509d"/>
+
+                    </radialGradient>
+
+                    <linearGradient id="heart31">
+
+                        <stop stop-color="#69cfff"/>
+                        <stop offset="1" stop-color="#ff9acb"/>
+
+                    </linearGradient>
+
+                </defs>
+
+                <!-- Cielo nocturno -->
+
+                <rect width="360" height="390"
+                fill="url(#sky31) #30294e"/>
+
+                <g id="skyStars"></g>
+
+                <!-- Luna -->
+
+                <circle cx="288" cy="55" r="29"
+                fill="#fff0c6"/>
+
+                <circle cx="299" cy="46" r="27"
+                fill="#14172e"/>
+
+                <!-- Ciudad -->
+
+                <g fill="#25253c">
+
+                    <rect x="0" y="170" width="45" height="150"/>
+                    <rect x="47" y="135" width="38" height="185"/>
+                    <rect x="88" y="190" width="48" height="130"/>
+                    <rect x="139" y="150" width="45" height="170"/>
+                    <rect x="187" y="180" width="50" height="140"/>
+                    <rect x="240" y="120" width="45" height="200"/>
+                    <rect x="288" y="165" width="35" height="155"/>
+                    <rect x="326" y="145" width="34" height="175"/>
+
+                </g>
+
+                <g id="cityWindows"></g>
+
+                <!-- Azotea -->
+
+                <rect y="275" width="360" height="115"
+                fill="#40354c"/>
+
+                <rect y="267" width="360" height="13"
+                fill="#75617c"/>
+
+                <path d="M0 345H360
+                M70 280L45 390
+                M180 280V390
+                M290 280L315 390"
+                stroke="#53465e"
+                stroke-width="2"/>
+
+                <!-- Guirnalda de luces -->
+
+                <path d="M0 280Q180 315 360 280"
+                stroke="#c3a2ba"
+                stroke-width="2"
+                fill="none"/>
+
+                <g id="roofLights"></g>
+
+                <!-- Manta -->
+
+                <ellipse cx="180" cy="325"
+                rx="125" ry="28"
+                fill="#a37c9d"/>
+
+                <ellipse cx="180" cy="325"
+                rx="112" ry="21"
+                fill="#c7a2bd"/>
+
+                <!-- Nuestras gotitas -->
+
+                <g id="blueDrop"
+                transform="translate(120 278)">
+
+                    <g id="blueBody"></g>
+
+                </g>
+
+                <g id="pinkDrop"
+                transform="translate(240 278)">
+
+                    <g id="pinkBody"></g>
+
+                </g>
+
+                <!-- Tomarse de las manos -->
+
+                <g id="holdingHands">
+
+                    <path d="M144 290Q160 307 180 300"
+                    stroke="#69cfff"
+                    stroke-width="15"
+                    stroke-linecap="round"
+                    fill="none"/>
+
+                    <path d="M216 290Q200 307 180 300"
+                    stroke="#ff9acb"
+                    stroke-width="15"
+                    stroke-linecap="round"
+                    fill="none"/>
+
+                </g>
+
+                <!-- Abrazo de año nuevo -->
+
+                <g id="hugArms">
+
+                    <path d="M120 291Q180 335 239 286"
+                    stroke="#69cfff"
+                    stroke-width="17"
+                    stroke-linecap="round"
+                    fill="none"/>
+
+                    <path d="M240 297Q180 330 125 292"
+                    stroke="#ff9acb"
+                    stroke-width="15"
+                    stroke-linecap="round"
+                    fill="none"/>
+
+                </g>
+
+                <!-- Corazón -->
+
+                <g id="loveHeart">
+
+                    <path d="M180 203
+                    C122 163 157 140 180 166
+                    C203 140 238 163 180 203Z"
+                    fill="url(#heart31) #ff9acb"/>
+
+                </g>
+
+                <!-- Gatitos -->
+
+                <g id="cats"></g>
+
+            </svg>
+
+            <div id="bigCount" hidden></div>
+
+        </div>
+
+        <p id="dialogue">
+            Ven, mi amor.
+            Vamos a despedir este año juntos.
+        </p>
+
+        <div id="yearCountdown">
+
+            <p>Falta para nuestro primer abrazo del 2027:</p>
+
+            <div class="countdown">
+
+                <div class="time">
+                    <strong id="nyDays">00</strong>
+                    <small>DÍAS</small>
+                </div>
+
+                <div class="time">
+                    <strong id="nyHours">00</strong>
+                    <small>HORAS</small>
+                </div>
+
+                <div class="time">
+                    <strong id="nyMinutes">00</strong>
+                    <small>MINUTOS</small>
+                </div>
+
+                <div class="time">
+                    <strong id="nySeconds">00</strong>
+                    <small>SEGUNDOS</small>
+                </div>
+
+            </div>
+
+            <p style="font-size:13px;color:#cda7c3">
+                Nuestra celebración comenzará
+                a las 12:00 de la noche,
+                hora de Ciudad de México.
+            </p>
+
+        </div>
+
+        <button class="action" id="celebrateButton" hidden>
+            Recibamos juntos el 2027 ♡
+        </button>
+
+        <!-- Celebración -->
+
+        <div id="newYearMessage" hidden>
+
+            <div class="celebration-title">
+                ¡FELIZ AÑO NUEVO!
+            </div>
+
+            <div class="year">2027</div>
+
+            <h2>Un año más contigo, mi amor.</h2>
+
+            <button class="action" id="letterButton" hidden>
+                Tengo algo más que decirte ♡
+            </button>
+
+        </div>
+
+    </section>
+
+    <!-- Última carta -->
+
+    <section id="letterSection" hidden>
+
+        <h1>Mi primer deseo del 2027</h1>
+
+        <div class="paper">
+
+            <div class="paper-date">
+                1 de enero de 2027
+            </div>
+
+            <h2>Mi hermoso amor:</h2>
+
+            <p>
+                Ahora sí, llegamos al final de
+                nuestro calendario.
+            </p>
+
+            <p>
+                JAJAJAJAJA, seguramente pensabas
+                que todo terminaría el 24,
+                pero todavía quería regalarte
+                unos cuantos momentos más.
+            </p>
+
+            <p>
+                Durante estos 31 días intenté
+                regalarte pequeños pedacitos
+                de nuestra historia.
+            </p>
+
+            <p>
+                Nuestros recuerdos, nuestras risas,
+                nuestros sueños, nuestras gotitas,
+                nuestros cinco bebés y todas esas
+                pequeñas cosas que hacen tan bonito
+                compartir mi vida contigo.
+            </p>
+
+            <p>
+                Gracias por cada abrazo,
+                cada besito, cada sonrisa
+                y cada momento que compartimos
+                durante el 2026.
+            </p>
+
+            <p>
+                Sé que no soy perfecto.
+                Tengo defectos, cometo errores
+                y todavía tengo mucho que aprender.
+            </p>
+
+            <p>
+                Pero este nuevo año quiero seguir
+                esforzándome por ser más paciente,
+                escucharte mejor y demostrarte
+                con mis acciones lo mucho
+                que significas para mí.
+            </p>
+
+            <p>
+                Deseo que este 2027 esté lleno
+                de cosas bonitas para ti.
+                Que cumplas tus metas,
+                que tengas tranquilidad
+                y que nunca te falten motivos
+                para sonreír.
+            </p>
+
+            <p>
+                Quiero seguir compartiendo
+                contigo esas pequeñas aventuras
+                que tanto me gustan.
+            </p>
+
+            <p>
+                Seguir soñando con nuestra casita,
+                con Simba, Nala, Kiara, Kopa y Kion,
+                con nuestras Navidades y con todos
+                los momentos que todavía
+                nos faltan vivir.
+            </p>
+
+            <p>
+                No sé exactamente qué historias
+                nos esperan este año,
+                pero me hace muy feliz pensar
+                en todas las que podemos
+                escribir juntos.
+            </p>
+
+            <p>
+                Tal vez no pude comprarte
+                un calendario de Adviento,
+                pero espero haber podido
+                regalarte 31 motivos para sonreír.
+            </p>
+
+            <p>
+                Cada regalito, cada animación
+                y cada pequeña sorpresa
+                fueron hechos pensando en ti.
+            </p>
+
+            <p>
+                Y si tuviera que pedir
+                un primer deseo para este 2027,
+                pediría que sigamos compartiendo
+                momentos bonitos, creciendo
+                y cuidando nuestro amor.
+            </p>
+
+            <h2>
+                Feliz Año Nuevo, mi princesa.
+            </h2>
+
+            <p>
+                Te amo, te adoro
+                y me encantas muchísimo.
+            </p>
+
+            <p>
+                Gracias por permitirme
+                ser tu gotita azul.
+            </p>
+
+            <p class="signature">
+                Con todo mi amor,<br>
+                Tu gotita azul. 💙
+            </p>
+
+        </div>
+
+        <button class="action" id="endingButton">
+            Una última cosita, mi amor...
+        </button>
+
+    </section>
+
+</section>
+
+<a class="back" href="../index.html">
+    ← Volver al calendario
+</a>
+
+</main>
+
+<!-- Gran final -->
+
+<section id="ending" hidden>
+
+    <div class="ending-content">
+
+        <p class="ending-line" id="line1">
+            Mi último pensamiento del 2026...
+        </p>
+
+        <p class="ending-line" id="line2">
+            Y mi primer pensamiento del 2027...
+        </p>
+
+        <h1 class="ending-line" id="finalLove">
+            Eres tú, mi amor.
+        </h1>
+
+        <svg id="infinity"
+        viewBox="0 0 300 120"
+        xmlns="http://www.w3.org/2000/svg">
+
+            <defs>
+
+                <linearGradient id="infinity31">
+
+                    <stop stop-color="#69cfff"/>
+                    <stop offset="1" stop-color="#ff9acb"/>
+
+                </linearGradient>
+
+            </defs>
+
+            <path id="infinityPath"
+            d="M150 60
+            C65 -40 5 60 65 90
+            C100 110 130 80 150 60
+            C235 -40 295 60 235 90
+            C200 110 170 80 150 60"
+            fill="none"
+            stroke="url(#infinity31)"
+            stroke-width="6"
+            stroke-linecap="round"/>
+
+        </svg>
+
+        <p class="ending-line" id="finalDate">
+            09 · 12 · 2025 — ∞
+        </p>
+
+        <p class="ending-line" id="line3">
+            Feliz Año Nuevo, mi princesa.
+        </p>
+
+        <p class="ending-line" id="credits">
+            31 DÍAS · 31 SORPRESAS<br>
+            HECHAS CON TODO MI AMOR.
+        </p>
+
+        <div id="endingButtons" hidden>
+
+            <button id="replayButton">
+                Volver a vivir este momento ♡
+            </button>
+
+            <a href="../index.html">
+                Nuestro calendario
+            </a>
+
+        </div>
+
+    </div>
+
+</section>
+
+<script>
+
+// Desbloqueo del último regalo.
+
+const unlockDate = Date.UTC(2026, 11, 31, 6, 0, 0);
+
+// Año Nuevo en Ciudad de México.
+
+const newYearDate = Date.UTC(2027, 0, 1, 6, 0, 0);
+
+let started = false;
+let celebrating = false;
+let celebrated = false;
+let endingStarted = false;
+let lastSecond = -1;
+
+const locked = document.getElementById("locked");
+const unlocked = document.getElementById("unlocked");
+const scene = document.getElementById("scene");
+const dialogue = document.getElementById("dialogue");
+const bigCount = document.getElementById("bigCount");
+
+const celebrateButton =
+document.getElementById("celebrateButton");
+
+// Gotitas
+
+function drop(color){
+
+    const fill = color === "blue"
+
+    ? "url(#blue31) #69cfff"
+
+    : "url(#pink31) #ff9acb";
+
+    return `
+
+        <g class="breath">
+
+            <ellipse cy="17"
+            rx="26" ry="30"
+            fill="${fill}"/>
+
+            <ellipse cx="-14" cy="42"
+            rx="13" ry="9"
+            fill="${fill}"/>
+
+            <ellipse cx="14" cy="42"
+            rx="13" ry="9"
+            fill="${fill}"/>
+
+            <ellipse cx="-27" cy="15"
+            rx="9" ry="16"
+            fill="${fill}"/>
+
+            <ellipse cx="27" cy="15"
+            rx="9" ry="16"
+            fill="${fill}"/>
+
+            <circle cy="-22"
+            r="38"
+            fill="${fill}"/>
+
+            <ellipse cx="-14" cy="-40"
+            rx="13" ry="6"
+            fill="#fff"
+            opacity=".6"/>
+
+            <ellipse cx="-12" cy="-20"
+            rx="4.5" ry="9"
+            fill="#201725"/>
+
+            <ellipse cx="12" cy="-20"
+            rx="4.5" ry="9"
+            fill="#201725"/>
+
+        </g>
+
+    `;
+
+}
+
+document.getElementById("blueBody").innerHTML =
+drop("blue");
+
+document.getElementById("pinkBody").innerHTML =
+drop("pink");
+
+// Nuestros gatitos
+
+const cats = [
+
+    {
+        name:"Simba",
+        color:"#e9a04c",
+        stripe:"#b76c35"
+    },
+
+    {
+        name:"Nala",
+        color:"#f5ece7",
+        stripe:"#92909a",
+        calico:true
+    },
+
+    {
+        name:"Kiara",
+        color:"#99959e",
+        stripe:"#53515c"
+    },
+
+    {
+        name:"Kopa",
+        color:"#99959e",
+        stripe:"#53515c"
+    },
+
+    {
+        name:"Kion",
+        color:"#c7c4c9",
+        stripe:"#a9a6ad"
+    }
+
+];
+
+function cat(c,x,y){
+
+    const markings = c.calico
+
+    ? `
+
+        <ellipse cx="-10" cy="-10"
+        rx="9" ry="8" fill="#92909a"/>
+
+        <ellipse cx="11" cy="-8"
+        rx="8" ry="9" fill="#dca46e"/>
+
+        <ellipse cx="9" cy="14"
+        rx="12" ry="8" fill="#dca46e"/>
+
+    `
+
+    : `
+
+        <path d="M-10 -17L-7 -10
+        M0 -19V-11
+        M10 -17L7 -10"
+        stroke="${c.stripe}"
+        stroke-width="3"
+        stroke-linecap="round"/>
+
+    `;
+
+    return `
+
+    <g transform="translate(${x} ${y}) scale(.75)">
+
+        <path class="tail"
+        d="M17 13Q39 17 30 -9"
+        stroke="${c.color}"
+        stroke-width="7"
+        stroke-linecap="round"
+        fill="none"/>
+
+        <ellipse cy="13"
+        rx="24" ry="15"
+        fill="${c.color}"/>
+
+        <path d="M-20 -5L-18 -28L-5 -17
+        L6 -17L19 -28L21 -5Z"
+        fill="${c.color}"/>
+
+        <path d="M-15 -21L-9 -15L-15 -11Z
+        M15 -21L9 -15L15 -11Z"
+        fill="#e7a4b7"/>
+
+        <ellipse cy="-5"
+        rx="22" ry="18"
+        fill="${c.color}"/>
+
+        ${markings}
+
+        <ellipse cx="-8" cy="-6"
+        rx="3" ry="4.5"
+        fill="#302331"/>
+
+        <ellipse cx="8" cy="-6"
+        rx="3" ry="4.5"
+        fill="#302331"/>
+
+        <path d="M-3 2H3L0 5Z"
+        fill="#d7809a"/>
+
+        <ellipse cx="-11" cy="25"
+        rx="8" ry="5"
+        fill="${c.color}"/>
+
+        <ellipse cx="11" cy="25"
+        rx="8" ry="5"
+        fill="${c.color}"/>
+
+        <text y="46"
+        text-anchor="middle"
+        font-size="12"
+        fill="#ffe1ef">
+            ${c.name}
+        </text>
+
+    </g>`;
+
+}
+
+document.getElementById("cats").innerHTML =
+cats.map((c,i)=>cat(c,36+i*72,350)).join("");
+
+// Decorar la ciudad
+
+function decorateScene(){
+
+    let stars = "";
+
+    for(let i=0;i<90;i++){
+
+        stars += `
+
+            <circle
+            cx="${Math.random()*360}"
+            cy="${Math.random()*170}"
+            r="${.5+Math.random()*1.3}"
+            fill="#fff0dc"
+            opacity="${.3+Math.random()*.7}"/>
+
+        `;
+
+    }
+
+    document.getElementById("skyStars").innerHTML =
+    stars;
+
+    const buildings = [
+
+        [0,170,45],
+        [47,135,38],
+        [88,190,48],
+        [139,150,45],
+        [187,180,50],
+        [240,120,45],
+        [288,165,35],
+        [326,145,34]
+
+    ];
+
+    let windows = "";
+
+    buildings.forEach(([x,y,w])=>{
+
+        for(let a=x+6;a<x+w-7;a+=12){
+
+            for(let b=y+12;b<260;b+=17){
+
+                if(Math.random()>.35){
+
+                    windows += `
+
+                        <rect class="window-light"
+                        x="${a}" y="${b}"
+                        width="6" height="9"
+                        rx="1"
+                        fill="#eac18d"
+                        style="animation-delay:${Math.random()*5}s"/>
+
+                    `;
+
+                }
+
+            }
+
+        }
+
+    });
+
+    document.getElementById("cityWindows")
+    .innerHTML = windows;
+
+    let lights = "";
+
+    for(let i=0;i<19;i++){
+
+        const x = i*20;
+
+        const y = 280+35*(x/360)*(1-x/360)*2;
+
+        lights += `
+
+            <circle class="window-light"
+            cx="${x}" cy="${y}"
+            r="3.5"
+            fill="${i%2?"#ff9acb":"#9edcff"}"
+            style="animation-delay:${i*.2}s"/>
+
+        `;
+
+    }
+
+    document.getElementById("roofLights")
+    .innerHTML = lights;
+
+}
+
+// Estrellas del fondo
+
+function createStars(){
+
+    const container =
+    document.getElementById("stars");
+
+    for(let i=0;i<65;i++){
+
+        const star = document.createElement("span");
+
+        star.className = "star";
+
+        star.textContent = i%5===0?"✧":"·";
+
+        star.style.left = Math.random()*100+"%";
+
+        star.style.top = Math.random()*100+"%";
+
+        star.style.fontSize =
+        8+Math.random()*13+"px";
+
+        star.style.animationDelay =
+        Math.random()*4+"s";
+
+        container.appendChild(star);
+
+    }
+
+}
+
+// Actualizar contadores
+
+function fillCountdown(remaining,prefix=""){
+
+    const total = Math.max(
+        0,
+        Math.ceil(remaining/1000)
+    );
+
+    const values = [
+
+        Math.floor(total/86400),
+        Math.floor(total/3600)%24,
+        Math.floor(total/60)%60,
+        total%60
+
+    ];
+
+    const ids = prefix
+
+    ? ["nyDays","nyHours","nyMinutes","nySeconds"]
+
+    : ["days","hours","minutes","seconds"];
+
+    ids.forEach((id,index)=>{
+
+        document.getElementById(id).textContent =
+        String(values[index]).padStart(2,"0");
+
+    });
+
+}
+
+// Diálogos
+
+function changeDialogue(message){
+
+    dialogue.style.opacity = "0";
+
+    setTimeout(()=>{
+
+        if(celebrating || celebrated) return;
+
+        dialogue.textContent = message;
+
+        dialogue.style.opacity = "1";
+
+    },500);
+
+}
+
+function startScene(){
+
+    setTimeout(()=>{
+
+        if(Date.now() >= newYearDate-10000) return;
+
+        changeDialogue(
+            "Mira, mi amor. Nuestros bebés también quieren recibir el año con nosotros."
+        );
+
+    },4500);
+
+    setTimeout(()=>{
+
+        if(Date.now() >= newYearDate-10000) return;
+
+        changeDialogue(
+            "Gracias por todos los momentos bonitos que vivimos durante este año."
+        );
+
+    },10500);
+
+    setTimeout(()=>{
+
+        if(Date.now() >= newYearDate-10000) return;
+
+        changeDialogue(
+            "Qué bonito será comenzar otro año contigo, mi princesa."
+        );
+
+    },17000);
+
+}
+
+// Cuenta regresiva real
+
+function updateCountdown(){
+
+    const now = Date.now();
+
+    if(now < unlockDate){
+
+        locked.hidden = false;
+
+        unlocked.hidden = true;
+
+        fillCountdown(unlockDate-now);
+
+        return;
+
+    }
+
+    locked.hidden = true;
+
+    unlocked.hidden = false;
+
+    if(!started){
+
+        started = true;
+
+        startScene();
+
+    }
+
+    if(celebrating || celebrated) return;
+
+    const remaining = newYearDate-now;
+
+    if(remaining <= 0){
+
+        document.getElementById("yearCountdown")
+        .hidden = true;
+
+        if(lastSecond >= 0){
+
+            celebrate();
+
+        }else{
+
+            dialogue.style.opacity = "1";
+
+            dialogue.textContent =
+            "Ya llegó el 2027, mi amor. ¿Lo recibimos juntos?";
+
+            celebrateButton.hidden = false;
+
+        }
+
+        return;
+
+    }
+
+    fillCountdown(remaining,"ny");
+
+    if(remaining <= 10000){
+
+        scene.classList.add("holding");
+
+        dialogue.style.opacity = "1";
+
+        dialogue.textContent =
+        "Toma mi manita, mi amor...";
+
+        const second = Math.ceil(remaining/1000);
+
+        if(second !== lastSecond){
+
+            lastSecond = second;
+
+            showBigNumber(second);
+
+        }
+
+    }
+
+}
+
+function showBigNumber(number){
+
+    bigCount.hidden = false;
+
+    bigCount.textContent = number;
+
+    bigCount.classList.remove("pulse");
+
+    void bigCount.offsetWidth;
+
+    bigCount.classList.add("pulse");
+
+}
+
+// Celebración para quien entre
+// después de medianoche.
+
+celebrateButton.addEventListener("click",()=>{
+
+    if(celebrating || celebrated) return;
+
+    if(Date.now() < newYearDate) return;
+
+    celebrating = true;
+
+    celebrateButton.hidden = true;
+
+    scene.classList.add("holding");
+
+    dialogue.textContent =
+    "Toma mi manita, mi amor...";
+
+    let count = 10;
+
+    showBigNumber(count);
+
+    const replayCountdown = setInterval(()=>{
+
+        count--;
+
+        if(count <= 0){
+
+            clearInterval(replayCountdown);
+
+            celebrate();
+
+        }else{
+
+            showBigNumber(count);
+
+        }
+
+    },1000);
+
+});
+
+// Fuegos artificiales
+
+const canvas = document.getElementById("fireworks");
+
+const ctx = canvas.getContext("2d");
+
+let width = 0;
+let height = 0;
+let particles = [];
+let rockets = [];
+let fireworkRunning = false;
+let fireworkInterval = null;
+let animationFrame = null;
+
+const colors = [
+
+    "#69cfff",
+    "#ff9acb",
+    "#ffe2a0",
+    "#c6a0ff",
+    "#ffffff"
+
+];
+
+function resizeCanvas(){
+
+    const ratio = Math.min(
+        window.devicePixelRatio || 1,
+        2
+    );
+
+    width = window.innerWidth;
+
+    height = window.innerHeight;
+
+    canvas.width = width*ratio;
+
+    canvas.height = height*ratio;
+
+    ctx.setTransform(
+        ratio,0,0,ratio,0,0
+    );
+
+}
+
+window.addEventListener("resize",resizeCanvas);
+
+resizeCanvas();
+
+function random(min,max){
+
+    return min+Math.random()*(max-min);
+
+}
+
+// Lanzar cohete
+
+function launchRocket(){
+
+    if(rockets.length>10) return;
+
+    const targetX = random(width*.12,width*.88);
+
+    const targetY = random(height*.08,height*.42);
+
+    rockets.push({
+
+        x:random(width*.2,width*.8),
+
+        y:height+10,
+
+        tx:targetX,
+
+        ty:targetY,
+
+        color:colors[
+            Math.floor(Math.random()*colors.length)
+        ]
+
+    });
+
+}
+
+// Explosión circular
+
+function explode(x,y,color){
+
+    if(particles.length>1100) return;
+
+    for(let i=0;i<65;i++){
+
+        const angle = Math.random()*Math.PI*2;
+
+        const speed = random(1.5,5.5);
+
+        particles.push({
+
+            x,y,
+
+            vx:Math.cos(angle)*speed,
+
+            vy:Math.sin(angle)*speed,
+
+            alpha:1,
+
+            decay:random(.009,.018),
+
+            color,
+
+            size:random(1,2.5),
+
+            gravity:.035
+
+        });
+
+    }
+
+}
+
+// Explosión con forma de corazón
+
+function heartFirework(){
+
+    const centerX = width/2;
+
+    const centerY = height*.25;
+
+    const scale = Math.min(width*.021,11);
+
+    for(let i=0;i<180;i++){
+
+        const t = i/180*Math.PI*2;
+
+        const x = 16*Math.pow(Math.sin(t),3);
+
+        const y = 13*Math.cos(t)
+        -5*Math.cos(2*t)
+        -2*Math.cos(3*t)
+        -Math.cos(4*t);
+
+        particles.push({
+
+            x:centerX,
+
+            y:centerY,
+
+            vx:x*scale/35,
+
+            vy:-y*scale/35,
+
+            alpha:1,
+
+            decay:.006,
+
+            color:i<90?"#69cfff":"#ff9acb",
+
+            size:2.4,
+
+            gravity:0
+
+        });
+
+    }
+
+}
+
+// Dibujar fuegos artificiales
+
+function animateFireworks(){
+
+    if(!fireworkRunning) return;
+
+    ctx.clearRect(0,0,width,height);
+
+    ctx.globalCompositeOperation = "lighter";
+
+    for(let i=rockets.length-1;i>=0;i--){
+
+        const r = rockets[i];
+
+        const dx = r.tx-r.x;
+
+        const dy = r.ty-r.y;
+
+        const distance = Math.hypot(dx,dy);
+
+        if(distance<12){
+
+            explode(r.tx,r.ty,r.color);
+
+            rockets.splice(i,1);
+
+            continue;
+
+        }
+
+        const speed = 9;
+
+        r.x += dx/distance*speed;
+
+        r.y += dy/distance*speed;
+
+        ctx.globalAlpha = .9;
+
+        ctx.strokeStyle = r.color;
+
+        ctx.lineWidth = 2;
+
+        ctx.beginPath();
+
+        ctx.moveTo(r.x,r.y);
+
+        ctx.lineTo(
+            r.x-dx/distance*15,
+            r.y-dy/distance*15
+        );
+
+        ctx.stroke();
+
+    }
+
+    for(let i=particles.length-1;i>=0;i--){
+
+        const p = particles[i];
+
+        p.x += p.vx;
+
+        p.y += p.vy;
+
+        p.vx *= .985;
+
+        p.vy *= .985;
+
+        p.vy += p.gravity;
+
+        p.alpha -= p.decay;
+
+        if(p.alpha<=0){
+
+            particles.splice(i,1);
+
+            continue;
+
+        }
+
+        ctx.globalAlpha = p.alpha;
+
+        ctx.fillStyle = p.color;
+
+        ctx.beginPath();
+
+        ctx.arc(
+            p.x,p.y,p.size,
+            0,Math.PI*2
+        );
+
+        ctx.fill();
+
+    }
+
+    ctx.globalAlpha = 1;
+
+    ctx.globalCompositeOperation = "source-over";
+
+    animationFrame =
+    requestAnimationFrame(animateFireworks);
+
+}
+
+function startFireworks(){
+
+    if(fireworkRunning) return;
+
+    fireworkRunning = true;
+
+    canvas.hidden = false;
+
+    resizeCanvas();
+
+    launchRocket();
+
+    launchRocket();
+
+    fireworkInterval = setInterval(()=>{
+
+        launchRocket();
+
+        if(Math.random()>.5){
+
+            launchRocket();
+
+        }
+
+    },550);
+
+    animateFireworks();
+
+}
+
+function stopFireworks(){
+
+    fireworkRunning = false;
+
+    clearInterval(fireworkInterval);
+
+    cancelAnimationFrame(animationFrame);
+
+    particles = [];
+
+    rockets = [];
+
+    ctx.clearRect(0,0,width,height);
+
+    canvas.hidden = true;
+
+}
+
+// Llegó el año nuevo
+
+function celebrate(){
+
+    if(celebrated) return;
+
+    celebrated = true;
+
+    celebrating = false;
+
+    bigCount.hidden = true;
+
+    celebrateButton.hidden = true;
+
+    document.getElementById("yearCountdown")
+    .hidden = true;
+
+    document.getElementById("sceneTitle")
+    .textContent = "Nuestro primer abrazo del 2027";
+
+    scene.classList.remove("holding");
+
+    scene.classList.add("hugging");
+
+    dialogue.style.opacity = "1";
+
+    dialogue.textContent =
+    "¡Feliz Año Nuevo, mi amor!";
+
+    document.getElementById("newYearMessage")
+    .hidden = false;
+
+    startFireworks();
+
+    setTimeout(()=>{
+
+        if(fireworkRunning){
+
+            heartFirework();
+
+        }
+
+    },3500);
+
+    setTimeout(()=>{
+
+        if(fireworkRunning){
+
+            heartFirework();
+
+        }
+
+    },8500);
+
+    setTimeout(()=>{
+
+        if(endingStarted) return;
+
+        dialogue.textContent =
+        "Qué bonito comenzar otro año a tu lado.";
+
+        document.getElementById("letterButton")
+        .hidden = false;
+
+    },12000);
+
+    // Evitar que los fuegos artificiales
+    // consuman recursos indefinidamente.
+
+    setTimeout(()=>{
+
+        stopFireworks();
+
+    },35000);
+
+}
+
+// Abrir nuestra última carta
+
+document.getElementById("letterButton")
+.addEventListener("click",()=>{
+
+    stopFireworks();
+
+    document.getElementById("waiting")
+    .hidden = true;
+
+    document.getElementById("letterSection")
+    .hidden = false;
+
+    window.scrollTo({
+
+        top:0,
+
+        behavior:"smooth"
+
+    });
+
+});
+
+// Gran final cinematográfico
+
+function showEnding(){
+
+    if(endingStarted) return;
+
+    endingStarted = true;
+
+    stopFireworks();
+
+    document.getElementById("main")
+    .hidden = true;
+
+    document.getElementById("stars")
+    .hidden = true;
+
+    document.body.style.background = "#000";
+
+    document.getElementById("ending")
+    .hidden = false;
+
+    const sequence = [
+
+        ["line1",1500],
+
+        ["line2",5500],
+
+        ["finalLove",10000],
+
+        ["infinity",14500],
+
+        ["finalDate",19500],
+
+        ["line3",23500],
+
+        ["credits",29000]
+
+    ];
+
+    sequence.forEach(([id,delay])=>{
+
+        setTimeout(()=>{
+
+            document.getElementById(id)
+            .classList.add("visible");
+
+        },delay);
+
+    });
+
+    setTimeout(()=>{
+
+        const buttons =
+        document.getElementById("endingButtons");
+
+        buttons.hidden = false;
+
+        requestAnimationFrame(()=>{
+
+            buttons.classList.add("visible");
+
+        });
+
+    },34000);
+
+}
+
+document.getElementById("endingButton")
+.addEventListener("click",showEnding);
+
+document.getElementById("replayButton")
+.addEventListener("click",()=>{
+
+    location.reload();
+
+});
+
+// Comprobar la fecha al volver
+// a abrir la página en el celular.
+
+document.addEventListener(
+    "visibilitychange",
+    updateCountdown
+);
+
+window.addEventListener(
+    "pageshow",
+    updateCountdown
+);
+
+window.addEventListener(
+    "focus",
+    updateCountdown
+);
+
+// Iniciar
+
+decorateScene();
+
+createStars();
+
+updateCountdown();
+
+setInterval(updateCountdown,250);
+
+</script>
+
+</body>
+</html>

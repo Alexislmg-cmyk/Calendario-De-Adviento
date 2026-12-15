@@ -1,0 +1,1506 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Carta para nuestro futuro ♡</title>
+
+<style>
+
+*{
+    box-sizing:border-box;
+}
+
+[hidden]{
+    display:none!important;
+}
+
+body{
+    margin:0;
+    min-height:100dvh;
+    background:radial-gradient(ellipse at top,#39233e,#170d24 60%,#050307);
+    color:#ffe1ef;
+    font-family:Georgia,serif;
+    text-align:center;
+    overflow-x:hidden;
+}
+
+main{
+    position:relative;
+    z-index:2;
+    width:min(94%,480px);
+    margin:auto;
+    padding:30px 0 50px;
+}
+
+.date{
+    font-size:12px;
+    letter-spacing:4px;
+    color:#dba5ca;
+}
+
+h1{
+    font-size:29px;
+    color:#ffc5e4;
+    text-shadow:0 0 20px #ff81bd55;
+}
+
+p{
+    line-height:1.9;
+}
+
+.scene{
+    margin:25px 0;
+    border:1px solid #d69bc555;
+    border-radius:22px;
+    overflow:hidden;
+    box-shadow:0 0 30px #d487c522;
+}
+
+.scene svg{
+    display:block;
+    width:100%;
+}
+
+button{
+    font-family:inherit;
+    cursor:pointer;
+    -webkit-tap-highlight-color:transparent;
+}
+
+.action{
+    background:linear-gradient(145deg,#824b70,#402546);
+    color:#ffe3f2;
+    border:1px solid #d89ec6;
+    border-radius:30px;
+    padding:15px 25px;
+    font-size:15px;
+    margin:15px 0;
+}
+
+.back{
+    display:inline-block;
+    margin-top:30px;
+    color:#d6a0c4;
+    font-size:14px;
+    text-decoration:none;
+}
+
+.countdown{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:8px;
+    margin:30px 0;
+}
+
+.time{
+    background:#ffffff09;
+    border:1px solid #d899c544;
+    border-radius:13px;
+    padding:15px 3px;
+}
+
+.time strong{
+    display:block;
+    font-size:26px;
+}
+
+.time small{
+    font-size:10px;
+    color:#d7a4c9;
+}
+
+/* Estrellas */
+
+#stars,#particles{
+    position:fixed;
+    inset:0;
+    overflow:hidden;
+    pointer-events:none;
+}
+
+#stars{
+    z-index:1;
+}
+
+#particles{
+    z-index:10;
+}
+
+.star{
+    position:absolute;
+    color:#e8c3e5;
+    animation:twinkle 3s infinite alternate;
+}
+
+.particle{
+    position:absolute;
+    bottom:-40px;
+    animation:rise linear both;
+}
+
+/* Gotitas */
+
+.breath{
+    transform-box:fill-box;
+    transform-origin:center bottom;
+    animation:breathe 3s infinite ease-in-out;
+}
+
+.writing{
+    transform-box:fill-box;
+    transform-origin:top left;
+    animation:write 1s infinite alternate;
+}
+
+.leaf{
+    transform-box:fill-box;
+    transform-origin:center;
+    animation:leaf 4s infinite ease-in-out;
+}
+
+#dialogue{
+    min-height:75px;
+    transition:opacity .6s;
+}
+
+/* Cápsula del tiempo */
+
+#capsuleSection{
+    animation:appear 1.3s both;
+}
+
+.capsule{
+    position:relative;
+    width:min(85%,330px);
+    height:230px;
+    margin:45px auto 20px;
+    perspective:800px;
+    cursor:pointer;
+}
+
+.box-body{
+    position:absolute;
+    left:0;
+    bottom:0;
+    width:100%;
+    height:155px;
+    background:
+        repeating-linear-gradient(
+            0deg,
+            transparent 0px,
+            transparent 14px,
+            #3f1e141c 15px,
+            transparent 17px
+        ),
+        linear-gradient(145deg,#ba865c,#71452f);
+    border:3px solid #c59b6b;
+    border-radius:8px 8px 17px 17px;
+    box-shadow:0 15px 30px #0007;
+}
+
+.box-lid{
+    position:absolute;
+    left:-3%;
+    bottom:150px;
+    width:106%;
+    height:65px;
+    background:linear-gradient(145deg,#d3a576,#8d5c3d);
+    border:3px solid #e0b989;
+    border-radius:30px 30px 7px 7px;
+    transform-origin:center bottom;
+    transition:transform 1.2s;
+    z-index:4;
+}
+
+.capsule.open .box-lid{
+    transform:rotateX(110deg);
+}
+
+.metal{
+    position:absolute;
+    top:0;
+    bottom:0;
+    width:18px;
+    background:linear-gradient(90deg,#8d6a35,#f0d69c,#99763c);
+    border-radius:4px;
+}
+
+.metal.left{
+    left:22px;
+}
+
+.metal.right{
+    right:22px;
+}
+
+.engraving{
+    position:absolute;
+    top:35px;
+    left:50%;
+    transform:translateX(-50%);
+    width:70%;
+    color:#f9deb4;
+    text-shadow:1px 2px #573522;
+    font-size:23px;
+}
+
+.engraving small{
+    display:block;
+    font-size:12px;
+    margin-top:10px;
+    letter-spacing:2px;
+}
+
+.lock{
+    position:absolute;
+    left:50%;
+    bottom:23px;
+    transform:translateX(-50%);
+    width:38px;
+    height:34px;
+    background:linear-gradient(135deg,#f5db99,#ac7b37);
+    border:2px solid #ffe4a7;
+    border-radius:6px;
+    z-index:5;
+}
+
+.lock::before{
+    content:"";
+    position:absolute;
+    width:19px;
+    height:20px;
+    border:5px solid #dfbb72;
+    border-bottom:0;
+    border-radius:15px 15px 0 0;
+    left:5px;
+    top:-20px;
+}
+
+.lock::after{
+    content:"";
+    position:absolute;
+    width:7px;
+    height:12px;
+    border-radius:6px;
+    background:#624321;
+    top:9px;
+    left:13px;
+}
+
+.capsule.open .lock{
+    opacity:0;
+    transition:opacity .4s;
+}
+
+.box-glow{
+    position:absolute;
+    left:5%;
+    top:10px;
+    width:90%;
+    height:150px;
+    background:radial-gradient(ellipse,#ffe6a4aa,transparent 70%);
+    opacity:0;
+    transition:opacity 1s;
+    pointer-events:none;
+}
+
+.capsule.open .box-glow{
+    opacity:1;
+}
+
+.envelope{
+    position:absolute;
+    left:20%;
+    bottom:75px;
+    width:60%;
+    height:110px;
+    background:#f3c8d9;
+    border:2px solid #ffdfeb;
+    border-radius:7px;
+    opacity:0;
+    transform:translateY(30px);
+    transition:transform 1.4s,opacity .8s;
+    z-index:3;
+}
+
+.envelope::before{
+    content:"";
+    position:absolute;
+    inset:0;
+    background:#dba0bb;
+    clip-path:polygon(0 0,100% 0,50% 65%);
+}
+
+.envelope::after{
+    content:"♥";
+    position:absolute;
+    left:50%;
+    top:48%;
+    transform:translate(-50%,-50%);
+    color:#a74773;
+    font-size:27px;
+}
+
+.capsule.open .envelope{
+    opacity:1;
+    transform:translateY(-75px) rotate(-5deg);
+}
+
+/* Carta */
+
+#letterSection{
+    animation:appear 1.5s both;
+}
+
+.paper{
+    position:relative;
+    margin:25px 0;
+    padding:30px 23px;
+    color:#624050;
+    background:
+        radial-gradient(ellipse at top,#fff8e9,#f4e3d3);
+    border:2px solid #d7b69b;
+    border-radius:5px;
+    box-shadow:0 10px 35px #0005;
+    text-align:left;
+}
+
+.paper h2{
+    text-align:center;
+    color:#9c5371;
+    font-size:24px;
+}
+
+.paper .letter-date{
+    text-align:right;
+    font-size:12px;
+    color:#98727d;
+}
+
+.paper p{
+    font-size:16px;
+    line-height:1.9;
+}
+
+.signature{
+    font-style:italic;
+    color:#995374;
+    text-align:right;
+}
+
+.seal{
+    width:55px;
+    height:55px;
+    border-radius:50%;
+    margin:25px auto 0;
+    background:radial-gradient(circle at top,#d57a9c,#8c3557);
+    border:3px solid #c46a8d;
+    color:#ffd9e9;
+    display:grid;
+    place-items:center;
+    font-size:26px;
+    box-shadow:2px 4px 6px #0003;
+}
+
+/* Final */
+
+#final{
+    animation:appear 2s both;
+}
+
+.plaque{
+    padding:25px 15px;
+    border:2px solid #b9986a;
+    border-radius:12px;
+    background:linear-gradient(145deg,#4d332d,#261b24);
+    box-shadow:0 0 30px #e7bb6a22;
+    color:#f6d7a3;
+}
+
+.plaque h2{
+    font-size:24px;
+}
+
+.plaque .future-date{
+    font-size:27px;
+    letter-spacing:3px;
+    margin:25px 0;
+    color:#ffe5b8;
+}
+
+.big-heart{
+    font-size:55px;
+    animation:heartbeat 2s infinite;
+}
+
+.future-countdown{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:6px;
+    margin:20px 0;
+}
+
+.future-time{
+    background:#ffffff08;
+    border:1px solid #d6b57c55;
+    border-radius:10px;
+    padding:12px 2px;
+}
+
+.future-time strong{
+    display:block;
+    font-size:23px;
+}
+
+.future-time small{
+    font-size:9px;
+}
+
+/* Animaciones */
+
+@keyframes twinkle{
+    from{opacity:.15}
+    to{opacity:.8}
+}
+
+@keyframes breathe{
+    50%{transform:scaleY(1.025)}
+}
+
+@keyframes write{
+    from{transform:rotate(-5deg)}
+    to{transform:rotate(7deg)}
+}
+
+@keyframes leaf{
+    50%{transform:rotate(8deg) translateY(3px)}
+}
+
+@keyframes appear{
+    from{opacity:0;transform:translateY(15px)}
+    to{opacity:1;transform:translateY(0)}
+}
+
+@keyframes heartbeat{
+    50%{transform:scale(1.12)}
+}
+
+@keyframes rise{
+    from{
+        opacity:1;
+        transform:translateY(0);
+    }
+    to{
+        opacity:0;
+        transform:translateY(-115vh) rotate(70deg);
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<div id="stars"></div>
+<div id="particles"></div>
+
+<main>
+
+<div class="date">29 · 12 · 2026</div>
+
+<!-- Cuenta regresiva -->
+
+<section id="locked" hidden>
+
+    <h1>Carta para nuestro futuro ♡</h1>
+
+    <p>
+        Hay algo que quiero guardar
+        para nosotros, mi princesa.
+    </p>
+
+    <div class="countdown">
+
+        <div class="time">
+            <strong id="days">00</strong>
+            <small>DÍAS</small>
+        </div>
+
+        <div class="time">
+            <strong id="hours">00</strong>
+            <small>HORAS</small>
+        </div>
+
+        <div class="time">
+            <strong id="minutes">00</strong>
+            <small>MINUTOS</small>
+        </div>
+
+        <div class="time">
+            <strong id="seconds">00</strong>
+            <small>SEGUNDOS</small>
+        </div>
+
+    </div>
+
+</section>
+
+<section id="unlocked" hidden>
+
+<!-- Escena inicial -->
+
+<section id="intro">
+
+    <h1>Una carta para nosotros...</h1>
+
+    <div class="scene">
+
+        <svg viewBox="0 0 360 390"
+        xmlns="http://www.w3.org/2000/svg">
+
+        <defs>
+
+            <linearGradient id="sky29"
+            x1="0%" y1="0%" x2="0%" y2="100%">
+                <stop stop-color="#352d65"/>
+                <stop offset=".55" stop-color="#c47c9e"/>
+                <stop offset="1" stop-color="#f7bc8c"/>
+            </linearGradient>
+
+            <radialGradient id="blue29"
+            cx="35%" cy="25%" r="80%">
+                <stop stop-color="#d1f6ff"/>
+                <stop offset=".45" stop-color="#69cfff"/>
+                <stop offset="1" stop-color="#168ce1"/>
+            </radialGradient>
+
+            <radialGradient id="pink29"
+            cx="35%" cy="25%" r="80%">
+                <stop stop-color="#ffe1f2"/>
+                <stop offset=".45" stop-color="#ff9acb"/>
+                <stop offset="1" stop-color="#e6509d"/>
+            </radialGradient>
+
+            <linearGradient id="grass29"
+            x1="0%" y1="0%" x2="0%" y2="100%">
+                <stop stop-color="#637a69"/>
+                <stop offset="1" stop-color="#293e3d"/>
+            </linearGradient>
+
+        </defs>
+
+        <!-- Atardecer -->
+
+        <rect width="360" height="390"
+        fill="url(#sky29) #c47c9e"/>
+
+        <circle cx="280" cy="155" r="53"
+        fill="#ffddb1" opacity=".9"/>
+
+        <path d="M0 240 Q70 155 155 240
+        Q240 150 360 230 V390 H0Z"
+        fill="#776781"/>
+
+        <path d="M0 260 Q90 205 180 265
+        Q280 210 360 255 V390 H0Z"
+        fill="#566e6a"/>
+
+        <path d="M0 285 Q180 240 360 280
+        V390 H0Z"
+        fill="url(#grass29) #526d5c"/>
+
+        <!-- Árbol -->
+
+        <path d="M50 320
+        Q80 220 65 130
+        L98 120
+        Q90 225 112 320Z"
+        fill="#765044"/>
+
+        <path d="M80 190Q125 125 178 105"
+        stroke="#765044"
+        stroke-width="17"
+        stroke-linecap="round"
+        fill="none"/>
+
+        <path d="M75 180Q30 125 15 100"
+        stroke="#765044"
+        stroke-width="14"
+        stroke-linecap="round"
+        fill="none"/>
+
+        <g fill="#567565">
+            <circle cx="25" cy="75" r="58"/>
+            <circle cx="85" cy="52" r="65"/>
+            <circle cx="150" cy="68" r="58"/>
+            <circle cx="185" cy="105" r="43"/>
+            <circle cx="60" cy="112" r="52"/>
+        </g>
+
+        <g fill="#829b79" opacity=".85">
+            <circle cx="30" cy="55" r="37"/>
+            <circle cx="93" cy="30" r="43"/>
+            <circle cx="145" cy="55" r="34"/>
+        </g>
+
+        <!-- Hojitas -->
+
+        <g fill="#e7a9b2">
+
+            <ellipse class="leaf"
+            cx="190" cy="155" rx="6" ry="3"/>
+
+            <ellipse class="leaf"
+            cx="45" cy="205" rx="6" ry="3"/>
+
+            <ellipse class="leaf"
+            cx="270" cy="225" rx="6" ry="3"/>
+
+        </g>
+
+        <!-- Manta -->
+
+        <ellipse cx="207" cy="332"
+        rx="128" ry="35"
+        fill="#b58ba6"/>
+
+        <ellipse cx="207" cy="332"
+        rx="115" ry="28"
+        fill="#d4b0c6"/>
+
+        <!-- Gotita azul -->
+
+        <g transform="translate(148 270)">
+
+            <g class="breath">
+
+                <ellipse cy="22" rx="28" ry="32"
+                fill="url(#blue29) #69cfff"/>
+
+                <ellipse cx="-17" cy="46"
+                rx="15" ry="10"
+                fill="url(#blue29) #69cfff"/>
+
+                <ellipse cx="17" cy="46"
+                rx="15" ry="10"
+                fill="url(#blue29) #69cfff"/>
+
+                <ellipse cx="-28" cy="20"
+                rx="10" ry="18"
+                fill="url(#blue29) #69cfff"/>
+
+                <circle cy="-20" r="40"
+                fill="url(#blue29) #69cfff"/>
+
+                <ellipse cx="-15" cy="-40"
+                rx="13" ry="6"
+                fill="#fff" opacity=".6"/>
+
+                <ellipse cx="-11" cy="-17"
+                rx="4.5" ry="9"
+                fill="#201725"/>
+
+                <ellipse cx="13" cy="-17"
+                rx="4.5" ry="9"
+                fill="#201725"/>
+
+            </g>
+
+        </g>
+
+        <!-- Gotita rosa -->
+
+        <g transform="translate(252 270)">
+
+            <g class="breath">
+
+                <ellipse cy="22" rx="28" ry="32"
+                fill="url(#pink29) #ff9acb"/>
+
+                <ellipse cx="-17" cy="46"
+                rx="15" ry="10"
+                fill="url(#pink29) #ff9acb"/>
+
+                <ellipse cx="17" cy="46"
+                rx="15" ry="10"
+                fill="url(#pink29) #ff9acb"/>
+
+                <ellipse cx="28" cy="20"
+                rx="10" ry="18"
+                fill="url(#pink29) #ff9acb"/>
+
+                <circle cy="-20" r="40"
+                fill="url(#pink29) #ff9acb"/>
+
+                <ellipse cx="-15" cy="-40"
+                rx="13" ry="6"
+                fill="#fff" opacity=".6"/>
+
+                <ellipse cx="-13" cy="-17"
+                rx="4.5" ry="9"
+                fill="#201725"/>
+
+                <ellipse cx="11" cy="-17"
+                rx="4.5" ry="9"
+                fill="#201725"/>
+
+            </g>
+
+        </g>
+
+        <!-- Carta sobre la manta -->
+
+        <g transform="translate(200 320) rotate(-7)">
+
+            <rect x="-30" y="-20"
+            width="60" height="43"
+            rx="3" fill="#fff0dc"/>
+
+            <path d="M-22 -10H22
+            M-22 -2H18
+            M-22 6H22
+            M-22 14H8"
+            stroke="#b78d91"
+            stroke-width="2"/>
+
+        </g>
+
+        <!-- Brazo escribiendo -->
+
+        <g class="writing">
+
+            <path d="M169 286Q183 294 190 309"
+            stroke="#69cfff"
+            stroke-width="16"
+            stroke-linecap="round"
+            fill="none"/>
+
+            <path d="M185 287L201 320"
+            stroke="#69483d"
+            stroke-width="4"
+            stroke-linecap="round"/>
+
+            <path d="M201 320L203 326"
+            stroke="#2a2025"
+            stroke-width="2"/>
+
+        </g>
+
+        <!-- Brazo de la gotita rosa -->
+
+        <path d="M232 287Q219 302 219 312"
+        stroke="#ff9acb"
+        stroke-width="15"
+        stroke-linecap="round"
+        fill="none"/>
+
+        <!-- Corazón -->
+
+        <path d="M200 215
+        C166 191 187 175 200 189
+        C213 175 234 191 200 215Z"
+        fill="#ffd0e3"/>
+
+        <!-- Flores -->
+
+        <g fill="#f1b2cc">
+            <circle cx="25" cy="344" r="4"/>
+            <circle cx="42" cy="362" r="5"/>
+            <circle cx="315" cy="355" r="5"/>
+            <circle cx="339" cy="330" r="4"/>
+        </g>
+
+        </svg>
+
+    </div>
+
+    <p id="dialogue">
+        Ven, mi princesa.
+        Quiero escribir algo contigo...
+    </p>
+
+    <button class="action" id="continueButton" hidden>
+        Guardemos nuestra carta ♡
+    </button>
+
+</section>
+
+<!-- Cápsula del tiempo -->
+
+<section id="capsuleSection" hidden>
+
+    <h1>Nuestra cápsula del tiempo</h1>
+
+    <p>
+        Aquí quiero guardar un pedacito
+        de quienes somos hoy.
+    </p>
+
+    <div class="capsule"
+    id="capsule"
+    role="button"
+    tabindex="0"
+    aria-label="Abrir cápsula del tiempo">
+
+        <div class="box-glow"></div>
+
+        <div class="box-body">
+
+            <div class="metal left"></div>
+            <div class="metal right"></div>
+
+            <div class="engraving">
+
+                Leonardo ♡ Karina
+
+                <small>09 · 12 · 2025</small>
+
+            </div>
+
+        </div>
+
+        <div class="envelope"></div>
+
+        <div class="box-lid">
+
+            <div class="metal left"></div>
+            <div class="metal right"></div>
+
+        </div>
+
+        <div class="lock"></div>
+
+    </div>
+
+    <p id="capsuleHint">
+        Presiona nuestra cajita para abrirla.
+    </p>
+
+    <button class="action" id="readButton" hidden>
+        Leer nuestra carta ♡
+    </button>
+
+</section>
+
+<!-- Carta -->
+
+<section id="letterSection" hidden>
+
+    <div class="paper">
+
+        <div class="letter-date">
+            29 de diciembre de 2026
+        </div>
+
+        <h2>Para nosotros del futuro</h2>
+
+        <p>
+            Queridos Leonardo y Karina:
+        </p>
+
+        <p>
+            Hoy estamos a punto de terminar el 2026.
+            Hace poquito celebramos nuestro primer
+            año juntos y todavía tenemos muchísimas
+            cosas que queremos vivir.
+        </p>
+
+        <p>
+            No sabemos exactamente cómo será nuestra
+            vida cuando volvamos a leer esta carta,
+            pero espero que sigamos compartiendo
+            nuestras risas, nuestros abrazos y
+            nuestras pequeñas tonterías.
+        </p>
+
+        <p>
+            Espero que hayamos cumplido algunos
+            de nuestros sueños y que tengamos
+            muchos otros nuevos.
+        </p>
+
+        <p>
+            Tal vez todavía estemos soñando con
+            nuestra casita, con nuestras Navidades
+            juntos y con nuestro pequeño reino.
+        </p>
+
+        <p>
+            Simba, Nala, Kiara, Kopa y Kion,
+            haciendo travesuras mientras nosotros
+            intentamos mantener todo en orden.
+            JAJAJAJAJA.
+        </p>
+
+        <p>
+            Espero haber aprendido a ser más paciente,
+            a escucharte mejor y a demostrarte mi amor
+            no solamente con palabras, sino también
+            con mis acciones.
+        </p>
+
+        <p>
+            Espero que sigamos teniendo la confianza
+            de contarnos lo que sentimos, incluso
+            cuando las cosas no sean fáciles.
+        </p>
+
+        <p>
+            Y si cuando leas esto hemos tenido
+            días complicados, quiero que recuerdes
+            todos aquellos momentos bonitos que
+            nos hicieron sonreír.
+        </p>
+
+        <p>
+            Karina, hoy quiero seguir construyendo
+            recuerdos contigo. Quiero seguir
+            conociéndote, aprendiendo de ti y
+            descubriendo todas esas pequeñas cosas
+            que te hacen ser tú.
+        </p>
+
+        <p>
+            No sé qué nos espera en el 2027,
+            pero deseo que sea un año lleno
+            de crecimiento, tranquilidad,
+            amor y momentos felices para ambos.
+        </p>
+
+        <p>
+            Y ojalá que cuando volvamos a abrir
+            esta carta podamos decir:
+        </p>
+
+        <h2>
+            Mira todo lo que hemos vivido
+            desde aquel diciembre.
+        </h2>
+
+        <p>
+            Gracias por ser parte de mi historia,
+            mi hermosa gotita rosa.
+        </p>
+
+        <p>
+            Te amo muchísimo, mi princesa.
+        </p>
+
+        <p class="signature">
+            Con todo mi amor,<br>
+            Leonardo.<br>
+            Tu gotita azul. 💙
+        </p>
+
+        <div class="seal">♡</div>
+
+    </div>
+
+    <button class="action" id="saveButton">
+        Guardar nuestra carta 🔐
+    </button>
+
+</section>
+
+<!-- Cerrar la cápsula -->
+
+<section id="closingSection" hidden>
+
+    <h1>Hasta el próximo año...</h1>
+
+    <div class="capsule open" id="closingCapsule">
+
+        <div class="box-glow"></div>
+
+        <div class="box-body">
+
+            <div class="metal left"></div>
+            <div class="metal right"></div>
+
+            <div class="engraving">
+
+                Leonardo ♡ Karina
+
+                <small>NUESTRO FUTURO</small>
+
+            </div>
+
+        </div>
+
+        <div class="envelope"></div>
+
+        <div class="box-lid">
+
+            <div class="metal left"></div>
+            <div class="metal right"></div>
+
+        </div>
+
+        <div class="lock"></div>
+
+    </div>
+
+    <p id="closingMessage">
+        Guardando nuestros sueños...
+    </p>
+
+</section>
+
+<!-- Final -->
+
+<section id="final" hidden>
+
+    <div class="big-heart">💗</div>
+
+    <h1>Nuestra carta está guardada.</h1>
+
+    <div class="plaque">
+
+        <p>
+            Cápsula del tiempo
+        </p>
+
+        <h2>Leonardo & Karina</h2>
+
+        <p>
+            Sellada el 29 de diciembre de 2026.
+        </p>
+
+        <p>
+            Volver a abrir el:
+        </p>
+
+        <div class="future-date">
+            29 · 12 · 2027
+        </div>
+
+        <div class="future-countdown">
+
+            <div class="future-time">
+                <strong id="futureDays">365</strong>
+                <small>DÍAS</small>
+            </div>
+
+            <div class="future-time">
+                <strong id="futureHours">00</strong>
+                <small>HORAS</small>
+            </div>
+
+            <div class="future-time">
+                <strong id="futureMinutes">00</strong>
+                <small>MINUTOS</small>
+            </div>
+
+            <div class="future-time">
+                <strong id="futureSeconds">00</strong>
+                <small>SEGUNDOS</small>
+            </div>
+
+        </div>
+
+        <p id="futureMessage">
+            Nos vemos en un añito. ♡
+        </p>
+
+    </div>
+
+    <p>
+        Mientras llega ese día,
+        sigamos creando recuerdos bonitos,
+        mi princesa.
+    </p>
+
+    <h2>09 · 12 · 2025 — ∞</h2>
+
+    <p style="color:#efa9d1">
+        Todavía te esperan 2 sorpresas más. ♡
+    </p>
+
+    <button class="action" onclick="location.reload()">
+        Volver a vivir este momento
+    </button>
+
+</section>
+
+</section>
+
+<a class="back" href="../index.html">
+    ← Volver al calendario
+</a>
+
+</main>
+
+<script>
+
+// Fecha de desbloqueo: 29 de diciembre de 2026.
+
+const unlockDate = Date.UTC(2026, 11, 29, 6, 0, 0);
+
+// Fecha para volver a abrir nuestra cápsula.
+
+const futureDate = Date.UTC(2027, 11, 29, 6, 0, 0);
+
+let started = false;
+let capsuleOpened = false;
+let letterSaved = false;
+
+const locked = document.getElementById("locked");
+const unlocked = document.getElementById("unlocked");
+
+const dialogue = document.getElementById("dialogue");
+
+const continueButton =
+document.getElementById("continueButton");
+
+const capsule = document.getElementById("capsule");
+
+const readButton =
+document.getElementById("readButton");
+
+// Cuenta regresiva principal
+
+function updateCountdown(){
+
+    const remaining = unlockDate - Date.now();
+
+    if(remaining <= 0){
+
+        locked.hidden = true;
+        unlocked.hidden = false;
+
+        if(!started){
+
+            started = true;
+            startScene();
+
+        }
+
+        return;
+
+    }
+
+    locked.hidden = false;
+    unlocked.hidden = true;
+
+    const total = Math.floor(remaining / 1000);
+
+    const values = {
+
+        days:Math.floor(total / 86400),
+        hours:Math.floor(total / 3600) % 24,
+        minutes:Math.floor(total / 60) % 60,
+        seconds:total % 60
+
+    };
+
+    Object.entries(values).forEach(([id,value])=>{
+
+        document.getElementById(id).textContent =
+        String(value).padStart(2,"0");
+
+    });
+
+}
+
+// Diálogos iniciales
+
+function changeDialogue(message){
+
+    dialogue.style.opacity = "0";
+
+    setTimeout(()=>{
+
+        dialogue.textContent = message;
+        dialogue.style.opacity = "1";
+
+    },600);
+
+}
+
+function startScene(){
+
+    setTimeout(()=>{
+
+        changeDialogue(
+            "¿Te imaginas cómo seremos dentro de un año?"
+        );
+
+    },4500);
+
+    setTimeout(()=>{
+
+        changeDialogue(
+            "Cuántos recuerdos nuevos tendremos, cuántas risas y cuántos abrazos..."
+        );
+
+    },9500);
+
+    setTimeout(()=>{
+
+        changeDialogue(
+            "Quiero dejarles una cartita a nuestras gotitas del futuro."
+        );
+
+    },15500);
+
+    setTimeout(()=>{
+
+        changeDialogue(
+            "Una cartita que podamos volver a leer dentro de un añito."
+        );
+
+    },21500);
+
+    setTimeout(()=>{
+
+        continueButton.hidden = false;
+
+    },24500);
+
+}
+
+// Cambiar de escena
+
+function showSection(current,next){
+
+    document.getElementById(current).hidden = true;
+    document.getElementById(next).hidden = false;
+
+    window.scrollTo({
+
+        top:0,
+        behavior:"smooth"
+
+    });
+
+}
+
+// Mostrar cápsula
+
+continueButton.addEventListener("click",()=>{
+
+    if(Date.now() < unlockDate) return;
+
+    showSection("intro","capsuleSection");
+
+});
+
+// Abrir cápsula
+
+function openCapsule(){
+
+    if(capsuleOpened) return;
+
+    capsuleOpened = true;
+
+    capsule.classList.add("open");
+
+    createParticles(25);
+
+    document.getElementById("capsuleHint").textContent =
+    "Aquí está nuestra cartita, mi amor.";
+
+    setTimeout(()=>{
+
+        readButton.hidden = false;
+
+    },1500);
+
+}
+
+capsule.addEventListener("click",openCapsule);
+
+capsule.addEventListener("keydown",event=>{
+
+    if(event.key === "Enter" || event.key === " "){
+
+        event.preventDefault();
+        openCapsule();
+
+    }
+
+});
+
+// Leer carta
+
+readButton.addEventListener("click",()=>{
+
+    showSection("capsuleSection","letterSection");
+
+});
+
+// Guardar carta
+
+document.getElementById("saveButton")
+.addEventListener("click",()=>{
+
+    if(letterSaved) return;
+
+    letterSaved = true;
+
+    showSection("letterSection","closingSection");
+
+    const closingCapsule =
+    document.getElementById("closingCapsule");
+
+    setTimeout(()=>{
+
+        closingCapsule.classList.remove("open");
+
+        document.getElementById("closingMessage").textContent =
+        "Cerrando nuestra cápsula del tiempo...";
+
+    },1800);
+
+    setTimeout(()=>{
+
+        document.getElementById("closingMessage").textContent =
+        "Nuestros recuerdos están a salvo. 🔐";
+
+        createParticles(45);
+
+    },3500);
+
+    setTimeout(()=>{
+
+        showSection("closingSection","final");
+
+        createParticles(80);
+
+        updateFutureCountdown();
+
+    },5500);
+
+});
+
+// Cuenta regresiva hacia 2027
+
+function updateFutureCountdown(){
+
+    const remaining = Math.max(
+        0,
+        futureDate - Date.now()
+    );
+
+    const total = Math.floor(remaining / 1000);
+
+    const values = {
+
+        futureDays:Math.floor(total / 86400),
+        futureHours:Math.floor(total / 3600) % 24,
+        futureMinutes:Math.floor(total / 60) % 60,
+        futureSeconds:total % 60
+
+    };
+
+    Object.entries(values).forEach(([id,value])=>{
+
+        document.getElementById(id).textContent =
+        String(value).padStart(2,"0");
+
+    });
+
+    if(remaining <= 0){
+
+        document.getElementById("futureMessage").textContent =
+        "¡Llegó el día de volver a leer nuestra carta! ♡";
+
+    }
+
+}
+
+// Estrellas
+
+function createStars(){
+
+    const container =
+    document.getElementById("stars");
+
+    for(let i = 0; i < 65; i++){
+
+        const star = document.createElement("span");
+
+        star.className = "star";
+
+        star.textContent = i % 5 === 0 ? "✧" : "·";
+
+        star.style.left = Math.random() * 100 + "%";
+
+        star.style.top = Math.random() * 100 + "%";
+
+        star.style.fontSize =
+        8 + Math.random() * 13 + "px";
+
+        star.style.animationDelay =
+        Math.random() * 4 + "s";
+
+        container.appendChild(star);
+
+    }
+
+}
+
+// Partículas
+
+function createParticles(amount){
+
+    const container =
+    document.getElementById("particles");
+
+    const symbols = ["♡","♥","✧","💙","🩷","✨"];
+
+    for(let i = 0; i < amount; i++){
+
+        const particle = document.createElement("span");
+
+        particle.className = "particle";
+
+        particle.textContent =
+        symbols[i % symbols.length];
+
+        particle.style.left =
+        Math.random() * 100 + "%";
+
+        particle.style.fontSize =
+        12 + Math.random() * 23 + "px";
+
+        particle.style.color =
+        i % 2 ? "#ff9acb" : "#8ed7ff";
+
+        const duration = 3 + Math.random() * 5;
+
+        const delay = Math.random() * 1.8;
+
+        particle.style.animationDuration =
+        duration + "s";
+
+        particle.style.animationDelay =
+        delay + "s";
+
+        container.appendChild(particle);
+
+        setTimeout(()=>{
+
+            particle.remove();
+
+        },(duration + delay) * 1000 + 100);
+
+    }
+
+}
+
+createStars();
+
+updateCountdown();
+
+updateFutureCountdown();
+
+setInterval(updateCountdown,1000);
+
+setInterval(updateFutureCountdown,1000);
+
+</script>
+
+</body>
+</html>

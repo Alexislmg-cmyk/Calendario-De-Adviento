@@ -1,0 +1,1184 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Un ratito juntos ♡</title>
+
+<style>
+
+*{
+    box-sizing:border-box;
+}
+
+[hidden]{
+    display:none!important;
+}
+
+body{
+    margin:0;
+    min-height:100dvh;
+    background:radial-gradient(ellipse at top,#30203e,#100b1c 60%,#050307);
+    color:#ffe0ef;
+    font-family:Georgia,serif;
+    text-align:center;
+    overflow-x:hidden;
+}
+
+main{
+    width:min(94%,450px);
+    margin:auto;
+    padding:30px 0;
+}
+
+.date{
+    font-size:12px;
+    letter-spacing:4px;
+    color:#d7a2c5;
+}
+
+h1{
+    font-size:29px;
+    color:#ffc5e4;
+    text-shadow:0 0 20px #ff81bd55;
+}
+
+p{
+    line-height:1.8;
+}
+
+.scene{
+    margin:25px 0;
+    border-radius:22px;
+    overflow:hidden;
+    border:1px solid #b882b455;
+    box-shadow:0 0 35px #ba79c522;
+}
+
+.scene svg{
+    width:100%;
+    display:block;
+}
+
+button{
+    font-family:inherit;
+    cursor:pointer;
+    -webkit-tap-highlight-color:transparent;
+}
+
+.action{
+    color:#ffe4f2;
+    background:linear-gradient(145deg,#78456f,#392344);
+    border:1px solid #d899c5;
+    border-radius:30px;
+    padding:14px 25px;
+    font-size:16px;
+    margin:15px 0;
+}
+
+.back{
+    display:inline-block;
+    margin-top:30px;
+    color:#d6a0c4;
+    text-decoration:none;
+    font-size:14px;
+}
+
+.countdown{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:8px;
+    margin:30px 0;
+}
+
+.time{
+    background:#ffffff09;
+    border:1px solid #d899c544;
+    border-radius:13px;
+    padding:15px 3px;
+}
+
+.time strong{
+    display:block;
+    font-size:26px;
+}
+
+.time small{
+    font-size:10px;
+    color:#d7a4c9;
+}
+
+#stars{
+    position:fixed;
+    inset:0;
+    pointer-events:none;
+    z-index:-1;
+}
+
+.star{
+    position:absolute;
+    color:#e8c3e5;
+    animation:twinkle 3s infinite alternate;
+}
+
+.breath{
+    transform-box:fill-box;
+    transform-origin:center bottom;
+    animation:breathe 3s infinite ease-in-out;
+}
+
+#littlePhone{
+    opacity:0;
+    transform:translateY(45px);
+    transition:opacity 1s,transform 1.5s;
+    cursor:pointer;
+    pointer-events:none;
+}
+
+#littlePhone.visible{
+    opacity:1;
+    transform:translateY(0);
+    pointer-events:auto;
+}
+
+#dialogue{
+    min-height:65px;
+    transition:opacity .6s;
+}
+
+#watchButton{
+    animation:appear 1s both;
+}
+
+/* Pantalla del celular */
+
+#phoneScene{
+    position:fixed;
+    inset:0;
+    z-index:20;
+    background:#08060d;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    padding:15px;
+}
+
+.phone{
+    position:relative;
+    width:min(92vw,370px);
+    height:min(78dvh,700px);
+    padding:10px;
+    border:3px solid #66616d;
+    border-radius:38px;
+    background:#080808;
+    box-shadow:
+        0 0 0 3px #25212a,
+        0 0 50px #bd83c333;
+    animation:zoomPhone .8s both;
+}
+
+.phone.landscape{
+    width:min(92vw,750px);
+    height:auto;
+    aspect-ratio:16/10;
+}
+
+.screen{
+    position:relative;
+    width:100%;
+    height:100%;
+    background:#000;
+    border-radius:27px;
+    overflow:hidden;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+}
+
+.notch{
+    position:absolute;
+    top:8px;
+    left:50%;
+    transform:translateX(-50%);
+    width:85px;
+    height:20px;
+    border-radius:20px;
+    background:#080808;
+    z-index:3;
+    pointer-events:none;
+}
+
+.homeBar{
+    position:absolute;
+    bottom:8px;
+    left:50%;
+    transform:translateX(-50%);
+    width:90px;
+    height:4px;
+    border-radius:5px;
+    background:#ffffff88;
+    z-index:3;
+    pointer-events:none;
+}
+
+video{
+    width:100%;
+    height:100%;
+    object-fit:contain;
+    background:#000;
+}
+
+#playButton{
+    position:absolute;
+    top:50%;
+    left:50%;
+    transform:translate(-50%,-50%);
+    width:70px;
+    height:70px;
+    border-radius:50%;
+    border:1px solid #ffffff88;
+    background:#ffffff22;
+    color:white;
+    font-size:30px;
+    z-index:5;
+}
+
+#videoError{
+    font-size:14px;
+    color:#e4b6d5;
+    max-width:300px;
+}
+
+/* Mensaje final */
+
+#ending{
+    position:fixed;
+    inset:0;
+    z-index:100;
+    background:#000;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    padding:20px;
+}
+
+#ending h2{
+    margin:0;
+    color:white;
+    font-family:Arial,sans-serif;
+    font-size:clamp(32px,9vw,85px);
+    font-weight:900;
+    line-height:1.2;
+    text-transform:uppercase;
+    animation:finalText .35s both;
+}
+
+/* Bloqueo definitivo */
+
+#expired{
+    position:fixed;
+    inset:0;
+    z-index:999;
+    background:radial-gradient(
+        ellipse at top,
+        #30203e,
+        #100b1c 60%,
+        #050307
+    );
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    padding:25px;
+}
+
+.expired-lock{
+    font-size:75px;
+    margin-bottom:15px;
+    animation:appear 1s both;
+    filter:drop-shadow(0 0 20px #ff91c744);
+}
+
+#expired h1{
+    margin:15px 0;
+}
+
+#expired p{
+    color:#d7a2c5;
+}
+
+@keyframes twinkle{
+    from{opacity:.15}
+    to{opacity:.8}
+}
+
+@keyframes breathe{
+    50%{transform:scaleY(1.025)}
+}
+
+@keyframes appear{
+    from{opacity:0;transform:translateY(10px)}
+    to{opacity:1;transform:translateY(0)}
+}
+
+@keyframes zoomPhone{
+    from{opacity:0;transform:scale(.25)}
+    to{opacity:1;transform:scale(1)}
+}
+
+@keyframes finalText{
+    from{opacity:0;transform:scale(.7)}
+    to{opacity:1;transform:scale(1)}
+}
+
+</style>
+</head>
+
+<body>
+
+<div id="stars"></div>
+
+<main id="main">
+
+    <div class="date">28 · 12 · 2026</div>
+
+    <section id="locked" hidden>
+
+        <h1>Un ratito juntos ♡</h1>
+
+        <p>
+            Tengo algo preparado para ti,
+            mi princesa.
+        </p>
+
+        <div class="countdown">
+
+            <div class="time">
+                <strong id="days">00</strong>
+                <small>DÍAS</small>
+            </div>
+
+            <div class="time">
+                <strong id="hours">00</strong>
+                <small>HORAS</small>
+            </div>
+
+            <div class="time">
+                <strong id="minutes">00</strong>
+                <small>MINUTOS</small>
+            </div>
+
+            <div class="time">
+                <strong id="seconds">00</strong>
+                <small>SEGUNDOS</small>
+            </div>
+
+        </div>
+
+    </section>
+
+    <section id="unlocked" hidden>
+
+        <h1>Un ratito juntos ♡</h1>
+
+        <div class="scene">
+
+            <svg viewBox="0 0 360 390"
+            xmlns="http://www.w3.org/2000/svg">
+
+                <defs>
+
+                    <radialGradient id="blue28"
+                    cx="35%" cy="25%" r="80%">
+
+                        <stop stop-color="#d1f6ff"/>
+                        <stop offset=".45" stop-color="#69cfff"/>
+                        <stop offset="1" stop-color="#168ce1"/>
+
+                    </radialGradient>
+
+                    <radialGradient id="pink28"
+                    cx="35%" cy="25%" r="80%">
+
+                        <stop stop-color="#ffe1f2"/>
+                        <stop offset=".45" stop-color="#ff9acb"/>
+                        <stop offset="1" stop-color="#e6509d"/>
+
+                    </radialGradient>
+
+                    <linearGradient id="wall28"
+                    x1="0" y1="0" x2="0" y2="1">
+
+                        <stop stop-color="#342641"/>
+                        <stop offset="1" stop-color="#1d172b"/>
+
+                    </linearGradient>
+
+                    <linearGradient id="blanket28"
+                    x1="0" y1="0" x2="1" y2="1">
+
+                        <stop stop-color="#aa76ad"/>
+                        <stop offset="1" stop-color="#69476e"/>
+
+                    </linearGradient>
+
+                </defs>
+
+                <!-- Habitación -->
+
+                <rect width="360" height="390"
+                fill="url(#wall28)"/>
+
+                <rect y="320" width="360" height="70"
+                fill="#292034"/>
+
+                <!-- Ventana -->
+
+                <rect x="237" y="22"
+                width="100" height="110"
+                rx="5" fill="#8a7297"/>
+
+                <rect x="243" y="28"
+                width="88" height="98"
+                fill="#14233e"/>
+
+                <circle cx="305" cy="53" r="17"
+                fill="#fff0c6"/>
+
+                <circle cx="312" cy="47" r="16"
+                fill="#14233e"/>
+
+                <g fill="#fff0dc">
+
+                    <circle cx="257" cy="42" r="1.5"/>
+                    <circle cx="275" cy="65" r="1"/>
+                    <circle cx="318" cy="91" r="1.5"/>
+                    <circle cx="265" cy="110" r="1"/>
+                    <circle cx="288" cy="37" r="1"/>
+
+                </g>
+
+                <path d="M287 28V126 M243 77H331"
+                stroke="#8a7297" stroke-width="4"/>
+
+                <!-- Cuadro -->
+
+                <rect x="40" y="35"
+                width="65" height="65"
+                rx="4" fill="#8e6d8b"/>
+
+                <rect x="46" y="41"
+                width="53" height="53"
+                fill="#d4b5d0"/>
+
+                <path d="M72 82
+                C30 52 58 44 72 59
+                C86 44 114 52 72 82Z"
+                fill="#c979ad"/>
+
+                <!-- Cama -->
+
+                <rect x="31" y="132"
+                width="298" height="215"
+                rx="25" fill="#6b4c6b"/>
+
+                <rect x="40" y="143"
+                width="280" height="195"
+                rx="20" fill="#e1c6dc"/>
+
+                <!-- Almohadas -->
+
+                <rect x="53" y="153"
+                width="120" height="76"
+                rx="23" fill="#b7d8ec"/>
+
+                <rect x="187" y="153"
+                width="120" height="76"
+                rx="23" fill="#ecc3dc"/>
+
+                <!-- Gotita azul -->
+
+                <g transform="translate(122 211)">
+
+                    <g class="breath">
+
+                        <ellipse cy="40"
+                        rx="34" ry="49"
+                        fill="url(#blue28) #69cfff"/>
+
+                        <ellipse cx="-31" cy="28"
+                        rx="12" ry="23"
+                        fill="url(#blue28) #69cfff"/>
+
+                        <circle cy="-12" r="43"
+                        fill="url(#blue28) #69cfff"/>
+
+                        <ellipse cx="-15" cy="-34"
+                        rx="14" ry="7"
+                        fill="#fff" opacity=".6"/>
+
+                        <ellipse cx="-12" cy="-10"
+                        rx="4.5" ry="9"
+                        fill="#191421"/>
+
+                        <ellipse cx="12" cy="-10"
+                        rx="4.5" ry="9"
+                        fill="#191421"/>
+
+                    </g>
+
+                </g>
+
+                <!-- Gotita rosa -->
+
+                <g transform="translate(224 211)">
+
+                    <g class="breath">
+
+                        <ellipse cy="40"
+                        rx="34" ry="49"
+                        fill="url(#pink28) #ff9acb"/>
+
+                        <ellipse cx="31" cy="28"
+                        rx="12" ry="23"
+                        fill="url(#pink28) #ff9acb"/>
+
+                        <circle cy="-12" r="43"
+                        fill="url(#pink28) #ff9acb"/>
+
+                        <ellipse cx="-15" cy="-34"
+                        rx="14" ry="7"
+                        fill="#fff" opacity=".6"/>
+
+                        <ellipse cx="-12" cy="-10"
+                        rx="4.5" ry="9"
+                        fill="#191421"/>
+
+                        <ellipse cx="12" cy="-10"
+                        rx="4.5" ry="9"
+                        fill="#191421"/>
+
+                    </g>
+
+                </g>
+
+                <!-- Cobija -->
+
+                <rect x="40" y="241"
+                width="280" height="98"
+                rx="20"
+                fill="url(#blanket28) #a971a6"/>
+
+                <path d="M42 258Q180 247 318 258"
+                stroke="#d3a4d0"
+                stroke-width="5"
+                fill="none"/>
+
+                <!-- Abrazo -->
+
+                <path d="M141 233Q177 260 212 230"
+                stroke="#69cfff"
+                stroke-width="19"
+                stroke-linecap="round"
+                fill="none"/>
+
+                <ellipse cx="210" cy="231"
+                rx="12" ry="10"
+                fill="#8bdcff"/>
+
+                <!-- Corazón de la cobija -->
+
+                <path d="M180 315
+                C126 277 161 263 180 284
+                C199 263 234 277 180 315Z"
+                fill="#e9b2d5" opacity=".8"/>
+
+                <!-- Celular -->
+
+                <g id="littlePhone"
+                role="button"
+                aria-label="Ver video">
+
+                    <rect x="145" y="219"
+                    width="70" height="113"
+                    rx="12" fill="#111018"
+                    stroke="#aaa0b4"
+                    stroke-width="2"/>
+
+                    <rect x="150" y="225"
+                    width="60" height="101"
+                    rx="8" fill="#352841"/>
+
+                    <rect x="169" y="228"
+                    width="22" height="6"
+                    rx="3" fill="#111018"/>
+
+                    <circle cx="180" cy="273"
+                    r="19" fill="#ffffff22"
+                    stroke="#ffc4e5"/>
+
+                    <path d="M175 263L190 273L175 283Z"
+                    fill="#ffe0f0"/>
+
+                    <rect x="167" y="319"
+                    width="26" height="3"
+                    rx="2" fill="#ffffff77"/>
+
+                </g>
+
+            </svg>
+
+        </div>
+
+        <p id="dialogue">
+            Qué bonito sería estar así contigo,
+            mi princesa.
+        </p>
+
+        <button class="action" id="watchButton" hidden>
+            Ver videíto ♡
+        </button>
+
+    </section>
+
+    <a class="back" href="../index.html">
+        ← Volver al calendario
+    </a>
+
+</main>
+
+<!-- Pantalla de bloqueo definitivo -->
+
+<section id="expired" hidden>
+
+    <div class="date">28 · 12 · 2026</div>
+
+    <div class="expired-lock">🔒</div>
+
+    <h1>Sorpresa bloqueada</h1>
+
+    <p>
+        Esta sorpresa ya no está disponible.
+    </p>
+
+    <a class="back" href="../index.html">
+        ← Volver al calendario
+    </a>
+
+</section>
+
+<!-- Celular a pantalla completa -->
+
+<section id="phoneScene" hidden>
+
+    <div class="phone" id="phone">
+
+        <div class="screen">
+
+            <div class="notch"></div>
+
+            <video
+                id="video"
+                playsinline
+                preload="metadata">
+            </video>
+
+            <button id="playButton" hidden>
+                ▶
+            </button>
+
+            <div class="homeBar"></div>
+
+        </div>
+
+    </div>
+
+    <p id="videoError" hidden>
+        No se pudo cargar el video.
+        Intenta volver a abrir el regalito.
+    </p>
+
+</section>
+
+<!-- Mensaje final -->
+
+<section id="ending" hidden>
+
+    <h2>
+        chamaca kbrona<br>
+        te cache
+    </h2>
+
+</section>
+
+<script>
+
+// Fecha de desbloqueo:
+// 28 de diciembre a las 00:00, CDMX.
+
+const unlockDate = Date.UTC(2026, 11, 28, 6, 0, 0);
+
+// Fecha de bloqueo definitivo:
+// 29 de diciembre a las 00:00, CDMX.
+
+const expirationDate = Date.UTC(2026, 11, 29, 6, 0, 0);
+
+const locked = document.getElementById("locked");
+const unlocked = document.getElementById("unlocked");
+const expired = document.getElementById("expired");
+const dialogue = document.getElementById("dialogue");
+const littlePhone = document.getElementById("littlePhone");
+const watchButton = document.getElementById("watchButton");
+
+const video = document.getElementById("video");
+const phone = document.getElementById("phone");
+const phoneScene = document.getElementById("phoneScene");
+const playButton = document.getElementById("playButton");
+const ending = document.getElementById("ending");
+
+let started = false;
+let watching = false;
+let permanentlyLocked = false;
+
+const sceneTimers = [];
+
+// Comprobar disponibilidad
+
+function isAvailable(){
+
+    const now = Date.now();
+
+    return (
+        !permanentlyLocked &&
+        now >= unlockDate &&
+        now < expirationDate
+    );
+
+}
+
+// Bloquear definitivamente
+
+function expireGift(){
+
+    if(permanentlyLocked) return;
+
+    permanentlyLocked = true;
+
+    watching = false;
+
+    // Cancelar las animaciones pendientes.
+
+    sceneTimers.forEach(timer=>{
+
+        clearTimeout(timer);
+
+    });
+
+    // Detener el video y retirar su fuente.
+
+    video.pause();
+
+    video.removeAttribute("src");
+
+    video.load();
+
+    // Ocultar todas las escenas.
+
+    locked.hidden = true;
+
+    unlocked.hidden = true;
+
+    phoneScene.hidden = true;
+
+    ending.hidden = true;
+
+    playButton.hidden = true;
+
+    document.getElementById("main").hidden = true;
+
+    document.getElementById("stars").hidden = true;
+
+    document.body.style.overflow = "hidden";
+
+    // Mostrar pantalla de bloqueo.
+
+    expired.hidden = false;
+
+}
+
+// Cuenta regresiva
+
+function updateCountdown(){
+
+    const now = Date.now();
+
+    // Primero comprobar si ya llegó el día 29.
+
+    if(now >= expirationDate || permanentlyLocked){
+
+        expireGift();
+
+        return;
+
+    }
+
+    const remaining = unlockDate - now;
+
+    if(remaining <= 0){
+
+        locked.hidden = true;
+
+        unlocked.hidden = false;
+
+        if(!started){
+
+            started = true;
+
+            startScene();
+
+        }
+
+        return;
+
+    }
+
+    locked.hidden = false;
+
+    unlocked.hidden = true;
+
+    const total = Math.ceil(remaining / 1000);
+
+    const values = {
+
+        days:Math.floor(total / 86400),
+
+        hours:Math.floor(total / 3600) % 24,
+
+        minutes:Math.floor(total / 60) % 60,
+
+        seconds:total % 60
+
+    };
+
+    Object.entries(values).forEach(([id,value])=>{
+
+        document.getElementById(id).textContent =
+        String(value).padStart(2,"0");
+
+    });
+
+}
+
+// Programar animaciones de forma segura
+
+function scheduleScene(callback,delay){
+
+    const timer = setTimeout(()=>{
+
+        if(!isAvailable()){
+
+            updateCountdown();
+
+            return;
+
+        }
+
+        callback();
+
+    },delay);
+
+    sceneTimers.push(timer);
+
+}
+
+// Animación inicial
+
+function startScene(){
+
+    scheduleScene(()=>{
+
+        dialogue.style.opacity = "0";
+
+    },3500);
+
+    scheduleScene(()=>{
+
+        dialogue.textContent =
+        "Oye, mi amor...";
+
+        dialogue.style.opacity = "1";
+
+    },4200);
+
+    scheduleScene(()=>{
+
+        littlePhone.classList.add("visible");
+
+        dialogue.style.opacity = "0";
+
+    },6500);
+
+    scheduleScene(()=>{
+
+        dialogue.textContent =
+        "Mira este videíto, mi princesa.";
+
+        dialogue.style.opacity = "1";
+
+        watchButton.hidden = false;
+
+    },7300);
+
+}
+
+// Adaptar el celular al formato del video
+
+function adjustPhone(){
+
+    if(video.videoWidth > video.videoHeight){
+
+        phone.classList.add("landscape");
+
+    }else{
+
+        phone.classList.remove("landscape");
+
+    }
+
+}
+
+video.addEventListener(
+    "loadedmetadata",
+    adjustPhone
+);
+
+// Reproducir el video
+
+function playVideo(){
+
+    if(!isAvailable()){
+
+        updateCountdown();
+
+        return;
+
+    }
+
+    playButton.hidden = true;
+
+    const playback = video.play();
+
+    if(playback !== undefined){
+
+        playback.catch(()=>{
+
+            if(isAvailable()){
+
+                playButton.hidden = false;
+
+            }
+
+        });
+
+    }
+
+}
+
+// Abrir celular
+
+function openPhone(){
+
+    if(!isAvailable()){
+
+        updateCountdown();
+
+        return;
+
+    }
+
+    if(watching){
+
+        return;
+
+    }
+
+    if(!littlePhone.classList.contains("visible")){
+
+        return;
+
+    }
+
+    watching = true;
+
+    document.getElementById("main").hidden = true;
+
+    phoneScene.hidden = false;
+
+    document.body.style.overflow = "hidden";
+
+    // Cargar el video únicamente al abrir el celular.
+
+    video.src = "../videos/inocentes.mp4";
+
+    adjustPhone();
+
+    // Reproducir mediante la interacción de Kari.
+
+    playVideo();
+
+}
+
+watchButton.addEventListener(
+    "click",
+    openPhone
+);
+
+littlePhone.addEventListener(
+    "click",
+    openPhone
+);
+
+playButton.addEventListener(
+    "click",
+    playVideo
+);
+
+video.addEventListener("playing",()=>{
+
+    if(!isAvailable()){
+
+        updateCountdown();
+
+        return;
+
+    }
+
+    playButton.hidden = true;
+
+});
+
+video.addEventListener("pause",()=>{
+
+    if(
+        watching &&
+        !video.ended &&
+        isAvailable()
+    ){
+
+        playButton.hidden = false;
+
+    }
+
+});
+
+// Cuando termina el video
+
+video.addEventListener("ended",()=>{
+
+    if(!isAvailable()){
+
+        updateCountdown();
+
+        return;
+
+    }
+
+    watching = false;
+
+    phoneScene.hidden = true;
+
+    document.getElementById("main").hidden = true;
+
+    document.getElementById("stars").hidden = true;
+
+    document.body.style.background = "#000";
+
+    ending.hidden = false;
+
+});
+
+// Comprobar fecha durante la reproducción
+
+video.addEventListener("timeupdate",()=>{
+
+    if(Date.now() >= expirationDate){
+
+        expireGift();
+
+    }
+
+});
+
+// Error de carga
+
+video.addEventListener("error",()=>{
+
+    if(!isAvailable()) return;
+
+    document.getElementById("videoError").hidden = false;
+
+    playButton.hidden = true;
+
+});
+
+// Comprobar fecha al regresar a la página
+
+document.addEventListener("visibilitychange",()=>{
+
+    updateCountdown();
+
+});
+
+window.addEventListener("pageshow",()=>{
+
+    updateCountdown();
+
+});
+
+window.addEventListener("focus",()=>{
+
+    updateCountdown();
+
+});
+
+// Estrellitas del fondo
+
+function createStars(){
+
+    const container = document.getElementById("stars");
+
+    for(let i = 0; i < 55; i++){
+
+        const star = document.createElement("span");
+
+        star.className = "star";
+
+        star.textContent = i % 5 === 0 ? "✧" : "·";
+
+        star.style.left = Math.random() * 100 + "%";
+
+        star.style.top = Math.random() * 100 + "%";
+
+        star.style.fontSize =
+        8 + Math.random() * 13 + "px";
+
+        star.style.animationDelay =
+        Math.random() * 4 + "s";
+
+        container.appendChild(star);
+
+    }
+
+}
+
+createStars();
+
+updateCountdown();
+
+setInterval(updateCountdown,1000);
+
+</script>
+
+</body>
+</html>

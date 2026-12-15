@@ -1,0 +1,1846 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nuestros sueños para 2027 ♡</title>
+
+<style>
+
+*{
+    box-sizing:border-box;
+}
+
+[hidden]{
+    display:none!important;
+}
+
+body{
+    margin:0;
+    min-height:100dvh;
+    background:radial-gradient(ellipse at top,#392344,#160d24 60%,#050307);
+    color:#ffe1f0;
+    font-family:Georgia,serif;
+    text-align:center;
+    overflow-x:hidden;
+}
+
+main{
+    position:relative;
+    z-index:2;
+    width:min(94%,480px);
+    margin:auto;
+    padding:30px 0 50px;
+}
+
+.date{
+    font-size:12px;
+    letter-spacing:4px;
+    color:#dba5ca;
+}
+
+h1{
+    font-size:29px;
+    color:#ffc5e4;
+    text-shadow:0 0 20px #ff81bd55;
+}
+
+p{
+    line-height:1.8;
+}
+
+button{
+    font-family:inherit;
+    cursor:pointer;
+    -webkit-tap-highlight-color:transparent;
+}
+
+button:disabled{
+    opacity:.3;
+    cursor:default;
+}
+
+.action{
+    background:linear-gradient(145deg,#824b70,#402546);
+    color:#ffe3f2;
+    border:1px solid #d89ec6;
+    border-radius:30px;
+    padding:14px 24px;
+    font-size:15px;
+    margin:15px 0;
+}
+
+.back{
+    display:inline-block;
+    margin-top:30px;
+    color:#d6a0c4;
+    font-size:14px;
+    text-decoration:none;
+}
+
+/* Cuenta regresiva */
+
+.countdown{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:8px;
+    margin:30px 0;
+}
+
+.time{
+    background:#ffffff09;
+    border:1px solid #d899c544;
+    border-radius:13px;
+    padding:15px 3px;
+}
+
+.time strong{
+    display:block;
+    font-size:26px;
+}
+
+.time small{
+    font-size:10px;
+    color:#d7a4c9;
+}
+
+/* Estrellas y partículas */
+
+#stars,#particles{
+    position:fixed;
+    inset:0;
+    overflow:hidden;
+    pointer-events:none;
+}
+
+#stars{
+    z-index:1;
+}
+
+#particles{
+    z-index:20;
+}
+
+.star{
+    position:absolute;
+    color:#f1c7e6;
+    animation:twinkle 3s infinite alternate;
+}
+
+.particle{
+    position:absolute;
+    bottom:-40px;
+    animation:rise linear both;
+}
+
+/* Portada del libro */
+
+.book-cover{
+    position:relative;
+    width:min(80%,290px);
+    height:380px;
+    margin:35px auto;
+    background:linear-gradient(135deg,#75466e,#412343 60%,#28172f);
+    border:3px solid #d6b17b;
+    border-radius:8px 20px 20px 8px;
+    box-shadow:
+        8px 8px 0 #e3cdb3,
+        12px 12px 0 #8d657e,
+        0 20px 45px #0008,
+        0 0 40px #d99ac633;
+    cursor:pointer;
+    transition:transform .8s,opacity .8s;
+}
+
+.book-cover::before{
+    content:"";
+    position:absolute;
+    inset:13px;
+    border:1px solid #d6b17b;
+    border-radius:4px 12px 12px 4px;
+    pointer-events:none;
+}
+
+.book-cover::after{
+    content:"";
+    position:absolute;
+    left:10px;
+    top:0;
+    bottom:0;
+    width:5px;
+    background:#d6b17b44;
+}
+
+.book-cover.opening{
+    transform:perspective(900px) rotateY(-85deg);
+    opacity:0;
+}
+
+.cover-content{
+    position:absolute;
+    inset:30px 20px;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    color:#f5d6a5;
+}
+
+.cover-content h2{
+    font-size:28px;
+    line-height:1.4;
+    font-weight:normal;
+    margin:15px 0;
+}
+
+.cover-content .year{
+    font-size:48px;
+    letter-spacing:5px;
+    text-shadow:0 0 20px #ffd89844;
+}
+
+.cover-content small{
+    font-size:12px;
+    letter-spacing:2px;
+    margin-top:15px;
+}
+
+.cover-heart{
+    font-size:45px;
+    animation:heartbeat 2s infinite;
+}
+
+/* Libro abierto */
+
+.book{
+    position:relative;
+    padding:10px 10px 15px;
+    background:#6d425d;
+    border:2px solid #c7a279;
+    border-radius:8px 17px 17px 8px;
+    box-shadow:0 15px 35px #0007;
+    margin:25px 0;
+    perspective:1200px;
+}
+
+.paper{
+    position:relative;
+    min-height:450px;
+    padding:18px 15px;
+    background:linear-gradient(90deg,#d7bca8,#fff5e6 7%,#f9ecdc);
+    color:#684754;
+    border-radius:3px 10px 10px 3px;
+    box-shadow:3px 4px 0 #d3bca9;
+    transform-origin:left center;
+}
+
+.paper.turn{
+    animation:pageTurn .65s both;
+}
+
+.chapter{
+    font-size:10px;
+    letter-spacing:3px;
+    color:#a17b79;
+    margin:8px 0;
+}
+
+.paper h2{
+    color:#98516f;
+    font-size:25px;
+    margin:15px 0;
+}
+
+.paper p{
+    font-size:16px;
+    line-height:1.8;
+}
+
+.illustration{
+    border-radius:12px;
+    overflow:hidden;
+    border:1px solid #caa5ac;
+    margin:15px 0;
+}
+
+.illustration svg{
+    width:100%;
+    display:block;
+}
+
+.page-number{
+    font-size:12px;
+    color:#a48380;
+    margin-top:15px;
+}
+
+.navigation{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:10px;
+}
+
+.navigation button{
+    background:#513049;
+    color:#ffe1f0;
+    border:1px solid #c990b6;
+    border-radius:25px;
+    padding:12px 18px;
+    font-size:14px;
+}
+
+#dots{
+    display:flex;
+    justify-content:center;
+    gap:6px;
+    margin:20px 0;
+}
+
+.dot{
+    width:7px;
+    height:7px;
+    border-radius:50%;
+    background:#ffffff30;
+    transition:.3s;
+}
+
+.dot.active{
+    background:#ffc0df;
+    box-shadow:0 0 10px #ff8bc4;
+    transform:scale(1.3);
+}
+
+/* Última página */
+
+.blank-page{
+    min-height:270px;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    background:repeating-linear-gradient(
+        transparent 0px,
+        transparent 30px,
+        #b99a9a22 31px,
+        transparent 32px
+    );
+    padding:20px;
+}
+
+.blank-page .infinity{
+    font-size:65px;
+    color:#bc7896;
+}
+
+/* Gotitas y escenas */
+
+.breath{
+    transform-box:fill-box;
+    transform-origin:center bottom;
+    animation:breathe 3s infinite ease-in-out;
+}
+
+.float{
+    transform-box:fill-box;
+    transform-origin:center;
+    animation:float 3s infinite ease-in-out;
+}
+
+.plane{
+    animation:fly 6s infinite ease-in-out;
+}
+
+.tail{
+    transform-box:fill-box;
+    transform-origin:left center;
+    animation:tail 1.8s infinite alternate;
+}
+
+.glowing{
+    animation:glow 2s infinite alternate;
+}
+
+/* Final */
+
+#final{
+    animation:appear 2s both;
+}
+
+.final-scene{
+    margin:25px 0;
+    overflow:hidden;
+    border-radius:22px;
+    border:1px solid #d39bc555;
+    box-shadow:0 0 35px #dc9bcc22;
+}
+
+.final-scene svg{
+    display:block;
+    width:100%;
+}
+
+.final-message{
+    background:#ffffff07;
+    border:1px solid #d99bc544;
+    border-radius:20px;
+    padding:25px 18px;
+}
+
+.infinity-final{
+    font-size:75px;
+    color:#ffc4e5;
+    text-shadow:0 0 25px #ff84c7;
+    animation:heartbeat 2s infinite;
+}
+
+@keyframes twinkle{
+    from{opacity:.15}
+    to{opacity:.85}
+}
+
+@keyframes heartbeat{
+    50%{transform:scale(1.12)}
+}
+
+@keyframes breathe{
+    50%{transform:scaleY(1.025)}
+}
+
+@keyframes float{
+    50%{transform:translateY(-8px)}
+}
+
+@keyframes fly{
+    0%,100%{transform:translate(-12px,5px)}
+    50%{transform:translate(20px,-12px)}
+}
+
+@keyframes tail{
+    from{transform:rotate(-8deg)}
+    to{transform:rotate(12deg)}
+}
+
+@keyframes glow{
+    from{opacity:.6}
+    to{opacity:1}
+}
+
+@keyframes pageTurn{
+    from{
+        opacity:.3;
+        transform:rotateY(-65deg);
+    }
+    to{
+        opacity:1;
+        transform:rotateY(0);
+    }
+}
+
+@keyframes appear{
+    from{
+        opacity:0;
+        transform:translateY(15px);
+    }
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+}
+
+@keyframes rise{
+    from{
+        opacity:1;
+        transform:translateY(0);
+    }
+    to{
+        opacity:0;
+        transform:translateY(-115vh) rotate(60deg);
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<div id="stars"></div>
+<div id="particles"></div>
+
+<main>
+
+<div class="date">30 · 12 · 2026</div>
+
+<!-- Regalo bloqueado -->
+
+<section id="locked" hidden>
+
+    <h1>Nuestros sueños para 2027 ♡</h1>
+
+    <p>
+        Todavía tenemos muchas historias
+        por escribir, mi princesa.
+    </p>
+
+    <div class="countdown">
+
+        <div class="time">
+            <strong id="days">00</strong>
+            <small>DÍAS</small>
+        </div>
+
+        <div class="time">
+            <strong id="hours">00</strong>
+            <small>HORAS</small>
+        </div>
+
+        <div class="time">
+            <strong id="minutes">00</strong>
+            <small>MINUTOS</small>
+        </div>
+
+        <div class="time">
+            <strong id="seconds">00</strong>
+            <small>SEGUNDOS</small>
+        </div>
+
+    </div>
+
+</section>
+
+<section id="unlocked" hidden>
+
+<!-- Portada -->
+
+<section id="intro">
+
+    <h1>Un nuevo capítulo...</h1>
+
+    <p>
+        Estamos a punto de comenzar otro año,
+        mi princesa.
+    </p>
+
+    <div class="book-cover"
+    id="bookCover"
+    role="button"
+    tabindex="0"
+    aria-label="Abrir nuestro libro">
+
+        <div class="cover-content">
+
+            <div class="cover-heart">♡</div>
+
+            <h2>Nuestros sueños</h2>
+
+            <div class="year">2027</div>
+
+            <small>LEONARDO & KARINA</small>
+
+            <p>09 · 12 · 2025 — ∞</p>
+
+        </div>
+
+    </div>
+
+    <p>
+        Presiona nuestro librito para descubrir
+        algunas de las cosas que sueño vivir contigo.
+    </p>
+
+    <button class="action" id="openButton">
+        Abrir nuestro libro ♡
+    </button>
+
+</section>
+
+<!-- Páginas del libro -->
+
+<section id="bookSection" hidden>
+
+    <h1>Nuestros sueños ♡</h1>
+
+    <div class="book">
+
+        <div class="paper" id="paper">
+
+            <div class="chapter" id="chapter"></div>
+
+            <h2 id="pageTitle"></h2>
+
+            <div class="illustration" id="illustration"></div>
+
+            <p id="pageMessage"></p>
+
+            <div class="page-number" id="pageNumber"></div>
+
+        </div>
+
+    </div>
+
+    <div id="dots"></div>
+
+    <div class="navigation">
+
+        <button id="previous">
+            ← Anterior
+        </button>
+
+        <button id="next">
+            Siguiente →
+        </button>
+
+    </div>
+
+    <button class="action" id="closeBook" hidden>
+        Escribamos nuestra historia ♡
+    </button>
+
+</section>
+
+<!-- Final -->
+
+<section id="final" hidden>
+
+    <h1>Por todo lo que nos espera...</h1>
+
+    <div class="final-scene" id="finalScene"></div>
+
+    <div class="final-message">
+
+        <div class="infinity-final">∞</div>
+
+        <p>
+            Mi princesa, no necesito que todos
+            nuestros sueños se cumplan inmediatamente.
+        </p>
+
+        <p>
+            Tenemos tiempo para aprender,
+            crecer y disfrutar de cada etapa
+            de nuestras vidas.
+        </p>
+
+        <p>
+            Mi mayor deseo no es que todo
+            sea perfecto, sino que podamos
+            disfrutar de cada pequeño momento juntos.
+        </p>
+
+        <p>
+            Que nunca nos falten las risas,
+            los abrazos, las ganas de aprender
+            y los pequeños detalles.
+        </p>
+
+        <p>
+            Gracias por todos los recuerdos
+            que me regalaste durante este año,
+            mi hermosa gotita rosa.
+        </p>
+
+        <h2>
+            Estoy emocionado por descubrir
+            lo que nos espera en 2027.
+        </h2>
+
+        <h2>Te amo, Karina.</h2>
+
+        <p>
+            Con todo mi amor,<br>
+            Tu gotita azul. 💙
+        </p>
+
+        <p style="color:#f1a9d4">
+            Todavía queda una última sorpresa...
+        </p>
+
+        <button class="action" onclick="location.reload()">
+            Volver a leer nuestro libro
+        </button>
+
+    </div>
+
+</section>
+
+</section>
+
+<a class="back" href="../index.html">
+    ← Volver al calendario
+</a>
+
+</main>
+
+<script>
+
+// Desbloqueo: 30 de diciembre, 00:00 CDMX.
+
+const unlockDate = Date.UTC(2026, 11, 30, 6, 0, 0);
+
+let currentPage = 0;
+let turning = false;
+let bookOpened = false;
+let finished = false;
+
+const pages = [
+
+    {
+        title:"Nuestro pequeño reino",
+        message:"Sueño con que algún día tengamos nuestra propia casita. Un lugar lleno de amor, tranquilidad y las travesuras de Simba, Nala, Kiara, Kopa y Kion.",
+        scene:"house"
+    },
+
+    {
+        title:"Descubrir el mundo contigo",
+        message:"Me encantaría conocer nuevos lugares a tu lado, tomar muchísimas fotos y perdernos en pequeñas aventuras. No importa qué tan lejos vayamos, lo bonito será compartir el camino contigo.",
+        scene:"travel"
+    },
+
+    {
+        title:"Cumplir nuestras metas",
+        message:"Quiero celebrar tus logros, acompañarte en tus días difíciles y verte cumplir tus sueños. Espero que ambos podamos crecer y sentirnos orgullosos de todo nuestro esfuerzo.",
+        scene:"goals"
+    },
+
+    {
+        title:"Más momentos a tu lado",
+        message:"Más tardes juntos, más abrazos, más películas, más risas y más momentos en los que podamos olvidarnos un ratito del mundo.",
+        scene:"moments"
+    },
+
+    {
+        title:"Cuidar nuestro amor",
+        message:"Quiero seguir aprendiendo a escucharte, comprenderte y ser más paciente. Que nuestro amor crezca con respeto, confianza y pequeños detalles todos los días.",
+        scene:"love"
+    },
+
+    {
+        title:"Muchos años más",
+        message:"Me ilusiona pensar en todos los aniversarios que todavía podemos celebrar, en las historias que podremos contar y en todos los recuerdos que aún nos faltan crear.",
+        scene:"anniversary"
+    },
+
+    {
+        title:"Nuestra próxima historia",
+        message:"Esta página todavía no tiene una historia, porque nos toca escribirla juntos durante el 2027.",
+        scene:"blank"
+    }
+
+];
+
+// Cuenta regresiva
+
+function updateCountdown(){
+
+    const remaining = unlockDate - Date.now();
+
+    if(remaining <= 0){
+
+        document.getElementById("locked").hidden = true;
+        document.getElementById("unlocked").hidden = false;
+
+        return;
+
+    }
+
+    document.getElementById("locked").hidden = false;
+    document.getElementById("unlocked").hidden = true;
+
+    const total = Math.ceil(remaining / 1000);
+
+    const values = {
+
+        days:Math.floor(total / 86400),
+        hours:Math.floor(total / 3600) % 24,
+        minutes:Math.floor(total / 60) % 60,
+        seconds:total % 60
+
+    };
+
+    Object.entries(values).forEach(([id,value])=>{
+
+        document.getElementById(id).textContent =
+        String(value).padStart(2,"0");
+
+    });
+
+}
+
+// Degradados únicos para evitar
+// el problema de las gotitas invisibles.
+
+let svgCounter = 0;
+
+function svg(content){
+
+    const id = ++svgCounter;
+
+    content = content.replace(
+        /url\(#(blue|pink|sky|love)\)/g,
+        (_,name)=>`url(#${name}-${id})`
+    );
+
+    return `
+
+    <svg viewBox="0 0 360 280"
+    xmlns="http://www.w3.org/2000/svg">
+
+        <defs>
+
+            <radialGradient id="blue-${id}"
+            cx="35%" cy="25%" r="80%">
+
+                <stop stop-color="#d1f6ff"/>
+                <stop offset=".45" stop-color="#69cfff"/>
+                <stop offset="1" stop-color="#168ce1"/>
+
+            </radialGradient>
+
+            <radialGradient id="pink-${id}"
+            cx="35%" cy="25%" r="80%">
+
+                <stop stop-color="#ffe1f2"/>
+                <stop offset=".45" stop-color="#ff9acb"/>
+                <stop offset="1" stop-color="#e6509d"/>
+
+            </radialGradient>
+
+            <linearGradient id="sky-${id}"
+            x1="0%" y1="0%" x2="0%" y2="100%">
+
+                <stop stop-color="#423963"/>
+                <stop offset="1" stop-color="#e6a3b6"/>
+
+            </linearGradient>
+
+            <linearGradient id="love-${id}">
+
+                <stop stop-color="#69cfff"/>
+                <stop offset="1" stop-color="#ff9acb"/>
+
+            </linearGradient>
+
+        </defs>
+
+        ${content}
+
+    </svg>`;
+
+}
+
+// Nuestras gotitas
+
+function drop(x,y,color,scale=1){
+
+    const fallback =
+    color === "blue" ? "#69cfff" : "#ff9acb";
+
+    const fill = `url(#${color}) ${fallback}`;
+
+    return `
+
+    <g transform="translate(${x} ${y}) scale(${scale})">
+
+        <g class="breath">
+
+            <ellipse cy="17" rx="26" ry="30"
+            fill="${fill}"/>
+
+            <ellipse cx="-14" cy="42"
+            rx="13" ry="9" fill="${fill}"/>
+
+            <ellipse cx="14" cy="42"
+            rx="13" ry="9" fill="${fill}"/>
+
+            <ellipse cx="-27" cy="15"
+            rx="9" ry="16" fill="${fill}"/>
+
+            <ellipse cx="27" cy="15"
+            rx="9" ry="16" fill="${fill}"/>
+
+            <circle cy="-22" r="38"
+            fill="${fill}"/>
+
+            <ellipse cx="-14" cy="-40"
+            rx="13" ry="6"
+            fill="#fff" opacity=".6"/>
+
+            <ellipse cx="-12" cy="-20"
+            rx="4.5" ry="9" fill="#201725"/>
+
+            <ellipse cx="12" cy="-20"
+            rx="4.5" ry="9" fill="#201725"/>
+
+        </g>
+
+    </g>`;
+
+}
+
+// Corazones SVG
+
+function heart(x,y,size,color){
+
+    return `
+
+    <g transform="translate(${x} ${y}) scale(${size})">
+
+        <path d="M0 18
+        C-45 -12 -20 -34 0 -13
+        C20 -34 45 -12 0 18Z"
+        fill="${color}"/>
+
+    </g>`;
+
+}
+
+// Nuestros cinco gatitos
+
+const cats = [
+
+    {
+        name:"Simba",
+        color:"#e9a04c",
+        stripe:"#b76c35",
+        type:"tabby"
+    },
+
+    {
+        name:"Nala",
+        color:"#f5ece7",
+        stripe:"#92909a",
+        type:"calico"
+    },
+
+    {
+        name:"Kiara",
+        color:"#99959e",
+        stripe:"#53515c",
+        type:"tabby"
+    },
+
+    {
+        name:"Kopa",
+        color:"#99959e",
+        stripe:"#53515c",
+        type:"tabby"
+    },
+
+    {
+        name:"Kion",
+        color:"#c7c4c9",
+        stripe:"#a9a6ad",
+        type:"tabby"
+    }
+
+];
+
+function cat(cat,x,y,scale){
+
+    const markings = cat.type === "calico"
+
+    ? `
+
+        <ellipse cx="-10" cy="-10"
+        rx="9" ry="8" fill="#92909a"/>
+
+        <ellipse cx="11" cy="-8"
+        rx="8" ry="9" fill="#dca46e"/>
+
+        <ellipse cx="9" cy="14"
+        rx="12" ry="8" fill="#dca46e"/>
+
+    `
+
+    : `
+
+        <path d="M-10 -17L-7 -10
+        M0 -19V-11
+        M10 -17L7 -10"
+        stroke="${cat.stripe}"
+        stroke-width="3"
+        stroke-linecap="round"/>
+
+    `;
+
+    return `
+
+    <g transform="translate(${x} ${y}) scale(${scale})">
+
+        <path class="tail"
+        d="M17 13Q39 17 30 -9"
+        stroke="${cat.color}"
+        stroke-width="7"
+        stroke-linecap="round"
+        fill="none"/>
+
+        <ellipse cy="13" rx="24" ry="15"
+        fill="${cat.color}"/>
+
+        <path d="M-20 -5L-18 -28L-5 -17
+        L6 -17L19 -28L21 -5Z"
+        fill="${cat.color}"/>
+
+        <path d="M-15 -21L-9 -15L-15 -11Z
+        M15 -21L9 -15L15 -11Z"
+        fill="#e7a4b7"/>
+
+        <ellipse cy="-5" rx="22" ry="18"
+        fill="${cat.color}"/>
+
+        ${markings}
+
+        <ellipse cx="-8" cy="-6"
+        rx="3" ry="4.5" fill="#302331"/>
+
+        <ellipse cx="8" cy="-6"
+        rx="3" ry="4.5" fill="#302331"/>
+
+        <path d="M-3 2H3L0 5Z"
+        fill="#d7809a"/>
+
+        <ellipse cx="-11" cy="25"
+        rx="8" ry="5" fill="${cat.color}"/>
+
+        <ellipse cx="11" cy="25"
+        rx="8" ry="5" fill="${cat.color}"/>
+
+        <text y="46" text-anchor="middle"
+        font-size="12" fill="#fff0e7">
+            ${cat.name}
+        </text>
+
+    </g>`;
+
+}
+
+// Cielo estrellado
+
+function nightSky(){
+
+    return `
+
+        <rect width="360" height="280"
+        fill="#29213e"/>
+
+        <circle cx="290" cy="45" r="27"
+        fill="#fff0c6"/>
+
+        <circle cx="300" cy="37" r="25"
+        fill="#29213e"/>
+
+        ${Array.from({length:55},()=>`
+
+            <circle
+            cx="${Math.random()*360}"
+            cy="${Math.random()*190}"
+            r="${.5+Math.random()*1.3}"
+            fill="#fff1db"
+            opacity="${.4+Math.random()*.6}"/>
+
+        `).join("")}
+
+    `;
+
+}
+
+// Escena 1: Nuestra futura casita
+
+function houseScene(){
+
+    return svg(`
+
+        <rect width="360" height="280"
+        fill="url(#sky) #b98ca9"/>
+
+        <circle cx="300" cy="70" r="35"
+        fill="#ffe2b5"/>
+
+        <path d="M0 180Q90 120 180 180
+        Q270 120 360 180V280H0Z"
+        fill="#718b79"/>
+
+        <rect y="215" width="360" height="65"
+        fill="#4e705d"/>
+
+        <rect x="78" y="90" width="204" height="135"
+        rx="7" fill="#e1b5bd"/>
+
+        <path d="M55 100L180 25L305 100Z"
+        fill="#80506b"/>
+
+        <rect x="98" y="125" width="50" height="55"
+        rx="5" fill="#ffe0a3"/>
+
+        <rect x="212" y="125" width="50" height="55"
+        rx="5" fill="#ffe0a3"/>
+
+        <path d="M123 125V180M98 152H148
+        M237 125V180M212 152H262"
+        stroke="#b4869a" stroke-width="4"/>
+
+        <rect x="157" y="155" width="46" height="70"
+        rx="7" fill="#80536d"/>
+
+        ${heart(180,78,.45,"#ffd0e4")}
+
+        ${drop(137,187,"blue",.72)}
+        ${drop(223,187,"pink",.72)}
+
+        ${cats.map((c,i)=>
+            cat(c,36+i*72,245,.76)
+        ).join("")}
+
+    `);
+
+}
+
+// Escena 2: Viajar juntos
+
+function travelScene(){
+
+    return svg(`
+
+        <rect width="360" height="280"
+        fill="#8fb6d5"/>
+
+        <circle cx="290" cy="55" r="32"
+        fill="#fff0b6"/>
+
+        <g fill="#fff5f4" opacity=".85">
+
+            <ellipse cx="50" cy="75" rx="45" ry="15"/>
+            <ellipse cx="90" cy="65" rx="35" ry="22"/>
+            <ellipse cx="275" cy="125" rx="60" ry="15"/>
+
+        </g>
+
+        <g class="plane">
+
+            <path d="M55 90L220 90L265 65
+            L280 69L255 92L300 100
+            Q310 110 288 115L225 115
+            L185 148L165 148L183 115
+            L85 115Z"
+            fill="#f5e6ed"/>
+
+            <path d="M120 90L95 55L115 55L160 90Z"
+            fill="#c084a5"/>
+
+            <g fill="#739bbd">
+
+                <circle cx="165" cy="102" r="5"/>
+                <circle cx="183" cy="102" r="5"/>
+                <circle cx="201" cy="102" r="5"/>
+                <circle cx="219" cy="102" r="5"/>
+
+            </g>
+
+        </g>
+
+        <path d="M0 220L70 155L140 220
+        L230 140L360 220V280H0Z"
+        fill="#718a9b"/>
+
+        <path d="M0 235Q180 200 360 235V280H0Z"
+        fill="#b5b58f"/>
+
+        ${drop(133,220,"blue",.82)}
+        ${drop(223,220,"pink",.82)}
+
+        <rect x="55" y="225" width="35" height="43"
+        rx="6" fill="#765b8c"/>
+
+        <path d="M65 225V215H80V225"
+        stroke="#765b8c" stroke-width="4" fill="none"/>
+
+        <rect x="272" y="225" width="35" height="43"
+        rx="6" fill="#d991b4"/>
+
+        <path d="M282 225V215H297V225"
+        stroke="#d991b4" stroke-width="4" fill="none"/>
+
+        ${heart(180,150,.5,"#ffe0ed")}
+
+    `);
+
+}
+
+// Escena 3: Cumplir metas
+
+function goalsScene(){
+
+    return svg(`
+
+        <rect width="360" height="280"
+        fill="#554461"/>
+
+        <rect y="215" width="360" height="65"
+        fill="#392b46"/>
+
+        <rect x="115" y="25" width="130" height="80"
+        rx="6" fill="#c4a27a"/>
+
+        <rect x="122" y="32" width="116" height="66"
+        fill="#f6e5d1"/>
+
+        <text x="180" y="58"
+        text-anchor="middle"
+        font-size="13" fill="#98647b">
+            NUESTROS LOGROS
+        </text>
+
+        <path d="M145 70H215M155 80H205"
+        stroke="#bca5a0" stroke-width="3"/>
+
+        <circle cx="180" cy="92" r="8"
+        fill="#c48b64"/>
+
+        ${drop(110,180,"blue",1)}
+        ${drop(250,180,"pink",1)}
+
+        <g transform="translate(110 120)">
+
+            <path d="M-40 -8L0 -24L40 -8L0 8Z"
+            fill="#272334"/>
+
+            <path d="M-25 -3V12Q0 26 25 12V-3"
+            fill="#393346"/>
+
+            <path d="M40 -8V20"
+            stroke="#e6c478" stroke-width="3"/>
+
+        </g>
+
+        <g transform="translate(250 120)">
+
+            <path d="M-40 -8L0 -24L40 -8L0 8Z"
+            fill="#272334"/>
+
+            <path d="M-25 -3V12Q0 26 25 12V-3"
+            fill="#393346"/>
+
+            <path d="M40 -8V20"
+            stroke="#e6c478" stroke-width="3"/>
+
+        </g>
+
+        <g transform="translate(180 208) rotate(-12)">
+
+            <rect x="-25" y="-12"
+            width="50" height="24" rx="10"
+            fill="#fff0d8"/>
+
+            <rect x="-4" y="-12"
+            width="8" height="24"
+            fill="#d8799e"/>
+
+        </g>
+
+        ${heart(180,135,.55,"#ffb5d8")}
+
+    `);
+
+}
+
+// Escena 4: Momentos juntos
+
+function momentsScene(){
+
+    return svg(`
+
+        <rect width="360" height="280"
+        fill="#49364f"/>
+
+        <rect y="225" width="360" height="55"
+        fill="#322638"/>
+
+        <rect x="220" y="20" width="110" height="95"
+        rx="5" fill="#98748d"/>
+
+        <rect x="227" y="27" width="96" height="81"
+        fill="#263451"/>
+
+        <circle cx="294" cy="48" r="15"
+        fill="#fff0c5"/>
+
+        <path d="M275 27V108M227 67H323"
+        stroke="#98748d" stroke-width="4"/>
+
+        <rect x="32" y="130" width="296" height="115"
+        rx="24" fill="#a9759c"/>
+
+        <rect x="45" y="190" width="270" height="55"
+        rx="15" fill="#d4a3bf"/>
+
+        ${drop(135,175,"blue",.95)}
+        ${drop(225,175,"pink",.95)}
+
+        <path d="M155 185Q180 210 205 185"
+        stroke="#69cfff"
+        stroke-width="15"
+        stroke-linecap="round"
+        fill="none"/>
+
+        <rect x="90" y="204" width="180" height="44"
+        rx="15" fill="#b88cbb"/>
+
+        ${heart(180,225,.45,"#ffd2e6")}
+
+        <path d="M35 45H80L95 85H20Z"
+        fill="#f1c995"/>
+
+        <rect x="55" y="85" width="5" height="50"
+        fill="#b68d75"/>
+
+        ${heart(180,90,.6,"#ffc1e0")}
+
+    `);
+
+}
+
+// Escena 5: Cuidar nuestro amor
+
+function loveScene(){
+
+    return svg(`
+
+        <rect width="360" height="280"
+        fill="url(#sky) #c58fae"/>
+
+        <circle cx="285" cy="65" r="35"
+        fill="#ffdeb3"/>
+
+        <path d="M0 220Q180 170 360 220V280H0Z"
+        fill="#688674"/>
+
+        <ellipse cx="180" cy="250"
+        rx="110" ry="18"
+        fill="#405c50" opacity=".6"/>
+
+        <path d="M180 220V110"
+        stroke="#628f60" stroke-width="7"/>
+
+        <path d="M180 175Q140 130 125 160
+        Q140 195 180 175Z"
+        fill="#96bf83"/>
+
+        <path d="M180 155Q220 115 235 145
+        Q220 180 180 155Z"
+        fill="#a2c78d"/>
+
+        <g class="float">
+
+            ${heart(180,85,1.45,"url(#love) #ff9acb")}
+
+        </g>
+
+        ${drop(85,208,"blue",.85)}
+        ${drop(275,208,"pink",.85)}
+
+        <path d="M105 220L145 230"
+        stroke="#69cfff" stroke-width="12"
+        stroke-linecap="round"/>
+
+        <path d="M255 220L215 230"
+        stroke="#ff9acb" stroke-width="12"
+        stroke-linecap="round"/>
+
+        <path d="M150 235H210L200 270H160Z"
+        fill="#c08c9a"/>
+
+        <rect x="145" y="230" width="70" height="10"
+        rx="4" fill="#e2aeb9"/>
+
+        ${heart(180,253,.3,"#ffe1e9")}
+
+    `);
+
+}
+
+// Escena 6: Muchos aniversarios
+
+function anniversaryScene(){
+
+    return svg(`
+
+        ${nightSky()}
+
+        <path d="M0 230Q180 190 360 230V280H0Z"
+        fill="#51405a"/>
+
+        <g class="glowing">
+
+            <text x="180" y="85"
+            text-anchor="middle"
+            font-size="75"
+            fill="url(#love) #ff9acb">∞</text>
+
+        </g>
+
+        ${drop(90,205,"blue",.85)}
+        ${drop(270,205,"pink",.85)}
+
+        <rect x="135" y="215" width="90" height="40"
+        rx="10" fill="#e3b0c7"/>
+
+        <rect x="143" y="190" width="74" height="32"
+        rx="8" fill="#f5d7df"/>
+
+        <path d="M135 225Q150 240 165 225
+        Q180 240 195 225Q210 240 225 225"
+        stroke="#fff0e9" stroke-width="5"
+        fill="none"/>
+
+        <rect x="165" y="165" width="6" height="25"
+        fill="#85cfff"/>
+
+        <rect x="189" y="165" width="6" height="25"
+        fill="#ff9acb"/>
+
+        <g class="glowing">
+
+            <ellipse cx="168" cy="158"
+            rx="5" ry="9" fill="#ffd584"/>
+
+            <ellipse cx="192" cy="158"
+            rx="5" ry="9" fill="#ffd584"/>
+
+        </g>
+
+        <text x="180" y="275"
+        text-anchor="middle"
+        font-size="14" fill="#ffe1ef">
+            Por muchos años más...
+        </text>
+
+    `);
+
+}
+
+// Seleccionar ilustración
+
+function getScene(name){
+
+    switch(name){
+
+        case "house":
+            return houseScene();
+
+        case "travel":
+            return travelScene();
+
+        case "goals":
+            return goalsScene();
+
+        case "moments":
+            return momentsScene();
+
+        case "love":
+            return loveScene();
+
+        case "anniversary":
+            return anniversaryScene();
+
+        case "blank":
+
+            return `
+
+                <div class="blank-page">
+
+                    <div class="infinity">∞</div>
+
+                    <p>
+                        Leonardo & Karina
+                    </p>
+
+                    <small>
+                        Continuará en 2027...
+                    </small>
+
+                </div>
+
+            `;
+
+    }
+
+}
+
+// Abrir libro
+
+function openBook(){
+
+    if(bookOpened || Date.now() < unlockDate){
+
+        return;
+
+    }
+
+    bookOpened = true;
+
+    document.getElementById("bookCover")
+    .classList.add("opening");
+
+    document.getElementById("openButton")
+    .disabled = true;
+
+    createParticles(30);
+
+    setTimeout(()=>{
+
+        document.getElementById("intro").hidden = true;
+
+        document.getElementById("bookSection").hidden = false;
+
+        renderPage();
+
+        window.scrollTo({
+            top:0,
+            behavior:"smooth"
+        });
+
+    },850);
+
+}
+
+document.getElementById("openButton")
+.addEventListener("click",openBook);
+
+document.getElementById("bookCover")
+.addEventListener("click",openBook);
+
+document.getElementById("bookCover")
+.addEventListener("keydown",event=>{
+
+    if(event.key === "Enter" || event.key === " "){
+
+        event.preventDefault();
+
+        openBook();
+
+    }
+
+});
+
+// Mostrar página
+
+function renderPage(){
+
+    const page = pages[currentPage];
+
+    const paper = document.getElementById("paper");
+
+    document.getElementById("chapter").textContent =
+    currentPage === pages.length-1
+    ? "UN NUEVO COMIENZO"
+    : "SUEÑO " + String(currentPage+1).padStart(2,"0");
+
+    document.getElementById("pageTitle").textContent =
+    page.title;
+
+    document.getElementById("pageMessage").textContent =
+    page.message;
+
+    document.getElementById("illustration").innerHTML =
+    getScene(page.scene);
+
+    document.getElementById("pageNumber").textContent =
+    `${currentPage+1} / ${pages.length}`;
+
+    document.getElementById("previous").disabled =
+    currentPage === 0;
+
+    document.getElementById("next").disabled =
+    currentPage === pages.length-1;
+
+    document.getElementById("closeBook").hidden =
+    currentPage !== pages.length-1;
+
+    document.getElementById("dots").innerHTML =
+    pages.map((_,index)=>`
+
+        <span class="dot
+        ${index === currentPage ? "active" : ""}">
+        </span>
+
+    `).join("");
+
+    paper.classList.remove("turn");
+
+    void paper.offsetWidth;
+
+    paper.classList.add("turn");
+
+}
+
+// Pasar páginas
+
+function turnPage(direction){
+
+    if(turning || finished) return;
+
+    const nextPage = currentPage + direction;
+
+    if(nextPage < 0 || nextPage >= pages.length){
+
+        return;
+
+    }
+
+    turning = true;
+
+    currentPage = nextPage;
+
+    renderPage();
+
+    createParticles(8);
+
+    setTimeout(()=>{
+
+        turning = false;
+
+    },650);
+
+}
+
+document.getElementById("previous")
+.addEventListener("click",()=>{
+
+    turnPage(-1);
+
+});
+
+document.getElementById("next")
+.addEventListener("click",()=>{
+
+    turnPage(1);
+
+});
+
+// Deslizar páginas en celular
+
+let touchX = 0;
+let touchY = 0;
+
+document.getElementById("paper")
+.addEventListener("touchstart",event=>{
+
+    touchX = event.changedTouches[0].clientX;
+    touchY = event.changedTouches[0].clientY;
+
+},{passive:true});
+
+document.getElementById("paper")
+.addEventListener("touchend",event=>{
+
+    const differenceX =
+    event.changedTouches[0].clientX - touchX;
+
+    const differenceY =
+    event.changedTouches[0].clientY - touchY;
+
+    if(
+        Math.abs(differenceX) > 55 &&
+        Math.abs(differenceX) > Math.abs(differenceY)
+    ){
+
+        turnPage(differenceX < 0 ? 1 : -1);
+
+    }
+
+},{passive:true});
+
+// Flechas del teclado
+
+document.addEventListener("keydown",event=>{
+
+    if(document.getElementById("bookSection").hidden){
+
+        return;
+
+    }
+
+    if(event.key === "ArrowRight"){
+
+        turnPage(1);
+
+    }
+
+    if(event.key === "ArrowLeft"){
+
+        turnPage(-1);
+
+    }
+
+});
+
+// Escena final
+
+function showFinal(){
+
+    if(finished || turning) return;
+
+    if(currentPage !== pages.length-1) return;
+
+    finished = true;
+
+    const paper = document.getElementById("paper");
+
+    paper.style.transition = "transform .8s,opacity .8s";
+
+    paper.style.transform = "rotateY(-85deg)";
+
+    paper.style.opacity = "0";
+
+    setTimeout(()=>{
+
+        document.getElementById("bookSection").hidden = true;
+
+        document.getElementById("final").hidden = false;
+
+        document.getElementById("finalScene").innerHTML = svg(`
+
+            ${nightSky()}
+
+            <path d="M0 220Q90 170 180 220
+            Q270 170 360 220V280H0Z"
+            fill="#3c4e4c"/>
+
+            <ellipse cx="180" cy="250"
+            rx="100" ry="15"
+            fill="#233536"/>
+
+            <g class="float">
+
+                ${heart(
+                    180,65,1.35,
+                    "url(#love) #ff9acb"
+                )}
+
+            </g>
+
+            ${drop(142,195,"blue",1.1)}
+            ${drop(218,195,"pink",1.1)}
+
+            <path d="M120 210Q180 255 239 205"
+            stroke="#69cfff"
+            stroke-width="17"
+            stroke-linecap="round"
+            fill="none"/>
+
+            <path d="M240 215Q180 245 125 210"
+            stroke="#ff9acb"
+            stroke-width="15"
+            stroke-linecap="round"
+            fill="none"/>
+
+            <text x="180" y="270"
+            text-anchor="middle"
+            font-size="15" fill="#ffe2f0">
+                Tú y yo, un año más.
+            </text>
+
+        `);
+
+        createParticles(100);
+
+        window.scrollTo({
+            top:0,
+            behavior:"smooth"
+        });
+
+    },850);
+
+}
+
+document.getElementById("closeBook")
+.addEventListener("click",showFinal);
+
+// Estrellas
+
+function createStars(){
+
+    const container = document.getElementById("stars");
+
+    for(let i=0;i<65;i++){
+
+        const star = document.createElement("span");
+
+        star.className = "star";
+
+        star.textContent = i%5===0 ? "✧" : "·";
+
+        star.style.left = Math.random()*100+"%";
+
+        star.style.top = Math.random()*100+"%";
+
+        star.style.fontSize =
+        8+Math.random()*13+"px";
+
+        star.style.animationDelay =
+        Math.random()*4+"s";
+
+        container.appendChild(star);
+
+    }
+
+}
+
+// Partículas mágicas
+
+function createParticles(amount){
+
+    const container = document.getElementById("particles");
+
+    const symbols = ["♡","♥","✧","✨","💙","🩷"];
+
+    for(let i=0;i<amount;i++){
+
+        const particle = document.createElement("span");
+
+        particle.className = "particle";
+
+        particle.textContent =
+        symbols[i%symbols.length];
+
+        particle.style.left =
+        Math.random()*100+"%";
+
+        particle.style.fontSize =
+        12+Math.random()*23+"px";
+
+        particle.style.color =
+        i%2 ? "#ff9acb" : "#8ed7ff";
+
+        const duration = 3+Math.random()*5;
+
+        const delay = Math.random()*1.8;
+
+        particle.style.animationDuration =
+        duration+"s";
+
+        particle.style.animationDelay =
+        delay+"s";
+
+        container.appendChild(particle);
+
+        setTimeout(()=>{
+
+            particle.remove();
+
+        },(duration+delay)*1000+100);
+
+    }
+
+}
+
+createStars();
+
+updateCountdown();
+
+setInterval(updateCountdown,1000);
+
+</script>
+
+</body>
+</html>
