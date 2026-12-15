@@ -102,7 +102,7 @@ createSnow();
 // Agregar los siete regalos secretos
 function agregarRegalosExtra() {
 
-    const fechaExtra = Date.UTC(2026, 11, 25, 6, 0, 0);
+    const fechaExtra = 0;
 
     if (Date.now() < fechaExtra) return;
 
