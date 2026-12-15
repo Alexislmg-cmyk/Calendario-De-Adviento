@@ -1,4 +1,3 @@
-
 const calendar = document.getElementById("calendar");
 const dedication = document.getElementById("dedication");
 
@@ -7,7 +6,7 @@ function getUnlockDate(day) {
     return Date.UTC(2026, 11, day, 6, 0, 0);
 }
 
-// Crear los 24 regalos
+// Crear los 24 regalos originales
 for (let day = 1; day <= 24; day++) {
 
     const door = document.createElement("div");
@@ -21,12 +20,11 @@ for (let day = 1; day <= 24; day++) {
         <span class="status"></span>
     `;
 
-    // Abrir el HTML correspondiente
     door.addEventListener("click", function() {
 
         const dayNumber = String(day).padStart(2, "0");
 
-        window.location.href = `Regalos/dia-${dayNumber}.html`;
+        window.location.href = `regalos/dia-${dayNumber}.html`;
 
     });
 
@@ -100,6 +98,45 @@ function createSnow() {
 }
 
 createSnow();
+
+// Agregar los siete regalos secretos
+function agregarRegalosExtra() {
+
+    const fechaExtra = Date.UTC(2026, 11, 25, 6, 0, 0);
+
+    if (Date.now() < fechaExtra) return;
+
+    if (calendar.querySelector('[data-day="25"]')) return;
+
+    for (let day = 25; day <= 31; day++) {
+
+        const door = document.createElement("div");
+
+        door.className = "door";
+        door.dataset.day = day;
+
+        door.innerHTML = `
+            <span class="gift">🎁</span>
+            <span class="number">${day}</span>
+            <span class="status"></span>
+        `;
+
+        door.addEventListener("click", function() {
+
+            window.location.href = `regalos/dia-${day}.html`;
+
+        });
+
+        calendar.appendChild(door);
+    }
+
+    updateCalendar();
+}
+
+agregarRegalosExtra();
+
+setInterval(agregarRegalosExtra, 1000);
+
 updateCalendar();
 
 setInterval(updateCalendar, 1000);
