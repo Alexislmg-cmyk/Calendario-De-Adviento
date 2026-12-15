@@ -162,12 +162,13 @@ button{
     align-items:center;
     justify-content:center;
     padding:15px;
+    overflow-y:auto;
 }
 
 .phone{
     position:relative;
     width:min(92vw,370px);
-    height:min(78dvh,700px);
+    height:min(72dvh,650px);
     padding:10px;
     border:3px solid #66616d;
     border-radius:38px;
@@ -178,22 +179,22 @@ button{
     animation:zoomPhone .8s both;
 }
 
-.phone.landscape{
-    width:min(92vw,750px);
-    height:auto;
-    aspect-ratio:16/10;
-}
-
 .screen{
     position:relative;
     width:100%;
     height:100%;
-    background:#000;
+    background:radial-gradient(
+        ellipse at center,
+        #39223f,
+        #170f21 60%,
+        #08060d
+    );
     border-radius:27px;
     overflow:hidden;
     display:flex;
     align-items:center;
     justify-content:center;
+    padding:25px;
 }
 
 .notch{
@@ -222,90 +223,40 @@ button{
     pointer-events:none;
 }
 
-video{
+/* Recuerdo dentro del celular */
+
+.memory{
+    position:relative;
+    z-index:2;
     width:100%;
-    height:100%;
-    object-fit:contain;
-    background:#000;
 }
 
-#playButton{
-    position:absolute;
-    top:50%;
-    left:50%;
-    transform:translate(-50%,-50%);
-    width:70px;
-    height:70px;
-    border-radius:50%;
-    border:1px solid #ffffff88;
-    background:#ffffff22;
-    color:white;
-    font-size:30px;
-    z-index:5;
-}
-
-#videoError{
-    font-size:14px;
-    color:#e4b6d5;
-    max-width:300px;
-}
-
-/* Mensaje final */
-
-#ending{
-    position:fixed;
-    inset:0;
-    z-index:100;
-    background:#000;
-    display:flex;
-    align-items:center;
-    justify-content:center;
-    padding:20px;
-}
-
-#ending h2{
-    margin:0;
-    color:white;
-    font-family:Arial,sans-serif;
-    font-size:clamp(32px,9vw,85px);
-    font-weight:900;
-    line-height:1.2;
-    text-transform:uppercase;
-    animation:finalText .35s both;
-}
-
-/* Bloqueo definitivo */
-
-#expired{
-    position:fixed;
-    inset:0;
-    z-index:999;
-    background:radial-gradient(
-        ellipse at top,
-        #30203e,
-        #100b1c 60%,
-        #050307
-    );
-    display:flex;
-    flex-direction:column;
-    align-items:center;
-    justify-content:center;
-    padding:25px;
-}
-
-.expired-lock{
+.memory-heart{
     font-size:75px;
-    margin-bottom:15px;
-    animation:appear 1s both;
-    filter:drop-shadow(0 0 20px #ff91c744);
+    color:#ff9fce;
+    text-shadow:0 0 30px #ff81bd88;
+    animation:appear 1.5s both,
+              heartbeat 2s 1.5s infinite;
 }
 
-#expired h1{
-    margin:15px 0;
+.memory p{
+    font-size:clamp(18px,5vw,23px);
+    color:#ffe0ef;
+    line-height:1.8;
+    animation:appear 2s 1s both;
 }
 
-#expired p{
+.memory-date{
     color:#d7a2c5;
+    font-size:11px;
+    letter-spacing:3px;
+    margin-top:30px;
+    animation:appear 2s 2.5s both;
+}
+
+#phoneScene .back{
+    animation:appear 1s 3s both;
+    margin-top:22px;
 }
 
 @keyframes twinkle{
@@ -327,9 +278,9 @@ video{
     to{opacity:1;transform:scale(1)}
 }
 
-@keyframes finalText{
-    from{opacity:0;transform:scale(.7)}
-    to{opacity:1;transform:scale(1)}
+@keyframes heartbeat{
+    0%,100%{transform:scale(1)}
+    50%{transform:scale(1.12)}
 }
 
 </style>
@@ -598,7 +549,8 @@ video{
 
                 <g id="littlePhone"
                 role="button"
-                aria-label="Ver video">
+                tabindex="-1"
+                aria-label="Abrir recuerdo">
 
                     <rect x="145" y="219"
                     width="70" height="113"
@@ -618,7 +570,9 @@ video{
                     r="19" fill="#ffffff22"
                     stroke="#ffc4e5"/>
 
-                    <path d="M175 263L190 273L175 283Z"
+                    <path d="M180 284
+                    C151 264 170 254 180 267
+                    C190 254 209 264 180 284Z"
                     fill="#ffe0f0"/>
 
                     <rect x="167" y="319"
@@ -637,7 +591,7 @@ video{
         </p>
 
         <button class="action" id="watchButton" hidden>
-            Ver videíto ♡
+            Presiona el celular ♡
         </button>
 
     </section>
@@ -648,45 +602,33 @@ video{
 
 </main>
 
-<!-- Pantalla de bloqueo definitivo -->
-
-<section id="expired" hidden>
-
-    <div class="date">28 · 12 · 2026</div>
-
-    <div class="expired-lock">🔒</div>
-
-    <h1>Sorpresa bloqueada</h1>
-
-    <p>
-        Esta sorpresa ya no está disponible.
-    </p>
-
-    <a class="back" href="../index.html">
-        ← Volver al calendario
-    </a>
-
-</section>
-
 <!-- Celular a pantalla completa -->
 
 <section id="phoneScene" hidden>
 
-    <div class="phone" id="phone">
+    <div class="phone">
 
         <div class="screen">
 
             <div class="notch"></div>
 
-            <video
-                id="video"
-                playsinline
-                preload="metadata">
-            </video>
+            <div class="memory">
 
-            <button id="playButton" hidden>
-                ▶
-            </button>
+                <div class="memory-heart">
+                    ♡
+                </div>
+
+                <p>
+                    No me dejó subir el video,
+                    pero al menos quedará
+                    en nuestros recuerdos.
+                </p>
+
+                <div class="memory-date">
+                    09 · 12 · 2025 — ∞
+                </div>
+
+            </div>
 
             <div class="homeBar"></div>
 
@@ -694,116 +636,36 @@ video{
 
     </div>
 
-    <p id="videoError" hidden>
-        No se pudo cargar el video.
-        Intenta volver a abrir el regalito.
-    </p>
-
-</section>
-
-<!-- Mensaje final -->
-
-<section id="ending" hidden>
-
-    <h2>
-        chamaca kbrona<br>
-        te cache
-    </h2>
+    <a class="back" href="../index.html">
+        ← Volver al calendario
+    </a>
 
 </section>
 
 <script>
 
-// Fecha de desbloqueo:
+// Desbloqueo:
 // 28 de diciembre a las 00:00, CDMX.
+// Sin fecha de caducidad.
 
 const unlockDate = Date.UTC(2026, 11, 28, 6, 0, 0);
 
-// Fecha de bloqueo definitivo:
-// 29 de diciembre a las 00:00, CDMX.
-
-const expirationDate = Date.UTC(2026, 11, 29, 6, 0, 0);
-
 const locked = document.getElementById("locked");
 const unlocked = document.getElementById("unlocked");
-const expired = document.getElementById("expired");
 const dialogue = document.getElementById("dialogue");
 const littlePhone = document.getElementById("littlePhone");
 const watchButton = document.getElementById("watchButton");
-
-const video = document.getElementById("video");
-const phone = document.getElementById("phone");
 const phoneScene = document.getElementById("phoneScene");
-const playButton = document.getElementById("playButton");
-const ending = document.getElementById("ending");
+const main = document.getElementById("main");
 
 let started = false;
-let watching = false;
-let permanentlyLocked = false;
-
-const sceneTimers = [];
+let phoneOpened = false;
 
 // Comprobar disponibilidad
 
 function isAvailable(){
 
-    const now = Date.now();
-
-    return (
-        !permanentlyLocked &&
-        now >= unlockDate &&
-        now < expirationDate
-    );
-
-}
-
-// Bloquear definitivamente
-
-function expireGift(){
-
-    if(permanentlyLocked) return;
-
-    permanentlyLocked = true;
-
-    watching = false;
-
-    // Cancelar las animaciones pendientes.
-
-    sceneTimers.forEach(timer=>{
-
-        clearTimeout(timer);
-
-    });
-
-    // Detener el video y retirar su fuente.
-
-    video.pause();
-
-    video.removeAttribute("src");
-
-    video.load();
-
-    // Ocultar todas las escenas.
-
-    locked.hidden = true;
-
-    unlocked.hidden = true;
-
-    phoneScene.hidden = true;
-
-    ending.hidden = true;
-
-    playButton.hidden = true;
-
-    document.getElementById("main").hidden = true;
-
-    document.getElementById("stars").hidden = true;
-
-    document.body.style.overflow = "hidden";
-
-    // Mostrar pantalla de bloqueo.
-
-    expired.hidden = false;
+    return Date.now() >= unlockDate;
 
 }
 
@@ -811,19 +673,7 @@ function expireGift(){
 
 function updateCountdown(){
 
-    const now = Date.now();
-
-    // Primero comprobar si ya llegó el día 29.
-
-    if(now >= expirationDate || permanentlyLocked){
-
-        expireGift();
-
-        return;
-
-    }
-
-    const remaining = unlockDate - now;
+    const remaining = unlockDate - Date.now();
 
     if(remaining <= 0){
 
@@ -870,25 +720,19 @@ function updateCountdown(){
 
 }
 
-// Programar animaciones de forma segura
+// Programar animaciones
 
 function scheduleScene(callback,delay){
 
-    const timer = setTimeout(()=>{
+    setTimeout(()=>{
 
-        if(!isAvailable()){
+        if(isAvailable()){
 
-            updateCountdown();
-
-            return;
+            callback();
 
         }
 
-        callback();
-
     },delay);
-
-    sceneTimers.push(timer);
 
 }
 
@@ -915,6 +759,8 @@ function startScene(){
 
         littlePhone.classList.add("visible");
 
+        littlePhone.setAttribute("tabindex","0");
+
         dialogue.style.opacity = "0";
 
     },6500);
@@ -922,7 +768,7 @@ function startScene(){
     scheduleScene(()=>{
 
         dialogue.textContent =
-        "Mira este videíto, mi princesa.";
+        "Quería mostrarte algo, mi princesa.";
 
         dialogue.style.opacity = "1";
 
@@ -932,76 +778,13 @@ function startScene(){
 
 }
 
-// Adaptar el celular al formato del video
-
-function adjustPhone(){
-
-    if(video.videoWidth > video.videoHeight){
-
-        phone.classList.add("landscape");
-
-    }else{
-
-        phone.classList.remove("landscape");
-
-    }
-
-}
-
-video.addEventListener(
-    "loadedmetadata",
-    adjustPhone
-);
-
-// Reproducir el video
-
-function playVideo(){
-
-    if(!isAvailable()){
-
-        updateCountdown();
-
-        return;
-
-    }
-
-    playButton.hidden = true;
-
-    const playback = video.play();
-
-    if(playback !== undefined){
-
-        playback.catch(()=>{
-
-            if(isAvailable()){
-
-                playButton.hidden = false;
-
-            }
-
-        });
-
-    }
-
-}
-
 // Abrir celular
 
 function openPhone(){
 
-    if(!isAvailable()){
+    if(!isAvailable()) return;
 
-        updateCountdown();
-
-        return;
-
-    }
-
-    if(watching){
-
-        return;
-
-    }
+    if(phoneOpened) return;
 
     if(!littlePhone.classList.contains("visible")){
 
@@ -1009,23 +792,13 @@ function openPhone(){
 
     }
 
-    watching = true;
+    phoneOpened = true;
 
-    document.getElementById("main").hidden = true;
+    main.hidden = true;
 
     phoneScene.hidden = false;
 
     document.body.style.overflow = "hidden";
-
-    // Cargar el video únicamente al abrir el celular.
-
-    video.src = "../videos/inocentes.mp4";
-
-    adjustPhone();
-
-    // Reproducir mediante la interacción de Kari.
-
-    playVideo();
 
 }
 
@@ -1039,108 +812,34 @@ littlePhone.addEventListener(
     openPhone
 );
 
-playButton.addEventListener(
-    "click",
-    playVideo
-);
+littlePhone.addEventListener("keydown",event=>{
 
-video.addEventListener("playing",()=>{
+    if(event.key === "Enter" || event.key === " "){
 
-    if(!isAvailable()){
+        event.preventDefault();
 
-        updateCountdown();
-
-        return;
+        openPhone();
 
     }
-
-    playButton.hidden = true;
-
-});
-
-video.addEventListener("pause",()=>{
-
-    if(
-        watching &&
-        !video.ended &&
-        isAvailable()
-    ){
-
-        playButton.hidden = false;
-
-    }
-
-});
-
-// Cuando termina el video
-
-video.addEventListener("ended",()=>{
-
-    if(!isAvailable()){
-
-        updateCountdown();
-
-        return;
-
-    }
-
-    watching = false;
-
-    phoneScene.hidden = true;
-
-    document.getElementById("main").hidden = true;
-
-    document.getElementById("stars").hidden = true;
-
-    document.body.style.background = "#000";
-
-    ending.hidden = false;
-
-});
-
-// Comprobar fecha durante la reproducción
-
-video.addEventListener("timeupdate",()=>{
-
-    if(Date.now() >= expirationDate){
-
-        expireGift();
-
-    }
-
-});
-
-// Error de carga
-
-video.addEventListener("error",()=>{
-
-    if(!isAvailable()) return;
-
-    document.getElementById("videoError").hidden = false;
-
-    playButton.hidden = true;
 
 });
 
 // Comprobar fecha al regresar a la página
 
-document.addEventListener("visibilitychange",()=>{
+document.addEventListener(
+    "visibilitychange",
+    updateCountdown
+);
 
-    updateCountdown();
+window.addEventListener(
+    "pageshow",
+    updateCountdown
+);
 
-});
-
-window.addEventListener("pageshow",()=>{
-
-    updateCountdown();
-
-});
-
-window.addEventListener("focus",()=>{
-
-    updateCountdown();
-
-});
+window.addEventListener(
+    "focus",
+    updateCountdown
+);
 
 // Estrellitas del fondo
 
